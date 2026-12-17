@@ -1,0 +1,96 @@
+@layer animations {
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 0.55rem rgb(37 211 102 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(37 211 102 / 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 1.1rem rgb(37 211 102 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(2.2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hero entrance — CSS-only, staggered via inline --d custom property.
+     Content is visible if animations are disabled/reduced. */
+  .hero-rise {
+    animation: hero-rise 0.9s var(--ease-out) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  /* Stagger delays (classes, not inline styles — keeps CSP strict) */
+  .d-1 {
+    --d: 0.1s;
+  }
+  .d-2 {
+    --d: 0.22s;
+  }
+  .d-3 {
+    --d: 0.34s;
+  }
+  .d-4 {
+    --d: 0.46s;
+  }
+
+  /*
+   * Scroll reveal: hidden state applies ONLY when JS has booted and
+   * added .js-reveal to <html> (see src/ui/reveal.ts), so no-JS and
+   * reduced-motion visitors always see full content.
+   */
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 0.8s var(--ease-out),
+      transform 0.8s var(--ease-out);
+    transition-delay: var(--d, 0s);
+  }
+
+  .js-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rise,
+    .marquee-track,
+    .wa-float::before,
+    .pill[data-open-status].is-open::before {
+      animation: none;
+    }
+    .js-reveal [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

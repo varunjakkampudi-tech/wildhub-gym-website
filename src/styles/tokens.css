@@ -1,0 +1,38 @@
+@layer tokens {
+  :root {
+    /* Palette — deep charcoal + electric volt (WCAG AA checked pairs:
+       --text on --bg ≈ 15:1, --volt on --bg ≈ 12:1, --bg on --volt ≈ 12:1) */
+    --bg: #0a0b08;
+    --bg-raised: #12140e;
+    --bg-card: #161a11;
+    --line: rgb(200 243 29 / 0.14);
+    --line-strong: rgb(200 243 29 / 0.32);
+    --text: #f2f4ea;
+    --muted: #b7bda6;
+    --volt: #c8f31d;
+    --volt-deep: #9dc90f;
+    --on-volt: #141a02;
+    --danger: #ff8a7a;
+    --whatsapp: #25d366;
+
+    /* Type — Anton (condensed poster display) + Manrope (humanist body) */
+    --font-display: 'Anton', 'Arial Narrow', sans-serif;
+    --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Fluid scale */
+    --step--1: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
+    --step-0: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    --step-1: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+    --step-2: clamp(1.8rem, 1.4rem + 2vw, 2.8rem);
+    --step-3: clamp(2.6rem, 1.8rem + 4.5vw, 5rem);
+    --step-hero: clamp(3.4rem, 2rem + 9vw, 8.5rem);
+
+    --space-section: clamp(4.5rem, 10vw, 8rem);
+    --radius: 1.1rem;
+    --radius-lg: 1.6rem;
+    --container: 76rem;
+    --header-h: 4.5rem;
+    --shadow-volt: 0 0.75rem 2.5rem rgb(200 243 29 / 0.22);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
