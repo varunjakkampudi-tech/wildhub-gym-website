@@ -222,3 +222,23 @@ required fields incl. selects and date). Screen-reader speech itself
 remains unverified. Residual fix after re-check: scroll-margin-top extended
 to all focusable elements so lightbox focus-return cannot hide content
 under the sticky header.
+
+### Lighthouse CI gate (added 2026-12-17)
+
+`.github/workflows/lighthouse.yml` + `.lighthouserc.json`: desktop preset,
+3 runs, median asserted on every push/PR. Thresholds: Performance ≥0.90,
+Accessibility ≥0.95, SEO ≥0.95, CLS ≤0.1, TBT ≤300ms, plus audit-level
+errors for console errors, deprecated APIs, doctype/charset and
+permission-on-start audits.
+
+Best Practices category threshold is ≥0.75, deliberately: the first CI run
+scored 0.78 (Performance 98, Accessibility 100, SEO 100) with exactly six
+failed audits, none in our code — a Pexels/Cloudflare third-party cookie
+(`_cfuvid`) + related Issues-panel entries from hotlinked stock media, and
+four response-header audits (CSP-as-header, HSTS, COOP, clickjacking) that
+GitHub Pages cannot satisfy because it does not allow custom headers (the
+CI audit also runs against a local static server). PageSpeed Insights on
+the live site measured Best Practices 100 with its audit set. Raising this
+threshold requires self-hosting the stock media and/or a custom domain
+behind a CDN that can set security headers — tracked as future work, not
+hidden. The gate still fails on any regression below these floors.
