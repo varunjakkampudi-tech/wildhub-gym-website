@@ -153,7 +153,7 @@ must never be guessed. The validator catches drift between the two.
 - [ ] Instagram link + custom domain (slots ready)
 - [ ] Telugu language toggle
 - [x] PNG OG image (1200×630) for WhatsApp/social link previews
-- [x] Lighthouse measured on live site (2026-12-17: mobile 99/100/100/100,
+- [x] Lighthouse measured on live site (2026-12-17: mobile 100/100/100/100,
       desktop 100/100/100/100 — see docs/QUALITY.md); CI budget gate pending
 - [x] Live screenshots in docs/screenshots/ (desktop, tablet, mobile)
 

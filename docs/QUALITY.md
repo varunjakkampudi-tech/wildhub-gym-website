@@ -93,10 +93,15 @@ claim before that would be fabrication.
 
 ### Measured Lighthouse (live v2, PageSpeed Insights, 2026-12-17)
 
-- Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 100
-  (CLS 0.023, improved from 0.109 in v1; FCP/LCP 1.7s; TBT 0)
-- Desktop: 100 / 100 / 100 / 100
-- Analysis: https://pagespeed.web.dev/analysis/https-varunjakkampudi-tech-github-io-wildhub-gym-website/svlzxfdti9j5bl2xh39sf2?form_factor=mobile
+- First v2 run: Mobile Performance 99, Accessibility 100, Best Practices
+  100, SEO 100 (CLS 0.023, improved from 0.109 in v1; FCP/LCP 1.7s; TBT 0);
+  Desktop 100 / 100 / 100 / 100.
+  Analysis: https://pagespeed.web.dev/analysis/https-varunjakkampudi-tech-github-io-wildhub-gym-website/svlzxfdti9j5bl2xh39sf2?form_factor=mobile
+- Final run after image/mobile fixes (2026-12-17 11:43 IST):
+  **Mobile 100 / 100 / 100 / 100, Desktop 100 / 100 / 100 / 100**
+  (mobile FCP/LCP/Speed Index 1.1s, TBT 0ms, CLS 0.023; image-delivery
+  opportunity down 239 KiB → 57 KiB, hero compression only).
+  Analysis: https://pagespeed.web.dev/analysis/https-varunjakkampudi-tech-github-io-wildhub-gym-website/gm273oylutka473nhand6h?form_factor=mobile
 - Follow-ups applied after measurement: duplicate hero download removed
   (video poster dropped; hero img already present), training/gallery/about
   images server-cropped to display aspect with smaller srcset candidates,
@@ -104,7 +109,7 @@ claim before that would be fabrication.
   Google Fonts CSS remains render-blocking by design: the async pattern
   needs an inline handler the strict CSP blocks, and self-hosting would
   add binary font files; preload + preconnect are in place and the
-  measured mobile score is already 99. Re-measure after these fixes deploy.
+  measured mobile score reached 100 in the final run above.
 
 ### Live-QA fixes (2026-12-17, evidence: live desktop QA screenshots + local `npm run check`)
 
