@@ -1,10 +1,16 @@
-name: Visual geometry
+name: Visual regression
 
-# Hero text-fit regression gate (v5): measures rendered .hero-line /
-# .hero-eyebrow glyph geometry in headless Chrome at phone widths
-# (320–430px) via scripts/check-text-fit.mjs — zero npm dependencies,
-# CDP over Node's built-in WebSocket. Catches vw-sized nowrap hero
-# type overflowing narrow viewports, which unit tests cannot see.
+# Visual gates (v5 geometry, v5.1 screenshots):
+#  - Hero text-fit: rendered .hero-line/.hero-eyebrow/.hero-rating
+#    glyph geometry at phone sizes (320–430px, incl. short heights)
+#    via scripts/check-text-fit.mjs — catches vw-sized nowrap hero
+#    type overflowing narrow viewports and sticky-bar overlap.
+#  - Screenshot regression: deterministic viewport captures diffed
+#    (pixelmatch, 0.5% tolerance) against tests/screenshots/
+#    baselines via scripts/check-screenshots.mjs. On failure the
+#    actual/diff PNGs are uploaded as the visual-diff artifact.
+# Both drive headless Chrome over CDP (Node built-in WebSocket);
+# the only added devDeps are pngjs + pixelmatch for the diff.
 
 on:
   push:
@@ -20,12 +26,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  text-fit:
-    name: Hero text fit (320–430px)
+  visual:
+    name: Geometry + screenshot regression
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -33,8 +40,31 @@ jobs:
       - run: npm run build
       - name: Install Chrome
         id: chrome
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
       - name: Check hero text geometry
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run test:geometry
+      - name: Capture responsive screenshots (320-1440px)
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run screenshots:capture
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-${{ github.sha }}
+          path: artifacts/screenshots/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Check screenshot regression
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run test:screenshots
+      - name: Upload visual diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-diff
+          path: tests/screenshots/__actual__/
+          if-no-files-found: ignore
