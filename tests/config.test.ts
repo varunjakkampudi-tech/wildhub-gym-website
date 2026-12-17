@@ -29,3 +29,35 @@ describe('gym config integrity', () => {
     expect(GYM.geo.longitude).toBeCloseTo(81.494507, 6);
   });
 });
+
+import {
+  INSTAGRAM_URL,
+  OWNER_PHOTOS,
+  PRICING_PLANS,
+  TRAINER_PROFILES,
+  TRANSFORMATIONS,
+  TRIAL_OFFER,
+  ownerContentVisibility,
+} from '../src/config/gym';
+
+describe('owner-content slots (authenticity guard)', () => {
+  it('ships empty until the owner provides real content', () => {
+    expect(OWNER_PHOTOS).toEqual([]);
+    expect(PRICING_PLANS).toEqual([]);
+    expect(TRAINER_PROFILES).toEqual([]);
+    expect(TRANSFORMATIONS).toEqual([]);
+    expect(INSTAGRAM_URL).toBe('');
+    expect(TRIAL_OFFER.enabled).toBe(false);
+  });
+
+  it('hides every owner-content section while slots are empty', () => {
+    expect(ownerContentVisibility()).toEqual({
+      photos: false,
+      pricing: false,
+      trainers: false,
+      transformations: false,
+      instagram: false,
+      trial: false,
+    });
+  });
+});

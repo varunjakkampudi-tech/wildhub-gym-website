@@ -61,6 +61,12 @@
     display: block;
   }
 
+  /* Component display rules must never override the hidden attribute
+     (training filter, calculator CTA, form errors rely on it). */
+  [hidden] {
+    display: none !important;
+  }
+
   :focus-visible {
     outline: 3px solid var(--volt);
     outline-offset: 3px;

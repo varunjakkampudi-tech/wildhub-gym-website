@@ -1,0 +1,104 @@
+import {
+  bmiCategory,
+  calculateFitness,
+  validateCalculatorInput,
+  type CalculatorInput,
+} from '../src/lib/calculators';
+
+const base: CalculatorInput = {
+  sex: 'male',
+  age: 30,
+  heightCm: 175,
+  weightKg: 80,
+  activity: 'moderate',
+  goal: 'maintain',
+};
+
+describe('validateCalculatorInput', () => {
+  it('accepts a valid input', () => {
+    expect(validateCalculatorInput(base)).toEqual({});
+  });
+
+  it('rejects missing/invalid sex, activity and goal', () => {
+    const errors = validateCalculatorInput({ ...base, sex: '', activity: 'x', goal: 'y' });
+    expect(errors.sex).toBeTruthy();
+    expect(errors.activity).toBeTruthy();
+    expect(errors.goal).toBeTruthy();
+  });
+
+  it('rejects out-of-range and non-numeric measurements', () => {
+    expect(validateCalculatorInput({ ...base, age: 9 }).age).toBeTruthy();
+    expect(validateCalculatorInput({ ...base, age: 101 }).age).toBeTruthy();
+    expect(validateCalculatorInput({ ...base, heightCm: 99 }).heightCm).toBeTruthy();
+    expect(validateCalculatorInput({ ...base, heightCm: 251 }).heightCm).toBeTruthy();
+    expect(validateCalculatorInput({ ...base, weightKg: Number.NaN }).weightKg).toBeTruthy();
+    expect(validateCalculatorInput({ ...base, weightKg: 401 }).weightKg).toBeTruthy();
+  });
+
+  it('accepts boundary values', () => {
+    expect(validateCalculatorInput({ ...base, age: 10, heightCm: 100, weightKg: 25 })).toEqual({});
+    expect(validateCalculatorInput({ ...base, age: 100, heightCm: 250, weightKg: 400 })).toEqual(
+      {},
+    );
+  });
+});
+
+describe('bmiCategory boundaries (WHO)', () => {
+  it('classifies edges correctly', () => {
+    expect(bmiCategory(18.4)).toBe('Underweight');
+    expect(bmiCategory(18.5)).toBe('Healthy');
+    expect(bmiCategory(24.9)).toBe('Healthy');
+    expect(bmiCategory(25)).toBe('Overweight');
+    expect(bmiCategory(29.9)).toBe('Overweight');
+    expect(bmiCategory(30)).toBe('Obese');
+  });
+});
+
+describe('calculateFitness', () => {
+  it('computes BMI, BMR (Mifflin–St Jeor), TDEE for a male', () => {
+    const r = calculateFitness(base);
+    // BMI 80 / 1.75² = 26.122… → 26.1
+    expect(r.bmi).toBe(26.1);
+    expect(r.bmiCategory).toBe('Overweight');
+    // BMR 10·80 + 6.25·175 − 5·30 + 5 = 1748.75 → 1749
+    expect(r.bmr).toBe(1749);
+    // TDEE 1748.75 × 1.55 = 2710.56 → 2711
+    expect(r.tdee).toBe(2711);
+    expect(r.targetCalories).toBe(2711);
+    expect(r.proteinRange).toEqual([128, 176]);
+  });
+
+  it('applies the female BMR constant (−161)', () => {
+    const r = calculateFitness({ ...base, sex: 'female', activity: 'sedentary' });
+    // 800 + 1093.75 − 150 − 161 = 1582.75 → 1583; TDEE ×1.2 = 1899.3 → 1899
+    expect(r.bmr).toBe(1583);
+    expect(r.tdee).toBe(1899);
+  });
+
+  it('adjusts target for fat loss and muscle gain', () => {
+    expect(calculateFitness({ ...base, goal: 'lose' }).targetCalories).toBe(2211);
+    expect(calculateFitness({ ...base, goal: 'gain' }).targetCalories).toBe(3011);
+  });
+
+  it('never suggests eating below BMR for fat loss', () => {
+    // Small, sedentary person: TDEE − 500 would fall below BMR.
+    const r = calculateFitness({
+      sex: 'female',
+      age: 60,
+      heightCm: 150,
+      weightKg: 45,
+      activity: 'sedentary',
+      goal: 'lose',
+    });
+    expect(r.targetCalories).toBe(r.bmr);
+    expect(r.targetCalories).toBeGreaterThan(r.tdee - 500);
+  });
+
+  it('activity multipliers scale TDEE monotonically', () => {
+    const levels = ['sedentary', 'light', 'moderate', 'active', 'athlete'] as const;
+    const tdees = levels.map((activity) => calculateFitness({ ...base, activity }).tdee);
+    for (let i = 1; i < tdees.length; i += 1) {
+      expect(tdees[i]!).toBeGreaterThan(tdees[i - 1]!);
+    }
+  });
+});

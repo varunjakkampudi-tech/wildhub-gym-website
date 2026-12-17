@@ -45,6 +45,17 @@ const REQUIRED = [
   'Content-Security-Policy',
   'data-open-status',
   'data-enquiry-form',
+  'og-image.png',
+  'data-hero-video',
+  'data-goal-filter',
+  'data-gallery-item',
+  'data-lightbox',
+  'data-calculator-form',
+  'data-visit-form',
+  'Strength · Discipline · Transformation',
+  'See Real Gym Photos on Google Maps',
+  'Fees confirmed on WhatsApp',
+  'not medical advice',
   'Pexels', // illustrative-image credit
 ];
 for (const needle of REQUIRED) {
@@ -58,6 +69,12 @@ const FORBIDDEN = [
   /placeholder text|your text here|sample text/i,
   /₹\s?\d/,
   /Sunday[^<]{0,40}10:00 PM/,
+  // Authenticity guards: no invented offers/discounts/guarantees.
+  /free trial/i,
+  /student discount/i,
+  /\bguaranteed\b/i,
+  /before.?and.?after/i,
+  /instagram\.com/i,
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
@@ -69,11 +86,21 @@ check(Boolean(ldMatch), 'JSON-LD block not found');
 if (ldMatch) {
   try {
     const ld = JSON.parse(ldMatch[1]);
-    check(ld['@type'] === 'HealthClub', 'JSON-LD @type must be HealthClub');
-    check(ld.telephone === '+919848884752', 'JSON-LD telephone mismatch');
-    check(ld.aggregateRating?.reviewCount === '43', 'JSON-LD reviewCount mismatch');
-    const sunday = ld.openingHoursSpecification?.find((s) => s.dayOfWeek === 'Sunday');
+    const graph = Array.isArray(ld['@graph']) ? ld['@graph'] : [ld];
+    const club = graph.find((n) => n['@type'] === 'HealthClub');
+    check(Boolean(club), 'JSON-LD HealthClub node missing');
+    check(club?.telephone === '+919848884752', 'JSON-LD telephone mismatch');
+    check(club?.aggregateRating?.reviewCount === '43', 'JSON-LD reviewCount mismatch');
+    check(club?.aggregateRating?.ratingValue === '5.0', 'JSON-LD ratingValue mismatch');
+    check(club?.geo?.latitude === 16.542769, 'JSON-LD geo latitude mismatch');
+    const sunday = club?.openingHoursSpecification?.find((s) => s.dayOfWeek === 'Sunday');
     check(sunday?.closes === '10:00', 'JSON-LD Sunday close must be 10:00');
+    const faq = graph.find((n) => n['@type'] === 'FAQPage');
+    check(Boolean(faq), 'JSON-LD FAQPage node missing');
+    check(
+      Array.isArray(faq?.mainEntity) && faq.mainEntity.length >= 7,
+      'JSON-LD FAQPage must carry the visible FAQ questions',
+    );
   } catch (error) {
     failures.push(`JSON-LD does not parse: ${error.message}`);
   }
@@ -94,7 +121,7 @@ for (const file of [
   'sitemap.xml',
   'manifest.webmanifest',
   'favicon.svg',
-  'og-image.svg',
+  'og-image.png',
 ]) {
   check(existsSync(join(dist, file)), `dist/${file} missing`);
 }

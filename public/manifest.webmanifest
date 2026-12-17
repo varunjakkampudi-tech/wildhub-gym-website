@@ -1,12 +1,19 @@
 {
-  "background_color": "#0a0b08",
-  "description": "5-star rated gym near SRKR Engineering College, Chinnamiram. Open Mon–Sat 5 AM–9 PM.",
+  "background_color": "#0a0a0a",
+  "description": "5-star rated gym near SRKR Engineering College, Chinnamiram. Open Mon\u2013Sat 5 AM\u20139 PM.",
   "display": "standalone",
-  "icons": [{ "purpose": "any", "sizes": "any", "src": "favicon.svg", "type": "image/svg+xml" }],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "favicon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
   "lang": "en",
-  "name": "WILDHUB Gym — Chinnamiram, Bhimavaram",
+  "name": "WILDHUB Gym \u2014 Chinnamiram, Bhimavaram",
   "scope": ".",
   "short_name": "WILDHUB Gym",
   "start_url": ".",
-  "theme_color": "#0a0b08"
+  "theme_color": "#0a0a0a"
 }

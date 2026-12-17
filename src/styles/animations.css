@@ -93,4 +93,48 @@
       transition: none;
     }
   }
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1.02) translateY(0);
+    }
+    to {
+      transform: scale(1.12) translateY(-1.5%);
+    }
+  }
+  @keyframes light-sweep {
+    0%,
+    55% {
+      background-position: 120% 0;
+    }
+    85%,
+    100% {
+      background-position: -120% 0;
+    }
+  }
+  /* Section header line grows when revealed */
+  .section-head .eyebrow::before {
+    transition: width 0.9s var(--ease-out);
+  }
+  .js-reveal .section-head:not(.is-visible) .eyebrow::before {
+    width: 0;
+  }
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media img,
+    .hero-sweep {
+      animation: none;
+    }
+    .hero-video {
+      display: none;
+    }
+    .btn::after {
+      display: none;
+    }
+    .review-track {
+      scroll-behavior: auto;
+    }
+  }
 }

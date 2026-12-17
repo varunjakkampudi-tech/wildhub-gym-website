@@ -17,7 +17,10 @@
 Andhra Pradesh 534204 · [Google Maps](https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic) ·
 Call/WhatsApp **+91 98488 84752**
 
-<!-- Screenshot: add docs/screenshot.png (desktop hero) and docs/screenshot-mobile.png after first deploy. -->
+<!-- Screenshots: planned captures live in docs/screenshots/ (desktop-home.png,
+     tablet-home.png, mobile-home.png) — added after the v2 deploy so they show
+     production rendering. See docs/screenshots/README.md. No image links until
+     the files exist, to avoid broken previews. -->
 
 ## Why this stack
 
@@ -31,8 +34,25 @@ only _enhances_ it. If the gym later needs bookings/accounts, the pure logic lay
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 **Typography:** Anton (condensed poster display — gym-wall energy, single weight, tiny
-download) paired with Manrope (humanist, highly legible body text). Dark charcoal +
-electric volt theme with layered gradients, film grain and glass pills.
+download) paired with Manrope (humanist, highly legible body text). Anton was kept over
+Barlow Condensed/Oswald in v2: it is more distinctive at hero sizes, needs only one
+weight file, and pairs with Manrope without a third family. Brand palette:
+`#0A0A0A` background, `#181818` surface, `#C6FF00` accent, `#F5F5F5` text —
+all text pairs computed at WCAG AA or better (see `src/styles/tokens.css`).
+Custom claw-W logo mark in nav, footer and favicon; WILDHUB / Fitness Club ·
+Chinnamiram lockup.
+
+## What's new in v2
+
+Cinematic conditional-video hero with trust bar · custom brand identity ·
+interactive training goal filters · gallery with accessible lightbox ·
+trainer-guidance section · review carousel · membership comparison table ·
+BMI + daily-calorie calculators · hours-aware book-a-visit form ·
+HealthClub + FAQPage schema · owner-content config slots (photos, pricing,
+trainers, transformations, Instagram, trial) that stay hidden until the gym
+supplies real content. See [CHANGELOG.md](CHANGELOG.md) and the honest
+scorecard in [docs/QUALITY.md](docs/QUALITY.md) — technical completion vs
+business-content authenticity are scored separately there.
 
 ## Features
 
@@ -42,8 +62,10 @@ electric volt theme with layered gradients, film grain and glass pills.
   intent-specific prefilled messages, mobile sticky Call / WhatsApp / Directions bar.
 - **Enquiry builder** — validated form (name, goal, preferred time) that composes a
   ready-to-send WhatsApp message. Nothing is stored or submitted by the site.
-- **Reviews section** — 5.0 rating, 43 reviews, mention themes and paraphrased member
+- **Reviews carousel** — 5.0 rating, 43 reviews, mention themes and paraphrased member
   reviews from the public Google listing.
+- **Calculators + book-a-visit** — BMI/TDEE estimates and hours-aware visit
+  requests, both pure tested logic handing off to WhatsApp; nothing stored.
 - **Animation system** — hero entrance stagger, layered parallax, scroll reveal
   (IntersectionObserver), animated counters, marquee — all disabled under
   `prefers-reduced-motion`, and content is never hidden without JS.
@@ -59,15 +81,15 @@ electric volt theme with layered gradients, film grain and glass pills.
 
 ## Tech stack
 
-| Layer    | Choice                                                                         |
-| -------- | ------------------------------------------------------------------------------ |
-| Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)         |
-| Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)  |
-| UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture |
-| Tests    | Vitest (open-now edge cases, WhatsApp encoding, validation, config integrity)  |
-| Quality  | ESLint flat config + Prettier + custom content validator                       |
-| CI/CD    | GitHub Actions: CI quality gate + Pages deploy (`actions/deploy-pages`)        |
-| Hosting  | GitHub Pages (static, zero server cost)                                        |
+| Layer    | Choice                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------- |
+| Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                   |
+| Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)            |
+| UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture           |
+| Tests    | Vitest, 51 tests (open-now, WhatsApp, validation, calculators, booking, filters, config) |
+| Quality  | ESLint flat config + Prettier + custom content validator                                 |
+| CI/CD    | GitHub Actions: CI quality gate + Pages deploy (`actions/deploy-pages`)                  |
+| Hosting  | GitHub Pages (static, zero server cost)                                                  |
 
 ## Getting started
 
@@ -104,7 +126,7 @@ npm run dev        # http://localhost:5173
 │   └── main.ts             # Composition root
 ├── tests/                  # Vitest unit tests for lib + config
 ├── scripts/validate.mjs    # Build-content gate (facts, meta, assets)
-├── docs/                   # Architecture + content guide
+├── docs/                   # Architecture, content guide, quality scorecard, screenshots/
 └── .github/                # CI, Pages deploy, Dependabot, templates
 ```
 
@@ -124,11 +146,14 @@ must never be guessed. The validator catches drift between the two.
 
 ## Roadmap
 
-- [ ] Real gym photography (replace illustrative Pexels imagery with owner-approved photos)
-- [ ] Published fee table — only after owner confirms prices
+- [ ] Real gym photography (owner-approved; config slot ready — see CONTENT_GUIDE)
+- [ ] Published fee table — only after owner confirms prices (slot ready)
+- [ ] Trainer profiles + transformations with consent (slots ready)
+- [ ] Instagram link + custom domain (slots ready)
 - [ ] Telugu language toggle
-- [ ] Custom domain + PNG OG image (1200×630)
-- [ ] Lighthouse CI budget gate in GitHub Actions
+- [x] PNG OG image (1200×630) for WhatsApp/social link previews
+- [ ] Lighthouse measurement on live site + CI budget gate
+- [ ] Live screenshots in docs/screenshots/
 
 ## License
 

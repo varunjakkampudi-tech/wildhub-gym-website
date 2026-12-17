@@ -1,0 +1,133 @@
+import {
+  calculateFitness,
+  validateCalculatorInput,
+  type CalculatorErrors,
+} from '../lib/calculators';
+import {
+  formatVisitDate,
+  slotLabel,
+  todayIsoInGymTimeZone,
+  validateVisit,
+  type VisitErrors,
+} from '../lib/booking';
+import { whatsappLink } from '../lib/whatsapp';
+
+function renderErrors(
+  form: HTMLFormElement,
+  errors: Record<string, string | undefined>,
+  fields: readonly string[],
+): void {
+  for (const field of fields) {
+    const input = form.elements.namedItem(field) as HTMLElement | null;
+    const errorEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+    const message = errors[field];
+    if (errorEl) {
+      errorEl.textContent = message ?? '';
+      errorEl.hidden = !message;
+    }
+    input?.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+}
+
+function focusFirstInvalid(
+  form: HTMLFormElement,
+  errors: Record<string, string | undefined>,
+  fields: readonly string[],
+): void {
+  const first = fields.find((f) => errors[f]);
+  if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+}
+
+const CALC_FIELDS = ['sex', 'age', 'heightCm', 'weightKg', 'activity', 'goal'] as const;
+
+/** BMI + calorie calculator. Computes locally; nothing is sent/stored. */
+export function initCalculator(): void {
+  const form = document.querySelector<HTMLFormElement>('[data-calculator-form]');
+  if (!form) return;
+  const results = form.querySelector<HTMLElement>('[data-calculator-results]');
+  const waCta = form.querySelector<HTMLAnchorElement>('[data-calculator-whatsapp]');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const input = {
+      sex: String(data.get('sex') ?? ''),
+      age: Number(data.get('age')),
+      heightCm: Number(data.get('heightCm')),
+      weightKg: Number(data.get('weightKg')),
+      activity: String(data.get('activity') ?? ''),
+      goal: String(data.get('goal') ?? ''),
+    };
+    const errors: CalculatorErrors = validateCalculatorInput(input);
+    renderErrors(form, errors, CALC_FIELDS);
+    if (Object.keys(errors).length > 0) {
+      if (results) results.hidden = true;
+      focusFirstInvalid(form, errors, CALC_FIELDS);
+      return;
+    }
+
+    const result = calculateFitness(input);
+    const set = (key: string, value: string): void => {
+      const el = form.querySelector<HTMLElement>(`[data-result="${key}"]`);
+      if (el) el.textContent = value;
+    };
+    set('bmi', result.bmi.toFixed(1));
+    set('bmiCategory', result.bmiCategory);
+    set('bmr', `${result.bmr.toLocaleString('en-IN')} kcal`);
+    set('tdee', `${result.tdee.toLocaleString('en-IN')} kcal/day`);
+    set('target', `${result.targetCalories.toLocaleString('en-IN')} kcal/day`);
+    set('protein', `${result.proteinRange[0]}–${result.proteinRange[1]} g/day`);
+    if (results) results.hidden = false;
+    if (waCta) {
+      waCta.href = whatsappLink(
+        `Hi WILDHUB Gym! I used your website calculator — BMI ${result.bmi.toFixed(1)} (${result.bmiCategory}), estimated maintenance ${result.tdee} kcal/day, goal target ${result.targetCalories} kcal/day. Please guide me on training and membership.`,
+      );
+      waCta.hidden = false;
+    }
+  });
+}
+
+const VISIT_FIELDS = ['visitName', 'visitDate', 'visitSlot', 'visitGoal'] as const;
+
+/** Book-a-visit request → WhatsApp message for gym confirmation. */
+export function initVisitForm(): void {
+  const form = document.querySelector<HTMLFormElement>('[data-visit-form]');
+  if (!form) return;
+  const status = form.querySelector<HTMLElement>('[data-visit-status]');
+  const dateInput = form.elements.namedItem('visitDate') as HTMLInputElement | null;
+  if (dateInput) dateInput.min = todayIsoInGymTimeZone();
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const input = {
+      name: String(data.get('visitName') ?? ''),
+      date: String(data.get('visitDate') ?? ''),
+      slotMinutes: Number(data.get('visitSlot')),
+      goal: String(data.get('visitGoal') ?? ''),
+    };
+    const rawErrors: VisitErrors = validateVisit(input, todayIsoInGymTimeZone());
+    const errors: Record<string, string | undefined> = {
+      visitName: rawErrors.name,
+      visitDate: rawErrors.date,
+      visitSlot: rawErrors.slot,
+      visitGoal: rawErrors.goal,
+    };
+    renderErrors(form, errors, VISIT_FIELDS);
+    if (Object.keys(rawErrors).length > 0) {
+      if (status) status.textContent = 'Please fix the highlighted fields and try again.';
+      focusFirstInvalid(form, errors, VISIT_FIELDS);
+      return;
+    }
+    if (status) {
+      status.textContent = 'Opening WhatsApp — the gym will confirm your visit there.';
+    }
+    const message = [
+      `Hi WILDHUB Gym! I'm ${input.name.trim()}.`,
+      `I would like to visit the gym on ${formatVisitDate(input.date)} at ${slotLabel(input.slotMinutes)}.`,
+      `My goal: ${input.goal.trim()}.`,
+      'Please confirm if this time works. Thank you!',
+    ].join('\n');
+    window.open(whatsappLink(message), '_blank', 'noopener');
+  });
+}

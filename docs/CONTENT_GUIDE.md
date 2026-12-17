@@ -50,3 +50,63 @@ Page photos are illustrative Pexels stock (credited in the footer) — never cap
 them as the actual gym. Real photos live on the Google Maps listing, linked from the
 reviews section and footer. Replace with owner-approved real photography when available
 (keep `srcset`, lazy loading and descriptive alt text).
+
+## Owner-content slots — how real content is added
+
+`src/config/gym.ts` ends with typed, currently-empty slots. The UI hides the
+related sections while they are empty and renders them when populated — no
+restructuring. In the same change, update the mirrored static copy in
+`index.html` and run `npm run check` (the validator guards fact drift and
+blocks invented claims).
+
+Example shapes below are **examples only — not live data**. Never copy an
+example value into production.
+
+```ts
+// Real photos (replace illustrative stock; keep alt text honest)
+OWNER_PHOTOS = [
+  { src: 'photos/floor-1.webp', alt: 'WILDHUB free-weight area', caption: 'Free weights' },
+];
+
+// Pricing (owner-confirmed text only)
+PRICING_PLANS = [
+  {
+    name: 'Monthly',
+    priceLabel: '₹X/month',
+    duration: '1 month',
+    benefits: ['Full gym access'],
+    featured: true,
+  },
+];
+
+// Trainer profiles (real people, real qualifications)
+TRAINER_PROFILES = [
+  {
+    name: 'Example Name',
+    role: 'Head Trainer',
+    qualifications: ['Example certification'],
+    photoSrc: 'photos/trainer.webp',
+  },
+];
+
+// Transformations (only with written member consent on file)
+TRANSFORMATIONS = [
+  { memberLabel: 'Member, 6 months', resultSummary: 'Example result', consentConfirmed: true },
+];
+
+INSTAGRAM_URL = 'https://www.instagram.com/example-handle/';
+TRIAL_OFFER = { enabled: true, label: 'Example trial label', terms: 'Example terms' };
+```
+
+### Photo shot list for the owner
+
+Wide floor shot · dumbbell rack · cable crossover · benches · mirrors/mats ·
+reception · exterior/signage · trainers coaching (with permission) ·
+members training (with permission). Landscape, well-lit, no filters that
+misrepresent the space. WebP/AVIF, hero ≥1600px wide, gallery ≥1200px.
+
+### What stays forbidden until verified
+
+Prices, discounts, trial offers, trainer credentials, transformation claims,
+social handles and amenities must never be guessed — the validator fails the
+build on invented-price patterns and trial/discount/guarantee wording.

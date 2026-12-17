@@ -9,7 +9,7 @@
       content="WILDHUB Gym, Chinnamiram (Bhimavaram) — rated 5.0 from 43 Google reviews. Strength, free weights and cable training near SRKR Engineering College. Open Mon–Sat 5 AM–9 PM, Sun 6–10 AM. Call or WhatsApp +91 98488 84752."
     />
     <link rel="canonical" href="https://varunjakkampudi-tech.github.io/wildhub-gym-website/" />
-    <meta name="theme-color" content="#0a0b08" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="robots" content="index, follow" />
     <!--
       Content-Security-Policy: self + Google Fonts + Pexels images +
@@ -18,7 +18,7 @@
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pexels.com data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pexels.com data:; media-src https://videos.pexels.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me"
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -33,8 +33,11 @@
     <meta property="og:url" content="https://varunjakkampudi-tech.github.io/wildhub-gym-website/" />
     <meta
       property="og:image"
-      content="https://varunjakkampudi-tech.github.io/wildhub-gym-website/og-image.svg"
+      content="https://varunjakkampudi-tech.github.io/wildhub-gym-website/og-image.png"
     />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="WILDHUB Gym — Chinnamiram, Bhimavaram" />
     <meta
@@ -43,7 +46,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://varunjakkampudi-tech.github.io/wildhub-gym-website/og-image.svg"
+      content="https://varunjakkampudi-tech.github.io/wildhub-gym-website/og-image.png"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,39 +60,122 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "HealthClub",
-        "name": "WILDHUB Gym",
-        "description": "Fitness center in Chinnamiram, Bhimavaram, near SRKR Engineering College.",
-        "url": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/",
-        "telephone": "+919848884752",
-        "priceRange": "Ask on WhatsApp",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram",
-          "addressLocality": "Chinamiram Rural",
-          "addressRegion": "Andhra Pradesh",
-          "postalCode": "534204",
-          "addressCountry": "IN"
-        },
-        "geo": { "@type": "GeoCoordinates", "latitude": 16.542769, "longitude": 81.494507 },
-        "hasMap": "https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "reviewCount": "43"
-        },
-        "openingHoursSpecification": [
+        "@graph": [
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "05:00",
-            "closes": "21:00"
+            "@type": "HealthClub",
+            "@id": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/#gym",
+            "name": "WILDHUB Gym",
+            "slogan": "Train wild. Stay consistent.",
+            "description": "Fitness center in Chinnamiram, Bhimavaram, near SRKR Engineering College.",
+            "url": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/",
+            "telephone": "+919848884752",
+            "priceRange": "Ask on WhatsApp",
+            "image": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/og-image.png",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram",
+              "addressLocality": "Chinamiram Rural",
+              "addressRegion": "Andhra Pradesh",
+              "postalCode": "534204",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 16.542769,
+              "longitude": 81.494507
+            },
+            "hasMap": "https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic",
+            "sameAs": ["https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"],
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "reviewCount": "43",
+              "bestRating": "5"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "05:00",
+                "closes": "21:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Sunday",
+                "opens": "06:00",
+                "closes": "10:00"
+              }
+            ]
           },
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
-            "opens": "06:00",
-            "closes": "10:00"
+            "@type": "FAQPage",
+            "@id": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are the gym timings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Monday to Saturday, 5:00 AM to 9:00 PM. On Sunday the gym is open in the morning only, 6:00 AM to 10:00 AM."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where exactly is WILDHUB Gym?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "3rd Floor, Chanti Raju Plaza, near SRKR Engineering College, Chinnamiram, Chinamiram Rural, Andhra Pradesh 534204 (Bhimavaram area). Plus code: GFVV+4R."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much is the membership fee?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fees aren't published online, and plans can change. Message the gym on WhatsApp at +91 98488 84752 mentioning monthly, quarterly, annual or student, and the gym will reply with current details."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "I'm a complete beginner. Is this gym for me?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Reviewers specifically call WILDHUB beginner-friendly, and trainer guidance is the most-praised theme in its 43 five-star Google reviews."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I join?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Send a WhatsApp message or call 098488 84752, confirm the plan and fees, then visit the gym during open hours to complete joining."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is personal training or diet guidance available?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ask the gym directly on WhatsApp. Availability and pricing for one-to-one coaching and diet guidance aren't published online."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I visit before joining?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Message or call ahead so the team knows you're coming, then drop in during open hours. You can request a visit time using the book-a-visit form on this page; the gym confirms on WhatsApp."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the website store my calculator or form data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The BMI/calorie calculator and forms run entirely on your device. Nothing is stored or submitted by this website; forms only prepare a WhatsApp message for you to send."
+                }
+              }
+            ]
           }
         ]
       }
@@ -101,16 +187,23 @@
     <header class="site-header" data-header>
       <div class="container header-inner">
         <a class="brand" href="#home" aria-label="WILDHUB Gym — home">
-          <span class="brand-mark" aria-hidden="true">W</span>
-          <span>Wild<em>hub</em> Gym</span>
+          <span class="brand-mark" aria-hidden="true"
+            ><svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path
+                d="M6 10l9 44h7l6-28 4 28h7l9-44h-9l-5 24-5-24h-7l-5 24-4-24z"
+                fill="currentColor"
+              />
+              <path d="M48 6l4 10-9-3z" fill="currentColor" opacity=".65" /></svg
+          ></span>
+          <span class="brand-text">WILD<em>HUB</em><small>Fitness Club · Chinnamiram</small></span>
         </a>
         <nav class="main-nav" aria-label="Primary">
-          <a href="#about">Why Us</a>
           <a href="#training">Training</a>
-          <a href="#reviews">Reviews</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#trainers">Trainers</a>
           <a href="#membership">Membership</a>
-          <a href="#timings">Timings</a>
-          <a href="#location">Location</a>
+          <a href="#tools">Calculators</a>
+          <a href="#visit">Book a Visit</a>
         </nav>
         <div class="header-actions">
           <a
@@ -147,12 +240,12 @@
     <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
       <div class="container">
         <nav aria-label="Mobile">
-          <a href="#about">Why Us</a>
           <a href="#training">Training</a>
-          <a href="#reviews">Reviews</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#trainers">Trainers</a>
           <a href="#membership">Membership</a>
-          <a href="#timings">Timings</a>
-          <a href="#location">Location</a>
+          <a href="#tools">Calculators</a>
+          <a href="#visit">Book a Visit</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Enquire</a>
         </nav>
@@ -164,11 +257,11 @@
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero-media" data-parallax="0.12" aria-hidden="true">
           <img
-            src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600"
             srcset="
-              https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=800   800w,
-              https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w,
-              https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w
+              https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800   800w,
+              https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200 1200w,
+              https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600 1600w
             "
             sizes="100vw"
             alt=""
@@ -177,7 +270,20 @@
             fetchpriority="high"
           />
         </div>
+        <video
+          class="hero-video"
+          data-hero-video
+          data-src="https://videos.pexels.com/video-files/10483846/10483846-sd_960_506_25fps.mp4"
+          poster="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
         <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-sweep" aria-hidden="true"></div>
         <div class="hero-ghost" data-parallax="-0.06" aria-hidden="true">Wild</div>
 
         <div class="container">
@@ -191,6 +297,7 @@
           <h1 id="hero-title" class="hero-rise d-1">
             Train <span class="accent">wild.</span><br />Stay consistent.
           </h1>
+          <p class="hero-kicker hero-rise d-2">Strength · Discipline · Transformation</p>
           <p class="hero-sub hero-rise d-2">
             WILDHUB Gym is Chinnamiram's 5-star rated fitness center — supportive trainers, a
             motivating atmosphere and the equipment you need, minutes from SRKR Engineering College,
@@ -264,6 +371,12 @@
               <b>16 hrs</b>
               <span>Open every weekday</span>
             </div>
+          </div>
+          <div class="trust-bar hero-rise d-4" aria-label="Why members trust WILDHUB">
+            <span>★★★★★ 5.0 from 43 Google reviews</span>
+            <span data-open-status>Mon–Sat 5 AM–9 PM · Sun 6–10 AM</span>
+            <span>Near SRKR Engineering College</span>
+            <span>Fees confirmed on WhatsApp — no guesswork</span>
           </div>
         </div>
       </section>
@@ -368,10 +481,10 @@
           </div>
           <div class="photo-frame" data-reveal>
             <img
-              src="https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              src="https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200"
               srcset="
-                https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&w=800   800w,
-                https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w
+                https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800   800w,
+                https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1200 1200w
               "
               sizes="(min-width: 56rem) 42vw, 92vw"
               alt="Illustrative photo of a dumbbell rack against a brick wall in a gym"
@@ -397,10 +510,54 @@
               and mirrors across a bright, brick-walled floor. Here's how members train:
             </p>
           </div>
-          <div class="grid grid--4">
-            <article class="zone-card" data-reveal>
+          <div class="filter-bar" role="group" aria-label="Filter training by goal" data-reveal>
+            <button type="button" class="filter-btn" data-goal-filter="all" aria-pressed="true">
+              All goals
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-goal-filter="strength"
+              aria-pressed="false"
+            >
+              Strength
+            </button>
+            <button type="button" class="filter-btn" data-goal-filter="muscle" aria-pressed="false">
+              Muscle
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-goal-filter="fat-loss"
+              aria-pressed="false"
+            >
+              Fat loss
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-goal-filter="beginner"
+              aria-pressed="false"
+            >
+              Beginner
+            </button>
+          </div>
+          <p class="visually-hidden" role="status" data-filter-status></p>
+          <div class="grid grid--4" data-training-grid>
+            <article
+              class="zone-card"
+              data-training-card
+              data-goals="strength muscle"
+              data-tilt
+              data-reveal
+            >
               <img
-                src="https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&w=900"
+                src="https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
                 alt="Illustrative photo of heavy dumbbells in a gym"
                 width="900"
                 height="1100"
@@ -411,11 +568,31 @@
                 <span class="zone-tag">Free weights</span>
                 <h3>Strength &amp; Muscle</h3>
                 <p>Dumbbells and benches for progressive strength and muscle-building work.</p>
+                <p class="zone-focus">Focus: progressive overload · compound lifts · form first</p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="strength and muscle training with free weights"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
               </div>
             </article>
-            <article class="zone-card" data-reveal>
+            <article
+              class="zone-card"
+              data-training-card
+              data-goals="strength muscle beginner"
+              data-tilt
+              data-reveal
+            >
               <img
-                src="https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&w=900"
+                src="https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
                 alt="Illustrative photo of cable machine training in a gym"
                 width="900"
                 height="1100"
@@ -428,11 +605,109 @@
                 <p>
                   Cable crossover and functional movements for full-body, joint-friendly training.
                 </p>
+                <p class="zone-focus">
+                  Focus: full-body strength · joint-friendly angles · control
+                </p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="cable and functional training"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
               </div>
             </article>
-            <article class="zone-card" data-reveal>
+            <article
+              class="zone-card"
+              data-training-card
+              data-goals="strength muscle"
+              data-tilt
+              data-reveal
+            >
               <img
-                src="https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&w=900"
+                src="https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
+                alt="Illustrative photo of bench press training in a gym"
+                width="900"
+                height="1100"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="zone-card-body">
+                <span class="zone-tag">Bench &amp; press</span>
+                <h3>Pressing Power</h3>
+                <p>
+                  Benches for pressing strength — chest, shoulders and triceps built with guided
+                  progression.
+                </p>
+                <p class="zone-focus">Focus: bench technique · shoulder health · spotting</p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="bench press and pressing training"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
+              </div>
+            </article>
+            <article
+              class="zone-card"
+              data-training-card
+              data-goals="fat-loss beginner"
+              data-tilt
+              data-reveal
+            >
+              <img
+                src="https://images.pexels.com/photos/14898419/pexels-photo-14898419.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/14898419/pexels-photo-14898419.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/14898419/pexels-photo-14898419.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
+                alt="Illustrative photo of kettlebell training in a dark gym"
+                width="900"
+                height="1100"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="zone-card-body">
+                <span class="zone-tag">Conditioning</span>
+                <h3>Fat-Loss Conditioning</h3>
+                <p>
+                  High-energy conditioning work to raise your burn while keeping muscle — pace set
+                  with your trainer.
+                </p>
+                <p class="zone-focus">Focus: conditioning circuits · consistency · recovery</p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="fat-loss conditioning training"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
+              </div>
+            </article>
+            <article
+              class="zone-card"
+              data-training-card
+              data-goals="beginner fat-loss"
+              data-tilt
+              data-reveal
+            >
+              <img
+                src="https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
                 alt="Illustrative photo of a woman training with weights in a gym"
                 width="900"
                 height="1100"
@@ -446,11 +721,63 @@
                   New to the gym? Reviewers call WILDHUB beginner-friendly — ask the trainers where
                   to start.
                 </p>
+                <p class="zone-focus">Focus: first-week plan · machine basics · confidence</p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="beginner guidance to start training"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
               </div>
             </article>
-            <article class="zone-card" data-reveal>
+            <article
+              class="zone-card"
+              data-training-card
+              data-goals="beginner strength"
+              data-tilt
+              data-reveal
+            >
               <img
-                src="https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&w=900"
+                src="https://images.pexels.com/photos/6455901/pexels-photo-6455901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/6455901/pexels-photo-6455901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/6455901/pexels-photo-6455901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
+                alt="Illustrative photo of a trainer guiding a member with a dumbbell"
+                width="900"
+                height="1100"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="zone-card-body">
+                <span class="zone-tag">Trainer guided</span>
+                <h3>Guided Form Checks</h3>
+                <p>
+                  Trainer guidance is the most-praised theme in member reviews — get your form
+                  checked as you learn.
+                </p>
+                <p class="zone-focus">Focus: technique · safe loading · steady progress</p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="trainer-guided form checks"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
+              </div>
+            </article>
+            <article class="zone-card" data-training-card data-goals="muscle" data-tilt data-reveal>
+              <img
+                src="https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
                 alt="Illustrative photo of dumbbell curl training in a gym"
                 width="900"
                 height="1100"
@@ -458,14 +785,69 @@
                 decoding="async"
               />
               <div class="zone-card-body">
-                <span class="zone-tag">Your goal</span>
-                <h3>Weight &amp; Fitness Goals</h3>
+                <span class="zone-tag">Arms &amp; detail</span>
+                <h3>Muscle Detail Work</h3>
+                <p>Curls, raises and cable finishers to round out a balanced, strong physique.</p>
+                <p class="zone-focus">Focus: arms · shoulders · mind-muscle connection</p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="muscle-building detail work"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
+              </div>
+            </article>
+            <article
+              class="zone-card"
+              data-training-card
+              data-goals="strength muscle fat-loss beginner"
+              data-tilt
+              data-reveal
+            >
+              <img
+                src="https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"
+                srcset="
+                  https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600 600w,
+                  https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900 900w
+                "
+                sizes="(min-width: 56rem) 24vw, 92vw"
+                alt="Illustrative photo of a dumbbell rack against a brick wall in a gym"
+                width="900"
+                height="1100"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="zone-card-body">
+                <span class="zone-tag">The floor</span>
+                <h3>Train Your Way</h3>
                 <p>
-                  Weight loss, general fitness or athletic goals — message us and discuss your plan.
+                  Mirrors, mats and organised equipment across a bright, brick-walled floor — your
+                  routine, your pace.
                 </p>
+                <p class="zone-focus">Focus: your goal · your schedule · 5 AM starts</p>
+                <a
+                  class="zone-cta"
+                  data-training-intent="training at WILDHUB"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask trainer →</a
+                >
               </div>
             </article>
           </div>
+          <p class="text-muted mt-2">
+            Training photos are illustrative stock images. Listing photos show the real floor: cable
+            crossover, benches, dumbbells, mats and mirrors.
+            <a
+              href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+              >See real gym photos on Google Maps →</a
+            >
+          </p>
 
           <div class="grid grid--3 mt-2">
             <article class="card" data-reveal>
@@ -534,6 +916,277 @@
         </div>
       </section>
 
+      <!-- ================= GALLERY ================= -->
+      <section class="section" id="gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Gallery</p>
+            <h2 id="gallery-title">Inside the <span class="accent">training mood</span></h2>
+            <p>
+              These are illustrative stock photos of the training style — not photos of WILDHUB
+              itself. The real floor, equipment and member photos are on the gym's Google listing.
+            </p>
+          </div>
+          <div class="gallery-grid" data-reveal>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of deadlift training"
+              data-caption="Deadlift strength work (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Deadlift strength work (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of deadlift training"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Deadlift strength work (illustrative)</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of dumbbell rack by a brick wall"
+              data-caption="Free-weight area (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Free-weight area (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of dumbbell rack by a brick wall"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Free-weight area (illustrative)</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of cable machine training"
+              data-caption="Cable training (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Cable training (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/5327495/pexels-photo-5327495.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of cable machine training"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Cable training (illustrative)</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of bench press training"
+              data-caption="Bench pressing (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Bench pressing (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of bench press training"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Bench pressing (illustrative)</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of a woman training with weights"
+              data-caption="Strength training for all levels (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Strength training for all levels (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/3757943/pexels-photo-3757943.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of a woman training with weights"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Strength training for all levels (illustrative)</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/6455901/pexels-photo-6455901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of a trainer guiding a member"
+              data-caption="Trainer guidance (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Trainer guidance (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/6455901/pexels-photo-6455901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/6455901/pexels-photo-6455901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/6455901/pexels-photo-6455901.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of a trainer guiding a member"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Trainer guidance (illustrative)</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/14898419/pexels-photo-14898419.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of kettlebell training"
+              data-caption="Conditioning work (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Conditioning work (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/14898419/pexels-photo-14898419.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/14898419/pexels-photo-14898419.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/14898419/pexels-photo-14898419.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of kettlebell training"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Conditioning work (illustrative)</span>
+            </button>
+            <button
+              type="button"
+              class="gallery-item"
+              data-gallery-item
+              data-full="https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1400"
+              data-alt="Illustrative photo of dumbbell curl training"
+              data-caption="Arm training (illustrative). Real WILDHUB photos are on Google Maps."
+              aria-label="Open larger illustrative photo: Arm training (illustrative)"
+            >
+              <img
+                src="https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700"
+                srcset="
+                  https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=500 500w,
+                  https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=700 700w
+                "
+                sizes="(min-width: 56rem) 24vw, 46vw"
+                alt="Illustrative photo of dumbbell curl training"
+                width="700"
+                height="525"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Arm training (illustrative)</span>
+            </button>
+          </div>
+          <div class="gallery-cta" data-reveal>
+            <p>
+              <strong>Want the real thing?</strong> See actual WILDHUB Gym photos, reviews and
+              directions on Google Maps.
+            </p>
+            <a
+              class="btn btn--volt"
+              href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+              >See Real Gym Photos on Google Maps</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TRAINERS ================= -->
+      <section class="section" id="trainers" aria-labelledby="trainers-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Trainer guidance</p>
+            <h2 id="trainers-title">
+              Guidance members <span class="accent">actually praise</span>
+            </h2>
+            <p>
+              Trainers are the most-mentioned theme in WILDHUB's 43 five-star Google reviews (8
+              mentions). We won't invent trainer names or qualifications here — meet the team in
+              person and judge for yourself.
+            </p>
+          </div>
+          <div class="grid grid--3">
+            <article class="card" data-tilt data-reveal>
+              <h3>Beginners, guided</h3>
+              <p>
+                Reviewers call the gym beginner-friendly. Ask the trainers where to start, how to
+                use each station safely, and how to progress week by week.
+              </p>
+            </article>
+            <article class="card" data-tilt data-reveal>
+              <h3>Form before ego</h3>
+              <p>
+                Good equipment only works with good technique. Get your lifts checked, load
+                sensibly, and build strength that lasts.
+              </p>
+            </article>
+            <article class="card" data-tilt data-reveal>
+              <h3>Atmosphere that pulls you back</h3>
+              <p>
+                Motivating atmosphere is the second most-mentioned review theme (6 mentions) —
+                consistency is easier when the floor feels right.
+              </p>
+            </article>
+          </div>
+          <div class="hero-ctas" data-reveal>
+            <a
+              class="btn btn--whatsapp"
+              href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20meet%20the%20trainers%20and%20see%20the%20gym.%20When%20can%20I%20visit%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Meet the Trainers — Ask on WhatsApp</a
+            >
+            <a class="btn btn--ghost" href="#visit">Book a Visit</a>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= REVIEWS ================= -->
       <section class="section" id="reviews" aria-labelledby="reviews-title">
         <div class="container">
@@ -561,7 +1214,20 @@
             </div>
           </div>
 
-          <div class="grid grid--3">
+          <div class="carousel-controls" data-reveal>
+            <button type="button" class="icon-btn" data-review-prev aria-label="Previous reviews">
+              ←
+            </button>
+            <button type="button" class="icon-btn" data-review-next aria-label="Next reviews">
+              →
+            </button>
+          </div>
+          <div
+            class="review-track"
+            data-review-track
+            tabindex="0"
+            aria-label="Member reviews, scrollable"
+          >
             <article class="card review-card" data-reveal>
               <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
               <blockquote>
@@ -706,6 +1372,367 @@
               <a class="btn btn--ghost" href="#contact">Build My Enquiry</a>
             </article>
           </div>
+        </div>
+      </section>
+
+      <div class="compare-wrap" data-reveal>
+        <h3 class="compare-title">Compare membership options</h3>
+        <p class="text-muted">
+          Fees are not published online — every option below is confirmed by the gym on WhatsApp. No
+          invented prices, ever.
+        </p>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <caption class="visually-hidden">
+              Membership comparison. Fees confirmed on WhatsApp.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Plan</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Best for</th>
+                <th scope="col">Flexibility</th>
+                <th scope="col">Fees</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Monthly</th>
+                <td>1 month</td>
+                <td>Trying the floor, building the habit</td>
+                <td>Highest — renew month to month</td>
+                <td>
+                  <a
+                    data-membership-intent="a monthly membership"
+                    href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20share%20membership%20fees%20and%20details."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ask Monthly →</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Quarterly</th>
+                <td>3 months</td>
+                <td>Seeing real strength and body-composition change</td>
+                <td>Balanced commitment</td>
+                <td>
+                  <a
+                    data-membership-intent="a quarterly (3-month) membership"
+                    href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20share%20membership%20fees%20and%20details."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ask Quarterly →</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Annual</th>
+                <td>12 months</td>
+                <td>Long-term transformation, best routine</td>
+                <td>Lowest flexibility, ask about best value</td>
+                <td>
+                  <a
+                    data-membership-intent="an annual membership"
+                    href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20share%20membership%20fees%20and%20details."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ask Annual →</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Student</th>
+                <td>Ask the gym</td>
+                <td>SRKR and nearby students</td>
+                <td>Ask about student pricing/timings</td>
+                <td>
+                  <a
+                    data-membership-intent="a student membership"
+                    href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20share%20membership%20fees%20and%20details."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ask Student →</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Personal Training</th>
+                <td>Ask the gym</td>
+                <td>One-to-one coaching, structured plan, diet guidance questions</td>
+                <td>Fully personalised — ask availability</td>
+                <td>
+                  <a
+                    data-membership-intent="personal training"
+                    href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20share%20membership%20fees%20and%20details."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ask PT →</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= CALCULATORS ================= -->
+      <section class="section" id="tools" aria-labelledby="tools-title">
+        <div class="container split">
+          <div data-reveal>
+            <p class="eyebrow">Fitness tools</p>
+            <h2 id="tools-title" class="display-2">
+              Know your <span class="accent">starting point</span>
+            </h2>
+            <p class="lead mt-2">
+              Estimate your BMI and daily calorie needs in seconds — then send the result to WILDHUB
+              on WhatsApp for a training conversation.
+            </p>
+            <ul class="check-list">
+              <li>
+                <span
+                  ><strong>Private by design</strong> — calculations run on your device. Nothing is
+                  stored or submitted by this website.</span
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>Honest estimates</strong> — Mifflin–St Jeor equation, the standard
+                  general-population formula.</span
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>Next step included</strong> — one tap sends your numbers to the gym for
+                  guidance.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <form class="form-card" data-calculator-form novalidate data-reveal>
+            <div class="form-grid">
+              <div class="field">
+                <label for="calc-sex">Sex</label>
+                <select id="calc-sex" name="sex" aria-describedby="error-sex" required>
+                  <option value="">Select…</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+                <p class="field-error" id="error-sex" data-error-for="sex" hidden></p>
+              </div>
+              <div class="field">
+                <label for="calc-age">Age (years)</label>
+                <input
+                  id="calc-age"
+                  name="age"
+                  type="number"
+                  inputmode="numeric"
+                  min="10"
+                  max="100"
+                  placeholder="e.g. 24"
+                  aria-describedby="error-age"
+                  required
+                />
+                <p class="field-error" id="error-age" data-error-for="age" hidden></p>
+              </div>
+              <div class="field">
+                <label for="calc-height">Height (cm)</label>
+                <input
+                  id="calc-height"
+                  name="heightCm"
+                  type="number"
+                  inputmode="decimal"
+                  min="100"
+                  max="250"
+                  placeholder="e.g. 172"
+                  aria-describedby="error-heightCm"
+                  required
+                />
+                <p class="field-error" id="error-heightCm" data-error-for="heightCm" hidden></p>
+              </div>
+              <div class="field">
+                <label for="calc-weight">Weight (kg)</label>
+                <input
+                  id="calc-weight"
+                  name="weightKg"
+                  type="number"
+                  inputmode="decimal"
+                  min="25"
+                  max="400"
+                  placeholder="e.g. 70"
+                  aria-describedby="error-weightKg"
+                  required
+                />
+                <p class="field-error" id="error-weightKg" data-error-for="weightKg" hidden></p>
+              </div>
+              <div class="field">
+                <label for="calc-activity">Activity level</label>
+                <select
+                  id="calc-activity"
+                  name="activity"
+                  aria-describedby="error-activity"
+                  required
+                >
+                  <option value="">Select…</option>
+                  <option value="sedentary">Sedentary (desk job, little exercise)</option>
+                  <option value="light">Light (1–3 workouts/week)</option>
+                  <option value="moderate">Moderate (3–5 workouts/week)</option>
+                  <option value="active">Active (6–7 workouts/week)</option>
+                  <option value="athlete">Athlete (physical job + training)</option>
+                </select>
+                <p class="field-error" id="error-activity" data-error-for="activity" hidden></p>
+              </div>
+              <div class="field">
+                <label for="calc-goal">Goal</label>
+                <select id="calc-goal" name="goal" aria-describedby="error-calc-goal" required>
+                  <option value="">Select…</option>
+                  <option value="lose">Lose fat</option>
+                  <option value="maintain">Maintain weight</option>
+                  <option value="gain">Gain muscle</option>
+                </select>
+                <p class="field-error" id="error-calc-goal" data-error-for="goal" hidden></p>
+              </div>
+            </div>
+            <button class="btn btn--volt" type="submit">Calculate My Numbers</button>
+            <div class="calc-results" data-calculator-results hidden aria-live="polite">
+              <div class="calc-grid">
+                <div>
+                  <span>BMI</span><b><span data-result="bmi">—</span></b
+                  ><small data-result="bmiCategory">—</small>
+                </div>
+                <div><span>BMR</span><b data-result="bmr">—</b><small>resting burn</small></div>
+                <div>
+                  <span>Maintenance</span><b data-result="tdee">—</b><small>estimated TDEE</small>
+                </div>
+                <div>
+                  <span>Goal target</span><b data-result="target">—</b
+                  ><small>suggested intake</small>
+                </div>
+                <div>
+                  <span>Protein</span><b data-result="protein">—</b><small>daily range</small>
+                </div>
+              </div>
+              <a
+                class="btn btn--whatsapp"
+                data-calculator-whatsapp
+                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+                >Send My Result to the Gym on WhatsApp</a
+              >
+            </div>
+            <p class="form-note">
+              Estimates only — not medical advice. BMI does not distinguish muscle from fat. For
+              personal nutrition or health guidance, talk to the trainers and, where needed, a
+              qualified professional.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= BOOK A VISIT ================= -->
+      <section class="section" id="visit" aria-labelledby="visit-title">
+        <div class="container split">
+          <div data-reveal>
+            <p class="eyebrow">Book a visit</p>
+            <h2 id="visit-title" class="display-2">
+              See the floor <span class="accent">in person</span>
+            </h2>
+            <p class="lead mt-2">
+              Pick a date and time within opening hours. WhatsApp opens with your visit request
+              ready — the gym confirms the time there. Nothing is booked until they reply.
+            </p>
+            <ul class="check-list">
+              <li>
+                <span><strong>Mon–Sat:</strong> visit slots from 5:00 AM, last start 8:00 PM.</span>
+              </li>
+              <li>
+                <span><strong>Sunday:</strong> morning only, 6:00–10:00 AM.</span>
+              </li>
+              <li>
+                <span
+                  ><strong>Location:</strong> 3rd Floor, Chanti Raju Plaza, near SRKR Engineering
+                  College, Chinnamiram.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <form class="form-card" data-visit-form novalidate data-reveal>
+            <div class="field">
+              <label for="visit-name">Your name</label>
+              <input
+                id="visit-name"
+                name="visitName"
+                type="text"
+                autocomplete="name"
+                placeholder="e.g. Varun"
+                aria-describedby="error-visitName"
+                required
+              />
+              <p class="field-error" id="error-visitName" data-error-for="visitName" hidden></p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="visit-date">Preferred date</label>
+                <input
+                  id="visit-date"
+                  name="visitDate"
+                  type="date"
+                  aria-describedby="error-visitDate"
+                  required
+                />
+                <p class="field-error" id="error-visitDate" data-error-for="visitDate" hidden></p>
+              </div>
+              <div class="field">
+                <label for="visit-slot">Preferred time</label>
+                <select
+                  id="visit-slot"
+                  name="visitSlot"
+                  aria-describedby="error-visitSlot"
+                  required
+                >
+                  <option value="">Choose a time…</option>
+                  <option value="300">5:00 AM</option>
+                  <option value="360">6:00 AM</option>
+                  <option value="420">7:00 AM</option>
+                  <option value="480">8:00 AM</option>
+                  <option value="540">9:00 AM</option>
+                  <option value="600">10:00 AM</option>
+                  <option value="660">11:00 AM</option>
+                  <option value="720">12:00 PM</option>
+                  <option value="780">1:00 PM</option>
+                  <option value="840">2:00 PM</option>
+                  <option value="900">3:00 PM</option>
+                  <option value="960">4:00 PM</option>
+                  <option value="1020">5:00 PM</option>
+                  <option value="1080">6:00 PM</option>
+                  <option value="1140">7:00 PM</option>
+                  <option value="1200">8:00 PM</option>
+                </select>
+                <p class="field-error" id="error-visitSlot" data-error-for="visitSlot" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="visit-goal">Your fitness goal</label>
+              <select id="visit-goal" name="visitGoal" aria-describedby="error-visitGoal" required>
+                <option value="">Choose your goal…</option>
+                <option>Build muscle / strength</option>
+                <option>Lose weight</option>
+                <option>General fitness</option>
+                <option>Beginner — need guidance</option>
+                <option>Personal training enquiry</option>
+                <option>Student membership enquiry</option>
+              </select>
+              <p class="field-error" id="error-visitGoal" data-error-for="visitGoal" hidden></p>
+            </div>
+            <button class="btn btn--whatsapp" type="submit">Request Visit on WhatsApp</button>
+            <p class="form-status" data-visit-status role="status" aria-live="polite"></p>
+            <p class="form-note">
+              This form only prepares a WhatsApp message on your device. Your visit is confirmed
+              only when the gym replies.
+            </p>
+          </form>
         </div>
       </section>
 
@@ -942,13 +1969,23 @@
               <summary>Can I visit before joining?</summary>
               <div class="faq-body">
                 Message or call ahead so the team knows you're coming, then drop in during open
-                hours to see the floor. You can also see real photos of the gym on its
+                hours to see the floor. You can request a visit time using the
+                <a href="#visit">book-a-visit form</a> on this page; the gym confirms on WhatsApp.
+                You can also see real photos of the gym on its
                 <a
                   href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Google Maps listing</a
                 >.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Does the website store my calculator or form data?</summary>
+              <div class="faq-body">
+                No. The BMI/calorie calculator and forms run entirely on your device. Nothing is
+                stored or submitted by this website; forms only prepare a WhatsApp message for you
+                to send.
               </div>
             </details>
           </div>
@@ -1119,14 +2156,55 @@
       </section>
     </main>
 
+    <dialog class="lightbox" data-lightbox aria-label="Gallery image viewer">
+      <div class="lightbox-inner">
+        <img
+          data-lightbox-image
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1050'%3E%3Crect width='1400' height='1050' fill='%23101010'/%3E%3C/svg%3E"
+          alt=""
+          width="1400"
+          height="1050"
+        />
+        <p data-lightbox-caption></p>
+        <div class="lightbox-bar">
+          <span data-lightbox-counter aria-live="polite"></span>
+          <div>
+            <button type="button" class="icon-btn" data-lightbox-prev aria-label="Previous image">
+              ←
+            </button>
+            <button type="button" class="icon-btn" data-lightbox-next aria-label="Next image">
+              →
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              data-lightbox-close
+              aria-label="Close image viewer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div>
             <a class="brand" href="#home" aria-label="WILDHUB Gym — back to top">
-              <span class="brand-mark" aria-hidden="true">W</span>
-              <span>Wild<em>hub</em> Gym</span>
+              <span class="brand-mark" aria-hidden="true"
+                ><svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 10l9 44h7l6-28 4 28h7l9-44h-9l-5 24-5-24h-7l-5 24-4-24z"
+                    fill="currentColor"
+                  />
+                  <path d="M48 6l4 10-9-3z" fill="currentColor" opacity=".65" /></svg
+              ></span>
+              <span class="brand-text"
+                >WILD<em>HUB</em><small>Fitness Club · Chinnamiram</small></span
+              >
             </a>
             <p class="mt-2">
               Chinnamiram's 5-star rated fitness center, near SRKR Engineering College, Bhimavaram.
@@ -1139,7 +2217,10 @@
               <li><a href="#about">Why WILDHUB</a></li>
               <li><a href="#training">Training zones</a></li>
               <li><a href="#reviews">Reviews</a></li>
+              <li><a href="#gallery">Gallery</a></li>
               <li><a href="#membership">Membership</a></li>
+              <li><a href="#tools">Calculators</a></li>
+              <li><a href="#visit">Book a Visit</a></li>
               <li><a href="#faq">FAQ</a></li>
             </ul>
           </nav>

@@ -75,8 +75,10 @@ flowchart TD
 - CSS: one file, no framework.
 - Fonts: 2 families, `display=swap`, preconnected.
 - Images: hero `fetchpriority=high` + responsive sizes; everything else lazy.
-- Target: Lighthouse ≥ 90 across categories on the deployed URL (verify after deploy;
-  scores are never claimed without a run).
+- Targets: Lighthouse performance 95+, accessibility/best-practices/SEO 100 on the
+  deployed URL (verify after deploy; scores are never claimed without a run).
+  JS budget < 15 kB gzip; hero video only on wide, non-reduced-motion,
+  non-data-saver clients with poster fallback.
 
 ## Failure modes
 
@@ -93,3 +95,38 @@ flowchart TD
 If bookings, member accounts or a CMS arrive: keep `src/config` + `src/lib`, move
 sections into components (React/Next or Astro), and keep the validator as the content
 contract. Nothing in the logic layer depends on the DOM or Vite.
+
+## User journey & conversion flow
+
+```mermaid
+flowchart TD
+    A[Discover: Google Maps / search / WhatsApp share] --> B[Landing: hero, 5.0 rating, open-now]
+    B --> C{Visitor intent}
+    C -->|Ready to join| D[Membership cards / comparison]
+    C -->|Wants to see first| E[Gallery + real photos on Maps]
+    C -->|Unsure / beginner| F[Trainer guidance + reviews]
+    C -->|Wants numbers| G[BMI + calorie calculators]
+    D --> H[WhatsApp enquiry - prefilled]
+    E --> I[Book a visit - hours-validated]
+    F --> I
+    G --> J[Send result to gym on WhatsApp]
+    I --> H
+    J --> H
+    H --> K[Gym replies: fees, confirmation, joining]
+    K --> L[Visit gym - 3rd Floor, Chanti Raju Plaza]
+    L --> M[Member]
+```
+
+Every path ends at the gym's existing channel (WhatsApp/call) — no accounts,
+no stored personal data, no backend to secure or pay for. Owner-content slots
+(`src/config/gym.ts`) let pricing/photos/trainers drop into this journey
+without changing its shape.
+
+## v2 module additions
+
+- `src/lib/calculators.ts` — BMI/TDEE pure logic (Mifflin–St Jeor).
+- `src/lib/booking.ts` — visit validation against verified hours.
+- `src/lib/trainingFilter.ts` — goal matching for training cards.
+- `src/ui/interactions.ts` — hero video gating, filters, lightbox,
+  review carousel, card tilt. Each init no-ops without its markup.
+- `src/ui/tools.ts` — calculator + visit form wiring.

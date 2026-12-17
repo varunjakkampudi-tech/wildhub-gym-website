@@ -96,7 +96,7 @@
   }
 
   .site-header.is-scrolled {
-    background: rgb(10 11 8 / 0.82);
+    background: rgb(10 10 10 / 0.88);
     backdrop-filter: blur(14px);
     border-bottom-color: var(--line);
   }
@@ -123,13 +123,35 @@
   .brand-mark {
     display: grid;
     place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.6rem;
+    height: 2.6rem;
     border-radius: 0.7rem;
     background: var(--volt);
     color: var(--on-volt);
-    font-size: 1.3rem;
     transform: rotate(-4deg);
+    flex: none;
+    box-shadow: var(--shadow-volt);
+  }
+
+  .brand-mark svg {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand-text small {
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.28rem;
   }
 
   .brand em {
@@ -185,7 +207,7 @@
     height: 2.75rem;
     border-radius: 0.8rem;
     border: 1px solid var(--line-strong);
-    background: rgb(10 11 8 / 0.5);
+    background: rgb(10 10 10 / 0.5);
     color: var(--text);
     cursor: pointer;
   }
@@ -199,7 +221,7 @@
     position: fixed;
     inset: var(--header-h) 0 auto;
     z-index: 49;
-    background: rgb(10 11 8 / 0.97);
+    background: rgb(10 10 10 / 0.97);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
     padding: 1.5rem 0 2rem;
@@ -222,6 +244,15 @@
 
   .mobile-menu a:hover {
     color: var(--volt);
+  }
+
+  @media (min-width: 56rem) and (max-width: 72rem) {
+    .main-nav {
+      gap: 1.1rem;
+    }
+    .brand-text small {
+      display: none;
+    }
   }
 
   @media (min-width: 56rem) {
