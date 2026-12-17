@@ -24,34 +24,35 @@ no published prices) is the biggest weakness — not technology.
 ### Technical completion — engineering-controllable
 
 Everything in this column is implemented and gated by `npm run check`
-(typecheck, lint, format, 55 unit tests, build, content validator) plus CI.
+(typecheck, lint, format, 58 unit tests, build, content validator) plus CI.
 
-| Item                                         | v2 status                       |
-| -------------------------------------------- | ------------------------------- |
-| Brand identity (logo, palette, typography)   | Done                            |
-| Cinematic hero (conditional video + motion)  | Done                            |
-| Interactive training filters                 | Done                            |
-| Gallery + accessible lightbox                | Done                            |
-| Trainer-guidance section (evidence-based)    | Done                            |
-| Review carousel + rating summary             | Done                            |
-| Membership comparison (no invented prices)   | Done                            |
-| BMI + calorie calculators                    | Done, unit-tested               |
-| Book-a-visit (hours-aware validation)        | Done, unit-tested               |
-| Live open/closed indicator (IST)             | Done (v1)                       |
-| Mobile sticky Call/WhatsApp/Directions bar   | Done (v1)                       |
-| Reduced-motion support                       | Done                            |
-| SEO: meta/OG/Twitter PNG, canonical, sitemap | Done                            |
-| Schema: HealthClub + FAQPage JSON-LD         | Done, validator-checked         |
-| Accessibility (WCAG 2.2 AA minded)           | Built-in; audit on live pending |
-| Performance budget (JS < 15 kB gzip, WebP)   | Met locally; Lighthouse pending |
-| Security: CSP, no trackers, no stored PII    | Done                            |
-| CI/CD: quality gate + Pages deploy           | Done (v1)                       |
+| Item                                          | Status (v3.2)                   |
+| --------------------------------------------- | ------------------------------- |
+| Brand identity (logo, palette, typography)    | Done                            |
+| Reference hero (battle-ropes photo, no video) | Done                            |
+| Interactive training filters                  | Done                            |
+| Gallery + accessible lightbox                 | Done                            |
+| Trainer-guidance section (evidence-based)     | Done                            |
+| Review carousel + rating summary              | Done                            |
+| Membership enquiry cards + questions table    | Done                            |
+| BMI + calorie calculators                     | Done, unit-tested               |
+| Book-a-visit (hours-aware validation)         | Done, unit-tested               |
+| Live open/closed indicator (IST)              | Done (v1)                       |
+| Mobile sticky Call/WhatsApp/Directions bar    | Done (v1)                       |
+| Reduced-motion support                        | Done                            |
+| SEO: meta/OG/Twitter PNG, canonical, sitemap  | Done                            |
+| Schema: HealthClub + FAQPage JSON-LD          | Done, validator-checked         |
+| Accessibility (WCAG 2.2 AA minded)            | Keyboard QA live; SR pending    |
+| Performance budget (JS < 15 kB gzip, WebP)    | Met; live PageSpeed 100s (v3.1) |
+| Security: CSP, no trackers, no stored PII     | Done                            |
+| CI/CD: quality gate + Pages deploy            | Done (v1)                       |
 
-**Technical completion: ~95%** — the remaining 5% is measurement on the live
-site (Lighthouse, real-device checks, screenshots), which the maintainer runs
-after deploy. Targets, not claims: Lighthouse performance 95+,
-accessibility 100, best practices 100, SEO 100; zero console errors;
-Core Web Vitals passing.
+**Technical completion: ~97%** (Bro v3.1 re-review: technical foundation
+96/100, visual 88/100, authenticity 60/100 — qualitative, not measured).
+Remaining: real-device/screen-reader checks, v3.2 screenshot recapture,
+calculator professional validation, owner content. Live PageSpeed v3.1:
+100/100/100/100 mobile + desktop (CLS 0.008 mobile); pipeline green on
+commit 728305d (CI/Deploy/Lighthouse).
 
 ### Business-content authenticity — owner-dependent
 
@@ -82,7 +83,7 @@ claim before that would be fabrication.
 
 - [x] TypeScript strict typecheck
 - [x] ESLint + Prettier
-- [x] 55 unit tests (open-now, WhatsApp, validation, calculators, booking,
+- [x] 58 unit tests (open-now, WhatsApp, validation, calculators, booking,
       training filter, config/authenticity guards)
 - [x] Production build; JS bundle within budget
 - [x] Content validator: verified facts present, no invented prices/offers,
@@ -174,7 +175,7 @@ Still unverified: screen-reader speech output (NVDA/VoiceOver/TalkBack),
 deep-link + social-preview behaviour on a phone. CI Lighthouse gate
 (`.github/workflows/lighthouse.yml` + `.lighthouserc.json`, desktop preset,
 perf >=0.90, a11y/best-practices/SEO >=0.95, CLS <=0.1, TBT <=300ms)
-added; first CI run pending deploy of the workflow file.
+added and green in CI (see Lighthouse CI gate below).
 
 ### To verify on the live site after deploy (maintainer)
 
@@ -184,7 +185,6 @@ added; first CI run pending deploy of the workflow file.
 - [x] Keyboard-only journey: nav → filters → gallery lightbox → forms
       (2026-12-17 live pass; fixes above pending live re-verification)
 - [ ] WhatsApp deep links open with correct prefilled text on a phone
-- [ ] Hero video loads only on eligible devices; poster fallback otherwise
 - [ ] Social preview renders the PNG card (WhatsApp share test)
 - [x] Screenshots captured to `docs/screenshots/` (desktop/tablet/mobile,
       2026-12-17) and linked from README
@@ -198,8 +198,8 @@ added; first CI run pending deploy of the workflow file.
 Modern evergreen browsers (Chrome, Edge, Firefox, Safari current/previous).
 Graceful degradation: no-JS keeps full content and links; no `<dialog>`
 support leaves gallery images visible without lightbox; no IntersectionObserver
-keeps content visible; reduced-motion disables animation and hero video;
-data-saver / slow connections skip the hero video.
+keeps content visible; reduced-motion disables animation;
+no hero video is shipped.
 
 ### Owner dependencies (blockers for authenticity, not for launch)
 
@@ -253,24 +253,41 @@ blocks it), Training dropdown keeping Calculators/Book a Visit reachable,
 live status/call/directions meta line. Deviated: Anton+skew instead of a
 new italic font (zero extra download); hero athlete is illustrative stock
 (Pexels 4164507) until real photos arrive; conditional hero video removed in v3 so the battle-ropes
-reference imagery is never covered (also removes a third-party media cookie). Scores: technical ~97% (pending v3 live
-Lighthouse re-measure), authenticity ~60% (owner inputs), visual pending
-Bro's independent review of the rendered v3. Full checklist:
+reference imagery is never covered (also removes a third-party media cookie). Bro re-reviewed the rendered
+v3.1: 8.7/10 conditional approval (see v3.2 below). Full checklist:
 docs/PRODUCTION_CHECKLIST.md.
 
 ### v3.1 Bro-review hardening (2026-12-17)
 
 Bro reviewed v2; v3 had already fixed header/hero/feature-strip/video/
 badges. Remaining P0/P1 claims were validated in code first: nine valid,
-one invalid (WH-10 hamburger — it exists; 320px fit re-checked in CSS).
+one invalid (WH-02 hamburger — it exists; 320px fit re-checked in CSS).
 Fixed: calculator adults-18+ gate + share preview (never auto-sent),
 no-JS form privacy (hidden-until-JS + noscript contact), elapsed-slot
 rejection + Sunday slot filtering, membership reframed as enquiry
 questions, accurate privacy notice + click-to-load Map facade,
 aggregateRating removed from schema, all infinite motion removed
-(reveal transform-only), floating WhatsApp after-hero only, "Training
+(reveal transform-only), floating WhatsApp after-hero only (removed v3.2), "Training
 Guidance" rename, About image dedupe, compact hours summary, asset
 inventory (docs/ASSETS.md), runbook (docs/RUNBOOK.md), CI thresholds
 raised (Perf ≥0.95, SEO 1.0; BP ≥0.75 documented). Full disposition:
-docs/PRODUCTION_CHECKLIST.md §12. Not yet live-verified at writing —
-parent deploys and re-checks; no score change claimed from this pass.
+docs/PRODUCTION_CHECKLIST.md §12. Deployed as 728305d: pipeline green,
+live QA passed (age-17 rejection, Sunday/elapsed slots, map facade, hero
+CTAs in viewport), PageSpeed 100/100/100/100 mobile + desktop, CLS 0.008.
+
+### v3.2 Bro re-review refinement (2026-12-17)
+
+Bro re-reviewed live v3.1: **8.7/10, conditional approval**; WH-01..WH-10
+= 7 closed, WH-02 withdrawn (hamburger was visible), WH-08/WH-10 partial
+(mobile CI, single-source config). Qualitative scores v3.1: technical 96,
+brand 88, desktop UI 88, mobile UI 83 (provisional), consistency 85,
+conversion 90, repo 94, authenticity 60. New findings WH-11..WH-17 fixed
+in v3.2: gallery caption (battle ropes), floating WhatsApp removed,
+calculator stale-result invalidation + rough-estimate framing
+(professional validation still pending — Partial, not claimed), docs
+synchronised (WH numbering unified to Bro's original IDs), hero/gutter/
+heading/training-grid refinement, membership/FAQ density + rating
+repetition trimmed, mobile Lighthouse CI gate added (Perf ≥0.90).
+58 unit tests; validator guards caption/floating-button/rating-claim.
+Screenshots to recapture after v3.2 deploy. Full disposition:
+docs/PRODUCTION_CHECKLIST.md §13.

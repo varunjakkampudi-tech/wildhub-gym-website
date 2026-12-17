@@ -46,7 +46,7 @@ export interface CalculatorResult {
   readonly bmr: number;
   readonly tdee: number;
   readonly targetCalories: number;
-  /** Suggested daily protein range in grams (1.6–2.2 g/kg). */
+  /** General daily protein range in grams (1.6–2.2 g/kg), not a prescription. */
   readonly proteinRange: readonly [number, number];
 }
 
@@ -108,4 +108,20 @@ export function calculateFitness(input: CalculatorInput): CalculatorResult {
     targetCalories,
     proteinRange: [Math.round(input.weightKg * 1.6), Math.round(input.weightKg * 2.2)],
   };
+}
+
+/**
+ * Fingerprint of the inputs a result was computed from. The UI stores
+ * it on submit and compares on every edit: any change makes the shown
+ * result (and its WhatsApp share link) stale, so both are hidden until
+ * the visitor recalculates (Bro WH-13).
+ */
+export function calculatorFingerprint(input: CalculatorInput): string {
+  return [input.sex, input.age, input.heightCm, input.weightKg, input.activity, input.goal].join(
+    '|',
+  );
+}
+
+export function resultsAreStale(computedFor: string | null, current: CalculatorInput): boolean {
+  return computedFor !== null && computedFor !== calculatorFingerprint(current);
 }

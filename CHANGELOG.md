@@ -3,10 +3,42 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [3.2.0] — 2026-12-17
+
+Bro re-review of v3.1 (8.7/10, conditional approval): WH-11..WH-17
+refinement. Full disposition in docs/PRODUCTION_CHECKLIST.md §13.
+
+### Fixed
+
+- WH-11 gallery caption: battle-ropes photo was captioned "deadlift";
+  caption/alt/aria/lightbox corrected, all nine stock photos audited
+  against actual content, ambiguous captions genericised.
+- WH-12 floating WhatsApp removed entirely (desktop card overlap);
+  header Enquire + mobile sticky bar cover contact.
+- WH-13 calculator: any input edit invalidates shown results and the
+  WhatsApp share link until recalculated (unit-tested fingerprint).
+- WH-14 calculator reframed as rough estimates from standard formulas,
+  not personalised/medical advice; professional validation still
+  pending (Partial, not claimed).
+- WH-15 docs synchronised; WH numbering unified to Bro's original IDs.
+- WH-16/17 design refinement: hero athlete right + left gradient, hero
+  height leaves feature strip in first desktop viewport, supporting
+  slogan removed, fluid gutters, 1320px container, section headings
+  30–56px, training grid balanced 4×2, membership/FAQ density trimmed,
+  rating repetition reduced to header/hero/reviews.
+
+### Added
+
+- Mobile Lighthouse CI gate (.lighthouserc.mobile.json, Perf ≥0.90,
+  A11y ≥0.95, SEO 1.0) + workflow job (parent web-uploads workflow).
+- Validator guards: no deadlift caption, no floating WhatsApp, no
+  repeated five-star claim. 58 unit tests. Dead CSS/JS pruned
+  (marquee/video/floating/hero-ghost remnants).
+
 ## [3.1.0] — 2026-12-17
 
 Bro (ChatGPT) P0/P1 hardening. Each claim validated in code first;
-WH-10 (hamburger missing) was invalid — full disposition in
+WH-02 (hamburger missing) was invalid — full disposition in
 docs/PRODUCTION_CHECKLIST.md §12.
 
 ### Fixed

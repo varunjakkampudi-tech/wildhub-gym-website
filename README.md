@@ -43,13 +43,25 @@ all text pairs computed at WCAG AA or better (see `src/styles/tokens.css`).
 Custom claw-W logo mark in nav, footer and favicon; WILDHUB / Fitness Club ·
 Chinnamiram lockup.
 
+## What's new in v3.2
+
+Bro re-review refinement (8.7/10, conditional approval): gallery caption
+fixed (battle ropes, was "deadlift"), floating WhatsApp removed (desktop
+overlap; header Enquire + mobile sticky bar cover contact), calculator
+results invalidated on any input edit and reframed as rough estimates
+(not personalised advice; professional validation still pending), hero
+composition/gutters/heading scale refined, training grid balanced 4×2,
+membership/FAQ density trimmed, rating repetition reduced, mobile
+Lighthouse CI gate added, docs synchronised. WH-11..WH-17 disposition:
+[docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md) §13.
+
 ## What's new in v3.1
 
 Bro-review hardening: calculator adults-18+ gate with share preview, no-JS
 form privacy (hidden-until-JS + noscript contact), elapsed-slot rejection,
 membership reframed as enquiry questions, accurate privacy notice +
 click-to-load map, schema aggregateRating removed, all infinite motion
-removed, floating WhatsApp after-hero only, "Training Guidance" rename,
+removed, "Training Guidance" rename,
 compact hours, [asset inventory](docs/ASSETS.md),
 [runbook](docs/RUNBOOK.md), raised CI thresholds.
 
@@ -77,7 +89,7 @@ business-content authenticity are scored separately there.
 
 - **Live Open Now / Closed pill** — computed in `Asia/Kolkata` regardless of visitor
   timezone, refreshed every minute; today's row highlighted in the hours table.
-- **WhatsApp everywhere** — floating chat button (appears after the hero), membership cards with
+- **WhatsApp everywhere** — header Enquire button, membership cards with
   intent-specific prefilled messages, mobile sticky Call / WhatsApp / Directions bar.
 - **Enquiry builder** — validated form (name, goal, preferred time) that composes a
   ready-to-send WhatsApp message. Nothing is stored or submitted by the site.
@@ -85,9 +97,9 @@ business-content authenticity are scored separately there.
   reviews from the public Google listing.
 - **Calculators + book-a-visit** — BMI/TDEE estimates and hours-aware visit
   requests, both pure tested logic handing off to WhatsApp; nothing stored.
-- **Animation system** — hero entrance stagger, layered parallax, scroll reveal
-  (IntersectionObserver), animated counters, marquee — all disabled under
-  `prefers-reduced-motion`, and content is never hidden without JS.
+- **Motion** — subtle one-shot hero entrance + transform-only scroll reveal;
+  no infinite animation, disabled under `prefers-reduced-motion`, and
+  content is never hidden without JS.
 - **SEO complete** — meta/OG/Twitter, canonical, JSON-LD `HealthClub` schema with
   verified facts only, `sitemap.xml`, `robots.txt`, branded `404.html`, web manifest.
 - **Accessibility** — semantic landmarks, skip link, focus-visible rings, aria labels,
@@ -105,7 +117,7 @@ business-content authenticity are scored separately there.
 | Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                   |
 | Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)            |
 | UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture           |
-| Tests    | Vitest, 55 tests (open-now, WhatsApp, validation, calculators, booking, filters, config) |
+| Tests    | Vitest, 58 tests (open-now, WhatsApp, validation, calculators, booking, filters, config) |
 | Quality  | ESLint flat config + Prettier + custom content validator                                 |
 | CI/CD    | GitHub Actions: CI quality gate + Pages deploy (`actions/deploy-pages`)                  |
 | Hosting  | GitHub Pages (static, zero server cost)                                                  |

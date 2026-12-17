@@ -86,8 +86,5 @@
     .review-track {
       scroll-behavior: auto;
     }
-    .wa-float {
-      transition: none;
-    }
   }
 }

@@ -1,6 +1,8 @@
 import {
   bmiCategory,
   calculateFitness,
+  calculatorFingerprint,
+  resultsAreStale,
   validateCalculatorInput,
   type CalculatorInput,
 } from '../src/lib/calculators';
@@ -101,5 +103,25 @@ describe('calculateFitness', () => {
     for (let i = 1; i < tdees.length; i += 1) {
       expect(tdees[i]!).toBeGreaterThan(tdees[i - 1]!);
     }
+  });
+});
+
+describe('stale-result invalidation (WH-13)', () => {
+  it('no result computed yet is never stale', () => {
+    expect(resultsAreStale(null, base)).toBe(false);
+  });
+
+  it('unchanged inputs keep results valid', () => {
+    expect(resultsAreStale(calculatorFingerprint(base), { ...base })).toBe(false);
+  });
+
+  it('any input change makes results stale', () => {
+    const fp = calculatorFingerprint(base);
+    expect(resultsAreStale(fp, { ...base, weightKg: 81 })).toBe(true);
+    expect(resultsAreStale(fp, { ...base, age: 31 })).toBe(true);
+    expect(resultsAreStale(fp, { ...base, goal: 'lose' })).toBe(true);
+    expect(resultsAreStale(fp, { ...base, sex: 'female' })).toBe(true);
+    expect(resultsAreStale(fp, { ...base, activity: 'active' })).toBe(true);
+    expect(resultsAreStale(fp, { ...base, heightCm: 176 })).toBe(true);
   });
 });

@@ -8,7 +8,6 @@ import {
   initMapFacade,
   initReviewCarousel,
   initTrainingFilter,
-  initWhatsAppFloat,
 } from './ui/interactions';
 import { initCalculator, initVisitForm } from './ui/tools';
 
@@ -25,7 +24,6 @@ function boot(): void {
   initTrainingFilter();
   initGallery();
   initReviewCarousel();
-  initWhatsAppFloat();
   initMapFacade();
   initMembershipLinks();
   initCalculator();

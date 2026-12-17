@@ -33,7 +33,7 @@
     --space-section: clamp(2.75rem, 5.5vw, 4rem); /* adjacent sections: ~8rem total gap max */
     --radius: 1.1rem;
     --radius-lg: 1.6rem;
-    --container: 82rem;
+    --container: 82.5rem; /* 1320px max content width (Bro v3.2) */
     --header-h: 5rem;
     --shadow-volt: 0 0.75rem 2.5rem rgb(198 255 0 / 0.22);
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

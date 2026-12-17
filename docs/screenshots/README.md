@@ -1,8 +1,9 @@
 # Screenshots
 
-Captured 2026-12-17 from the production build (v2) at three viewports:
+Captured 2026-12-17 from the production build (v3 design) at three viewports.
+Recapture after v3.2 deploy (hero/gutter refinement) — maintainer task.
 
-- `desktop-home.jpg` — 1440×900 desktop hero + trust pills
+- `desktop-home.jpg` — 1440×900 desktop header, hero, feature strip
 - `tablet-home.jpg` — 834×1112 tablet layout
 - `mobile-home.jpg` — 390×844 mobile hero + sticky Call/WhatsApp/Directions bar
 

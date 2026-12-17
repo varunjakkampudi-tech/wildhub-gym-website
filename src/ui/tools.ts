@@ -1,7 +1,10 @@
 import {
   calculateFitness,
+  calculatorFingerprint,
+  resultsAreStale,
   validateCalculatorInput,
   type CalculatorErrors,
+  type CalculatorInput,
 } from '../lib/calculators';
 import {
   formatVisitDate,
@@ -70,11 +73,10 @@ export function initCalculator(): void {
   const status = form.querySelector<HTMLElement>('[data-calculator-status]');
   clearErrorsOnEdit(form, status);
   const waCta = form.querySelector<HTMLAnchorElement>('[data-calculator-whatsapp]');
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
+  const preview = form.querySelector<HTMLElement>('[data-calculator-preview]');
+  const readInput = (): CalculatorInput => {
     const data = new FormData(form);
-    const input = {
+    return {
       sex: String(data.get('sex') ?? ''),
       age: Number(data.get('age')),
       heightCm: Number(data.get('heightCm')),
@@ -82,10 +84,35 @@ export function initCalculator(): void {
       activity: String(data.get('activity') ?? ''),
       goal: String(data.get('goal') ?? ''),
     };
+  };
+  // WH-13: editing any input after calculating invalidates the shown
+  // results and the WhatsApp share link until recalculated, so stale
+  // numbers can never be read or sent as if current.
+  let computedFor: string | null = null;
+  const invalidateStaleResults = (): void => {
+    if (!resultsAreStale(computedFor, readInput())) return;
+    computedFor = null;
+    if (results) results.hidden = true;
+    if (preview) preview.hidden = true;
+    if (waCta) {
+      waCta.hidden = true;
+      waCta.removeAttribute('href');
+    }
+    if (status) {
+      status.textContent = 'Inputs changed — calculate again to see updated estimates.';
+    }
+  };
+  form.addEventListener('input', invalidateStaleResults);
+  form.addEventListener('change', invalidateStaleResults);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = readInput();
     const errors: CalculatorErrors = validateCalculatorInput(input);
     renderErrors(form, errors, CALC_FIELDS);
     if (Object.keys(errors).length > 0) {
       if (status) status.textContent = 'Please fix the highlighted fields and try again.';
+      computedFor = null;
       if (results) results.hidden = true;
       focusFirstInvalid(form, errors, CALC_FIELDS);
       return;
@@ -104,13 +131,13 @@ export function initCalculator(): void {
     set('protein', `${result.proteinRange[0]}–${result.proteinRange[1]} g/day`);
     if (results) results.hidden = false;
     if (status) {
-      status.textContent = `Your results: BMI ${result.bmi.toFixed(1)}, ${result.bmiCategory}. Maintenance ${result.tdee.toLocaleString('en-IN')} kilocalories per day. Goal target ${result.targetCalories.toLocaleString('en-IN')} kilocalories per day. Protein ${result.proteinRange[0]} to ${result.proteinRange[1]} grams per day.`;
+      status.textContent = `Your results: BMI ${result.bmi.toFixed(1)}, ${result.bmiCategory}. Maintenance ${result.tdee.toLocaleString('en-IN')} kilocalories per day. Rough goal estimate ${result.targetCalories.toLocaleString('en-IN')} kilocalories per day. Protein ${result.proteinRange[0]} to ${result.proteinRange[1]} grams per day.`;
     }
     // Results are never auto-shared: the WhatsApp handoff happens only
     // if the visitor explicitly taps the CTA, and the exact message is
     // previewed beside it before they do.
-    const message = `Hi WILDHUB Gym! I used your website calculator — BMI ${result.bmi.toFixed(1)} (${result.bmiCategory}), estimated maintenance ${result.tdee} kcal/day, goal target ${result.targetCalories} kcal/day. Please guide me on training and membership.`;
-    const preview = form.querySelector<HTMLElement>('[data-calculator-preview]');
+    const message = `Hi WILDHUB Gym! I used your website calculator — BMI ${result.bmi.toFixed(1)} (${result.bmiCategory}), estimated maintenance ${result.tdee} kcal/day, rough goal estimate ${result.targetCalories} kcal/day (estimate only). Please guide me on training and membership.`;
+    computedFor = calculatorFingerprint(input);
     if (preview) {
       preview.textContent = `Nothing is sent automatically. Only if you tap the button below, WhatsApp opens with this message ready to send: “${message}”`;
       preview.hidden = false;

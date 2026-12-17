@@ -42,3 +42,27 @@ Open Now pill).
 
 Technical foundation 92, brand 76, desktop UI 73, mobile UI 65,
 consistency 75, conversion UX 78, repo professionalism 91, authenticity 60.
+
+## Re-review of v3.1 (same day, commit 728305d)
+
+Bro verdict: **8.7/10, conditional approval.** Engineering foundation and
+design direction approved; no further redesign — one focused refinement
+pass, then owner approval. WH-01..WH-10: 7 closed, WH-02 **withdrawn**
+(hamburger visible in 390×844 screenshot; earlier defect claim incorrect),
+WH-08 partial (desktop-only CI, BP gate 75), WH-10 partial (config
+duplication). Qualitative scores v3.1: technical 96, brand 88, desktop
+UI 88, mobile UI 83 (provisional — exact 320/390 live test not done),
+consistency 85, conversion 90, repo 94, authenticity 60.
+
+New findings: WH-11 gallery caption mismatch (battle ropes captioned
+deadlift, P1), WH-12 floating WhatsApp desktop overlap (P1), WH-13 stale
+calculator results/share link on edit (P1), WH-14 calculator lacks
+professional validation (P1), WH-15 docs conflicting WH IDs/outdated
+evidence (P2), WH-16 desktop first-view hierarchy (P2), WH-17 page
+length/repetition (P2). Design direction: gutters 40–64px desktop,
+container 1320px, hero athlete right with clean negative space, feature
+strip in first viewport, training grid 4 balanced columns, smaller About
+heading, less rating repetition.
+
+v3.2 disposition for WH-11..WH-17: docs/PRODUCTION_CHECKLIST.md §13
+(WH-14 remains Partial pending qualified professional validation).

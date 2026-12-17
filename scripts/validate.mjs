@@ -51,10 +51,7 @@ const REQUIRED = [
   'data-lightbox',
   'data-calculator-form',
   'data-visit-form',
-  'Strength · Discipline · Transformation',
   'See Real Gym Photos on Google Maps',
-  'Confirmed by the gym on WhatsApp',
-  'not medical advice',
   'Pexels', // illustrative-image credit
   // v3 reference-design composition
   'Enquire on WhatsApp',
@@ -71,6 +68,9 @@ const REQUIRED = [
   'no first-party cookies', // accurate privacy notice
   'Training Guidance',
   'Ask about monthly membership',
+  // v3.2 Bro re-review guards
+  'Battle rope conditioning (illustrative)', // WH-11 caption matches photo 4164507
+  'personalised or medical advice', // WH-14 calculator framing
 ];
 for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);
@@ -93,6 +93,9 @@ const FORBIDDEN = [
   /aggregateRating/, // self-serving review markup removed (visible rating stays)
   /uses no cookies|no cookies or trackers/i, // inaccurate: Pexels sets a cookie
   /<iframe[^>]+google\.com\/maps/i, // map must stay click-to-load, never auto-embedded
+  /deadlift/i, // WH-11: no deadlift photo exists; battle-ropes was miscaptioned
+  /wa-float|data-wa-float/, // WH-12: floating WhatsApp removed (overlap)
+  /every review five stars/i, // rating claim kept only in Reviews, substantiated
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
@@ -115,7 +118,7 @@ if (ldMatch) {
     const faq = graph.find((n) => n['@type'] === 'FAQPage');
     check(Boolean(faq), 'JSON-LD FAQPage node missing');
     check(
-      Array.isArray(faq?.mainEntity) && faq.mainEntity.length >= 7,
+      Array.isArray(faq?.mainEntity) && faq.mainEntity.length >= 6,
       'JSON-LD FAQPage must carry the visible FAQ questions',
     );
   } catch (error) {

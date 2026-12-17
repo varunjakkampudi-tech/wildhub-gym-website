@@ -1,6 +1,7 @@
 @layer layout {
   .container {
-    width: min(var(--container), 100% - 2.5rem);
+    /* Fluid gutters: ~18px mobile, ~27px tablet, ~48px desktop */
+    width: min(var(--container), 100% - clamp(2.25rem, 7vw, 7rem));
     margin-inline: auto;
   }
 
@@ -15,7 +16,7 @@
   }
 
   .section-head h2 {
-    font-size: var(--step-3);
+    font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.5rem);
   }
 
   .section-head h2 .accent {
@@ -61,8 +62,20 @@
     grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   }
 
+  /* Training zones: 1 / 2 / 4 balanced columns (8 cards = 4x2 desktop,
+     never 5 narrow columns + uneven row) */
   .grid--4 {
-    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 36rem) {
+    .grid--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid--4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 
   .split {

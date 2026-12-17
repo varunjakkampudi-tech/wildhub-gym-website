@@ -154,27 +154,6 @@ export function initReviewCarousel(): void {
 }
 
 /**
- * Floating WhatsApp pill (desktop): appears only after scrolling past
- * the hero so it never covers hero/card content on arrival. Hidden
- * state uses visibility + tabindex management via the `hidden`
- * attribute pattern in CSS class `.is-visible`; when hidden it is not
- * focusable (inert-like behaviour via visibility:hidden).
- */
-export function initWhatsAppFloat(): void {
-  const float = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
-  if (!float) return;
-  const update = (): void => {
-    const show = window.scrollY > window.innerHeight * 0.85;
-    float.classList.toggle('is-visible', show);
-    float.tabIndex = show ? 0 : -1;
-    float.setAttribute('aria-hidden', String(!show));
-  };
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-}
-
-/**
  * Click-to-load Google Map facade: no third-party iframe (and its
  * cookies) loads until the visitor explicitly asks for the map.
  * Address + directions links are plain HTML and work without JS.

@@ -11,12 +11,12 @@ Repo: https://github.com/varunjakkampudi-tech/wildhub-gym-website
 2. Push to `main`. GitHub Actions runs three workflows:
    - **CI** — typecheck · lint · test · build · validate.
    - **Deploy to GitHub Pages** — publishes `dist/` (relative base `./`).
-   - **Lighthouse** — desktop preset, 3 runs, median asserted against
-     `.lighthouserc.json` thresholds (Perf ≥0.95, A11y ≥0.95, SEO 1.0,
-     Best Practices ≥0.75 with documented platform limits — see
-     docs/QUALITY.md). Note: this is a **desktop** gate; mobile
-     Lighthouse is measured manually via PageSpeed Insights after
-     significant changes (no mobile CI gate yet).
+   - **Lighthouse** — two jobs, 3 runs each, median asserted: desktop
+     (`.lighthouserc.json`, Perf ≥0.95, A11y ≥0.95, SEO 1.0) and mobile
+     (`.lighthouserc.mobile.json`, Perf ≥0.90, A11y ≥0.95, SEO 1.0);
+     Best Practices ≥0.75 in both (documented platform limits — see
+     docs/QUALITY.md). Live scores are also measured manually via
+     PageSpeed Insights after significant changes.
 3. Verify live: open the site (cache-bust with `?v=<commit>`), check hero
    CTAs, open-now pill, one WhatsApp link, and the changed section.
 

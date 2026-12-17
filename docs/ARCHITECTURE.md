@@ -77,7 +77,6 @@ flowchart TD
 - Images: hero `fetchpriority=high` + responsive sizes; everything else lazy.
 - Targets: Lighthouse performance 95+, accessibility/best-practices/SEO 100 on the
   deployed URL (verify after deploy; scores are never claimed without a run).
-  JS budget < 15 kB gzip; hero video only on wide, non-reduced-motion,
   non-data-saver clients with poster fallback.
 
 ## Failure modes
@@ -127,6 +126,5 @@ without changing its shape.
 - `src/lib/calculators.ts` — BMI/TDEE pure logic (Mifflin–St Jeor).
 - `src/lib/booking.ts` — visit validation against verified hours.
 - `src/lib/trainingFilter.ts` — goal matching for training cards.
-- `src/ui/interactions.ts` — hero video gating, filters, lightbox,
   review carousel, card tilt. Each init no-ops without its markup.
 - `src/ui/tools.ts` — calculator + visit form wiring.

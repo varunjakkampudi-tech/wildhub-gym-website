@@ -1,7 +1,7 @@
 # Asset & Licence Inventory
 
 Every third-party asset the site loads, where it comes from, and under what
-terms. Updated for v3.1 (2026-12-17). Rule: no asset may be added without a
+terms. Updated for v3.2 (2026-12-17). Rule: no asset may be added without a
 row here and a verified source — never guess a stock ID or hotlink URL.
 
 ## Stock photography — Pexels (illustrative, labelled on-site)
@@ -14,17 +14,17 @@ third-party cookie (`_cfuvid`) — disclosed in the footer privacy note.
 Self-hosting these files would remove that cookie (tracked in
 PRODUCTION_CHECKLIST.md).
 
-| Pexels photo ID | Used in                                 | Notes                               |
-| --------------- | --------------------------------------- | ----------------------------------- |
-| 4164507         | Hero (battle ropes), gallery            | Verified battle-ropes hero (v3)     |
-| 29053054        | Training card, About (landscape crop)   | Deduped in v3.1: not in gallery     |
-| 5327495         | Training card (cable), gallery          |                                     |
-| 5327556         | Training card, gallery                  |                                     |
-| 14898419        | Training card, gallery                  |                                     |
-| 3757943         | Training card (woman training), gallery |                                     |
-| 6455901         | Training card, gallery                  |                                     |
-| 2475878         | Training card (curl), gallery           |                                     |
-| 6389886         | Training card (dumbbell rack), gallery  | Removed from About in v3.1 (dedupe) |
+| Pexels photo ID | Used in                                 | Notes                                 |
+| --------------- | --------------------------------------- | ------------------------------------- |
+| 4164507         | Hero + gallery (battle ropes)           | Caption corrected v3.2 (was deadlift) |
+| 29053054        | Training card, About (landscape crop)   | Deduped in v3.1: not in gallery       |
+| 5327495         | Training card (cable), gallery          |                                       |
+| 5327556         | Training card, gallery                  |                                       |
+| 14898419        | Training card, gallery                  | Held weights; caption generic v3.2    |
+| 3757943         | Training card (woman training), gallery |                                       |
+| 6455901         | Training card, gallery                  |                                       |
+| 2475878         | Training card, gallery                  | Dumbbell arm work; generic caption    |
+| 6389886         | Training card (dumbbell rack), gallery  | Removed from About in v3.1 (dedupe)   |
 
 Known repetition (honest): with only nine verified IDs, the gallery reuses
 training-card photos at larger crops. This is deliberate until the owner
