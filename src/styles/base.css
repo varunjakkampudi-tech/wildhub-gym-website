@@ -59,7 +59,13 @@
   /* Anchor targets clear the sticky header (also on focus return from
      the lightbox, where scroll-padding alone is not applied). */
   section[id],
-  main[id] {
+  main[id],
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
     scroll-margin-top: calc(var(--header-h) + 1rem);
   }
 

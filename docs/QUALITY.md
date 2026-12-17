@@ -208,3 +208,17 @@ data-saver / slow connections skip the hero video.
 3. Trainer profiles with qualifications and photos
 4. Transformation stories with written member consent
 5. Instagram handle, custom domain decision
+
+### Live re-verification (2026-12-17, commit d242648)
+
+Keyboard re-check live: carousel dead buttons gone at desktop, required
+labels present, lightbox arrows + Esc focus-return pass, FAQ focus outline
+strong, gallery anchor clears sticky header, distinct "Ask trainer" names.
+The QA browser's accessibility-tree renderer does not expose
+banner/contentinfo/status roles or aria-required on selects/date, but the
+served HTML was verified directly: role="banner" ×1, role="contentinfo" ×1,
+role="status" + aria-live="polite" ×5, aria-required="true" ×13 (all
+required fields incl. selects and date). Screen-reader speech itself
+remains unverified. Residual fix after re-check: scroll-margin-top extended
+to all focusable elements so lightbox focus-return cannot hide content
+under the sticky header.
