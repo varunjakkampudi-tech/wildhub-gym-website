@@ -1,7 +1,7 @@
 # Asset & Licence Inventory
 
 Every third-party asset the site loads, where it comes from, and under what
-terms. Updated for v5.1 (2026-12-17). Rule: no asset may be added without a
+terms. Updated for v6.0.0 (2026-12-17). Rule: no asset may be added without a
 row here and a verified source — never guess a stock ID or hotlink URL.
 
 ## Stock photography — removed in v5.1
@@ -59,11 +59,22 @@ come from the gym's public Google listing.
 
 ## First-party assets
 
-| Asset                     | Source                                           |
-| ------------------------- | ------------------------------------------------ |
-| Claw-W logo / favicon     | Original SVG in-repo (`public/favicon.svg`)      |
-| OG preview image          | Original 1200×630 PNG (`public/og-image.png`)    |
-| Icons (UI, feature strip) | Inline SVG paths drawn in-repo (Lucide-style)    |
-| Google "G" logo           | Google brand mark, used only to attribute rating |
-| Screenshots               | Own captures in `docs/screenshots/`              |
-| Code                      | MIT (`LICENSE`); gym name/facts belong to owners |
+| Asset                     | Source                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Claw-W logo / favicon     | Original SVG in-repo (`public/favicon.svg`)                                                                                    |
+| OG preview image          | Original 1200×630 PNG (`public/og-image.png`)                                                                                  |
+| Icons (UI, feature strip) | Inline SVG paths drawn in-repo (Lucide-style)                                                                                  |
+| Google "G" logo           | Google brand mark, used only to attribute rating                                                                               |
+| Screenshots               | Own captures in `docs/screenshots/`                                                                                            |
+| SEO/repo text assets      | `public/sitemap.xml`, `robots.txt`, `manifest.webmanifest`, `humans.txt` (v6; price ₹2,000/month negotiable, no personal name) |
+| Code                      | MIT (`LICENSE`); gym name/facts belong to owners                                                                               |
+
+v6 notes: membership ₹2,000/month negotiable, standard amenities,
+certified trainer guidance and trial-enquiry wording are owner-approved
+text facts (docs/OWNER_REQUIREMENTS.md), not assets. No social-media
+assets or handles are used — YouTube/Instagram are client-handled and
+no guessed handle may be linked. Real photography remains optional;
+until supplied, the disclosed AI-generated set above is the imagery of
+record. No Search Console verification file/token is committed yet —
+when Google issues one via the owner Gmail, the HTML verification file
+lands in `public/` root unedited (see RUNBOOK.md) and gets a row here.

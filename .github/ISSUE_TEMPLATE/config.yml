@@ -1,0 +1,10 @@
+# Blank issues are disabled so every report carries the facts needed to act
+# on it (verified source for content changes, device/browser for bugs).
+blank_issues_enabled: false
+contact_links:
+  - name: WILDHUB Gym on WhatsApp (membership / visit enquiries)
+    url: https://wa.me/919848884752
+    about: For joining, fees (₹2,000/month, negotiable) and trial enquiries, message the gym directly — GitHub issues are for website work only.
+  - name: Live website
+    url: https://varunjakkampudi-tech.github.io/wildhub-gym-website/
+    about: Check the live site before filing a bug report.

@@ -1,6 +1,6 @@
 # Screenshots
 
-Captured 2026-12-17 from the local production build (v5.1 design,
+Captured 2026-12-17 from the local production build (v6.0 design,
 AI-generated illustrative imagery disclosed on-site) with headless
 Chrome, fixed clock for deterministic open-status copy.
 
@@ -11,5 +11,8 @@ Chrome, fixed clock for deterministic open-status copy.
 
 Pixel-regression baselines (PNG) live in `tests/screenshots/` and are
 diffed in CI by `scripts/check-screenshots.mjs`; these JPGs are the
-human-readable copies. Replace when real gym photography is added.
+human-readable copies. They show the v6.0 design (2026-12-17); v6 adds
+owner-approved text facts (₹2,000/month negotiable, amenities, certified
+trainer guidance, trial enquiry) without a design change. Replace when
+real gym photography is added (optional) or the design changes.
 Keep each file < 500 KB.

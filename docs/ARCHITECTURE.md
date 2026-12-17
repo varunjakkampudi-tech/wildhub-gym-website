@@ -33,31 +33,27 @@ flowchart TD
 
     subgraph External["External services (links/embeds only)"]
         WA[wa.me deep links]
-        MAPS[Google Maps embed + listing]
-        PEX[Pexels CDN images]
-        FONT[Google Fonts]
+        MAPS[Google Maps click-to-load embed + listing]
     end
 
     DIST -->|GitHub Actions<br/>deploy-pages| PAGES[GitHub Pages]
     PAGES --> PAGE
     PAGE --> WA
-    PAGE --> MAPS
-    PAGE -.-> PEX
-    PAGE -.-> FONT
+    PAGE -.->|only after visitor tap| MAPS
 ```
 
 ## Key decisions
 
-| Decision          | Choice                                           | Why                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework         | None (vanilla TS)                                | One marketing page; a framework adds payload + churn, not capability. Logic layer is framework-portable if that changes.                                             |
-| Content rendering | Static HTML, JS enhances                         | SEO, instant first paint, full no-JS function. Reveal animations only hide content _after_ JS boots.                                                                 |
-| Fact storage      | `src/config/gym.ts` + mirrored copy in HTML      | Logic needs typed facts; crawlers/no-JS need HTML. `scripts/validate.mjs` fails the build if they drift.                                                             |
-| Timezone handling | `Intl.DateTimeFormat` with `Asia/Kolkata`        | Open-now must reflect gym-local time for any visitor, with zero date-library weight. Boundary semantics unit-tested (open inclusive, close exclusive, Sunday 10 AM). |
-| Asset base        | Relative `./` (env-overridable)                  | Same artifact works on Pages project sub-path, custom domain and local preview.                                                                                      |
-| Images            | Pexels CDN, responsive `srcset`, lazy below fold | No binary assets in git; honest "illustrative" labelling + link to real listing photos.                                                                              |
-| Forms             | Client validation → WhatsApp deep link           | No backend, no stored PII, no spam surface; the gym's existing channel is the CRM.                                                                                   |
-| CSP               | Meta policy: self + fonts/Pexels/Maps            | GitHub Pages can't set headers; meta CSP still blocks injected scripts/styles. No inline styles/scripts used, so no `unsafe-inline`.                                 |
+| Decision          | Choice                                                              | Why                                                                                                                                                                  |
+| ----------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework         | None (vanilla TS)                                                   | One marketing page; a framework adds payload + churn, not capability. Logic layer is framework-portable if that changes.                                             |
+| Content rendering | Static HTML, JS enhances                                            | SEO, instant first paint, full no-JS function. Reveal animations only hide content _after_ JS boots.                                                                 |
+| Fact storage      | `src/config/gym.ts` + mirrored copy in HTML                         | Logic needs typed facts; crawlers/no-JS need HTML. `scripts/validate.mjs` fails the build if they drift.                                                             |
+| Timezone handling | `Intl.DateTimeFormat` with `Asia/Kolkata`                           | Open-now must reflect gym-local time for any visitor, with zero date-library weight. Boundary semantics unit-tested (open inclusive, close exclusive, Sunday 10 AM). |
+| Asset base        | Relative `./` (env-overridable)                                     | Same artifact works on Pages project sub-path, custom domain and local preview.                                                                                      |
+| Images            | Self-hosted AI-generated WebP, responsive `srcset`, lazy below fold | Disclosed illustrative imagery (v5/v5.1); real photos optional, linked via Google Maps. Masters source-only.                                                         |
+| Forms             | Client validation → WhatsApp deep link                              | No backend, no stored PII, no spam surface; the gym's existing channel is the CRM.                                                                                   |
+| CSP               | Meta policy: self only (+ Maps after tap)                           | GitHub Pages can't set headers; meta CSP still blocks injected scripts/styles. Fonts/images self-hosted; no `unsafe-inline`.                                         |
 
 ## Module boundaries
 
@@ -73,19 +69,19 @@ flowchart TD
 
 - JS: single small bundle, no dependencies (check `dist/assets` after build).
 - CSS: one file, no framework.
-- Fonts: 2 families, `display=swap`, preconnected.
+- Fonts: 2 families, self-hosted woff2 subsets, metric-matched fallbacks.
 - Images: hero `fetchpriority=high` + responsive sizes; everything else lazy.
-- Targets: Lighthouse performance 95+, accessibility/best-practices/SEO 100 on the
-  deployed URL (verify after deploy; scores are never claimed without a run).
-  non-data-saver clients with poster fallback.
+- Targets: **Lighthouse 100 in every category** (mobile + desktop); CI
+  thresholds are regression floors (docs/PERFORMANCE_BUDGET.md). Scores
+  are never claimed without a dated run.
 
 ## Failure modes
 
 | Failure                | Behaviour                                                                         |
 | ---------------------- | --------------------------------------------------------------------------------- |
 | JS disabled/blocked    | Full content, working call/WhatsApp/directions links, FAQ via native `<details>`. |
-| Fonts blocked          | System font fallbacks in the stack.                                               |
-| Pexels down            | Alt text + dark gradient backgrounds keep layout/readability.                     |
+| Fonts blocked          | Metric-matched system fallbacks; self-hosted woff2 normally same-origin.          |
+| Images fail            | Alt text + dark gradient backgrounds keep layout/readability; reserved space.     |
 | Maps embed blocked     | Address, plus code and "Open in Google Maps" link remain.                         |
 | Wrong visitor timezone | Open-now still computed in IST.                                                   |
 
@@ -117,9 +113,14 @@ flowchart TD
 ```
 
 Every path ends at the gym's existing channel (WhatsApp/call) — no accounts,
-no stored personal data, no backend to secure or pay for. Owner-content slots
-(`src/config/gym.ts`) let pricing/photos/trainers drop into this journey
-without changing its shape.
+no stored personal data, no backend to secure or pay for. Owner-approved
+facts (2026-12-17: ₹2,000/month negotiable, standard amenities, certified
+trainer guidance, trial enquiry with no free promise) are published;
+owner-content slots (`src/config/gym.ts`) let optional real photos or
+client-supplied social URLs drop into this journey without changing its
+shape. Full Telugu interface not required; custom domain later/skipped;
+Search Console verification via owner Gmail is a pending parent step
+(docs/RUNBOOK.md).
 
 ## v2 module additions
 

@@ -1,4 +1,4 @@
-import { DEFAULT_WHATSAPP_MESSAGE, GYM } from '../config/gym';
+import { DEFAULT_WHATSAPP_MESSAGE, GYM, MONTHLY_MEMBERSHIP } from '../config/gym';
 
 /**
  * Build a wa.me deep link. The message is always URL-encoded so
@@ -26,14 +26,30 @@ export function buildEnquiryMessage(enquiry: Enquiry): string {
   ];
   const extra = enquiry.message?.trim();
   if (extra) lines.push(`Message: ${extra}`);
-  lines.push('Please share membership fees and joining details. Thank you!');
+  lines.push(
+    `Please share membership fees (monthly ${MONTHLY_MEMBERSHIP.priceLabel}, negotiable) and joining details. Thank you!`,
+  );
   return lines.join('\n');
 }
 
-/** Intent-specific enquiry links used by the membership cards. */
+/**
+ * Intent-specific enquiry links used by the membership chips.
+ * Monthly carries the owner-published price; every other intent is
+ * negotiable with no invented total.
+ */
 export function membershipEnquiryLink(intent: string): string {
+  if (intent.includes('monthly')) {
+    return whatsappLink(
+      `Hi WILDHUB Gym! I'd like to join with a monthly membership (${MONTHLY_MEMBERSHIP.priceLabel}, negotiable). Please share the joining details.`,
+    );
+  }
+  if (intent.includes('trial')) {
+    return whatsappLink(
+      "Hi WILDHUB Gym! I'd like to ask about a trial visit. Please share availability and terms.",
+    );
+  }
   return whatsappLink(
-    `Hi WILDHUB Gym! I'd like to know the fees and details for ${intent}. Please share the information.`,
+    `Hi WILDHUB Gym! I'd like to know the fees and details for ${intent}. I understand pricing is negotiable — please share the information.`,
   );
 }
 

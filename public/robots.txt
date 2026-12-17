@@ -1,3 +1,4 @@
+# WILDHUB Gym — all crawlers welcome.
 User-agent: *
 Allow: /
 

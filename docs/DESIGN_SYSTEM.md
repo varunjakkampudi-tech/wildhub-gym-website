@@ -1,4 +1,4 @@
-# WILDHUB Gym — Design System (v5)
+# WILDHUB Gym — Design System (v6)
 
 Single reference for palette, spacing, type and motion. Source of truth in
 code: `src/styles/tokens.css` (cascade layer `tokens`); this document
@@ -80,6 +80,16 @@ Rules:
 
 ## Imagery in the system
 
-AI-generated and stock imagery follow
-[IMAGE_GUIDELINES.md](IMAGE_GUIDELINES.md): always labelled illustrative,
-never presented as the real gym, size budgets enforced by the validator.
+AI-generated imagery follows [IMAGE_GUIDELINES.md](IMAGE_GUIDELINES.md):
+always labelled illustrative, never presented as the real gym, size
+budgets enforced by the validator. Real photography is optional (owner,
+2026-12-17).
+
+## Content presentation (v6 owner decisions)
+
+Membership price **₹2,000/month, negotiable** is presented as the single
+approved figure — never as a plan table with invented tiers. Standard
+amenities and certified trainer guidance use the approved wording only;
+trial is an enquiry action, never a "free trial" badge or banner. Price
+and trial copy must stay within the same type/colour discipline as the
+rest of the system (volt for the primary action, not for price hype).

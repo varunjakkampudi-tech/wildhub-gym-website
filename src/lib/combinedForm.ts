@@ -2,7 +2,8 @@ import { formatVisitDate, slotLabel, validateVisit } from './booking';
 import { GOALS, PREFERRED_TIMES } from './validation';
 
 /**
- * Combined enquiry + book-a-visit form (v4, conditional fields v5).
+ * Combined enquiry + book-a-visit form (v4, conditional fields v5,
+ * trial visit + published monthly price v6).
  * One form, one WhatsApp handoff: choosing "Book a visit" reveals
  * date/slot fields validated by the same booking rules as before
  * (Sunday morning-only, elapsed slots rejected in IST) and hides the
@@ -16,6 +17,7 @@ import { GOALS, PREFERRED_TIMES } from './validation';
 export const INTERESTS = [
   'Membership fees',
   'Book a visit',
+  'Trial visit',
   'Personal training',
   'Student membership',
   'Other',
@@ -66,6 +68,9 @@ export const isVisitInterest = (interest: string): boolean => interest === 'Book
 export const isPersonalTrainingInterest = (interest: string): boolean =>
   interest === 'Personal training';
 
+/** Trial-visit enquiry: ask-only, no free-trial promise (v6). */
+export const isTrialVisitInterest = (interest: string): boolean => interest === 'Trial visit';
+
 /** Submit-button label for the chosen interest (default: generic). */
 export function submitLabelFor(interest: string): string {
   switch (interest) {
@@ -73,6 +78,8 @@ export function submitLabelFor(interest: string): string {
       return 'Get Membership Fees';
     case 'Book a visit':
       return 'Request a Visit';
+    case 'Trial visit':
+      return 'Ask About a Trial Visit';
     case 'Personal training':
       return 'Ask About Training';
     case 'Student membership':
@@ -164,6 +171,33 @@ export function buildCombinedMessage(input: CombinedInput): string {
   if (!visit && preferredTime) lines.push(`Preferred workout time: ${preferredTime}.`);
   const extra = input.message?.trim();
   if (extra) lines.push(`Message: ${extra}`);
-  lines.push('Please share membership fees and joining details. Thank you!');
+  // Fees interests carry the owner-published monthly price; other
+  // pricing stays negotiable with no invented totals, and a trial
+  // visit is an ask about availability/terms, never a free promise.
+  switch (input.interest.trim()) {
+    case 'Membership fees':
+      lines.push(
+        'I saw monthly membership is ₹2,000/month (negotiable). Please share joining details. Thank you!',
+      );
+      break;
+    case 'Student membership':
+      lines.push(
+        'I saw monthly membership is ₹2,000/month (negotiable). Please share student gym membership details. Thank you!',
+      );
+      break;
+    case 'Personal training':
+      lines.push(
+        'Please share personal training fees and availability; I understand pricing is negotiable. Thank you!',
+      );
+      break;
+    case 'Trial visit':
+      lines.push('Please share trial visit availability and terms. Thank you!');
+      break;
+    case 'Book a visit':
+      lines.push('Thank you!');
+      break;
+    default:
+      lines.push('Please share the details. Thank you!');
+  }
   return lines.join('\n');
 }

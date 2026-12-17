@@ -1,83 +1,52 @@
-# WILDHUB Gym — Owner Requirements
+# WILDHUB Gym — Owner Requirements & Decisions
 
-Everything the website still needs from the gym owner. Until an item
-arrives, the site routes around it honestly (WhatsApp enquiry, Google
-Maps real photos, illustrative imagery) — **nothing on this list may be
-invented, estimated or borrowed from another gym.** Config slots in
-`src/config/gym.ts` render each item automatically once populated and
-stay hidden while empty. See also CONTENT_GUIDE.md (verified vs
-unverified facts) and PRODUCTION_CHECKLIST.md (Blocked items).
+Owner decisions recorded **2026-12-17** for v6.0.0. Anything not listed as
+decided below must still not be invented, estimated or borrowed from another
+gym. See also CONTENT_GUIDE.md (verified vs unverified facts),
+PRODUCTION_CHECKLIST.md (status) and RUNBOOK.md (procedures).
 
-## 1. Membership fees & plans
+## Decided 2026-12-17 (approved for publication)
 
-Needed: monthly / quarterly / half-yearly / annual prices, joining fee
-(if any), what each plan includes, student offer terms (if any),
-personal-training pricing, payment methods accepted, freeze/pause and
-refund policy.
-Until then: one membership panel + enquiry chips ("Get Latest Fees on
-WhatsApp"); the validator blocks any ₹ figure in built HTML.
+1. **Membership price:** **₹2,000/month, negotiable** (owner-provided).
+   Publish exactly that figure and the word "negotiable". No quarterly /
+   half-yearly / annual price, joining fee, student offer, personal-training
+   price, freeze/refund policy or payment-method claim is approved by this
+   decision — those stay WhatsApp enquiries until the owner confirms them.
+2. **Amenities & trainer guidance:** standard amenities and certified
+   trainer guidance are approved to describe on the site: AC training floor, free weights & dumbbells, cable machines, benches, beginner-friendly guidance, certified trainer guidance, flexible early timings, near SRKR Engineering College, WhatsApp support.
+   This does not approve named trainer profiles, qualifications of a
+   specific person, or further extras (for example showers, Wi-Fi,
+   parking) unless the owner confirms each one.
+3. **Trial enquiry:** visitors may enquire about a trial / first visit.
+   There is **no free-trial promise**: availability and any terms are
+   confirmed by the gym on WhatsApp. Never publish "free trial" wording.
+4. **Telugu:** a full Telugu interface is **not required**. The page stays
+   English; the Telugu WhatsApp enquiry link (prefilled message) is kept.
+   No native-review blocker remains for launch.
+5. **Social accounts:** no YouTube or Instagram account creation by the
+   developer — **the client handles social accounts**. Do not link a
+   guessed handle; add a link only when the client supplies the official
+   URL.
+6. **Custom domain:** **later / skipped for now.** The site stays on the
+   GitHub Pages URL; the relative asset base means the same build works
+   unchanged on a future custom domain. Security headers that need a
+   domain + CDN wait with it.
+7. **Google Search Console:** to be set up via the **owner Gmail account**
+   (parent browser step, pending — see "Remaining" below). Docs and the
+   verification slot are prepared in RUNBOOK.md; **no verification token
+   is committed until Google issues a real one** — never fabricate one.
 
-## 2. Trainer profiles
+## Remaining (complete list)
 
-Needed per trainer: name, photo (with consent to publish), qualifications/
-certifications, specialisations, experience, languages spoken.
-Until then: "Training Guidance" section uses review-evidenced copy only;
-no named or pictured trainers.
+| Item                   | Owner of the step | Notes                                                                                                                                                                                                                                                                                                             |
+| ---------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Custom domain          | Owner, later      | Skipped for v6; revisit when the owner wants one. Then: DNS for GitHub Pages + HTTPS, update canonical/sitemap/robots/OG URLs, add CDN security headers.                                                                                                                                                          |
+| Social accounts        | Client            | Client creates/handles YouTube/Instagram. Developer adds links only from client-supplied official URLs.                                                                                                                                                                                                           |
+| Google Search Console  | Parent step       | Verify via owner Gmail and submit the sitemap — full steps and the verification slot (HTML file in `public/` root, or meta tag in `index.html` head) are in RUNBOOK.md. Pending the parent browser session; no fake token in the repo meanwhile.                                                                  |
+| Final client approval  | Client            | Client reviews the live v6 site (price, amenities, trial-enquiry wording) and signs off.                                                                                                                                                                                                                          |
+| Real photos (optional) | Owner, optional   | Real gym photography would replace the disclosed AI-generated illustrative imagery. Optional for launch: imagery is labelled illustrative/AI-generated and real photos are linked via Google Maps. If supplied: entrance, training floor, equipment, cardio, changing area, consented action shots, ≥1600px hero. |
 
-## 3. Real photography & video
-
-Needed: entrance/exterior, training floor, equipment rows, cardio area,
-changing/locker area, trainer/member action shots (consented), and
-optionally a short walkthrough video. Phone photos are fine if sharp,
-well-lit and landscape for hero use (≥1600px wide).
-Until then: AI-generated + Pexels illustrative imagery, labelled as such,
-with a "See Real Gym Photos on Google Maps" link.
-
-## 4. Trial / first-visit offer
-
-Needed: whether a trial exists at all; if yes — free or paid, duration,
-what's included, booking conditions, eligibility.
-Until then: "Book a Visit" collects interest without promising a trial;
-the validator blocks "free trial" phrasing.
-
-## 5. Instagram (and other socials)
-
-Needed: official Instagram handle/URL (and YouTube/Facebook if active),
-plus permission to link. The validator blocks instagram.com links until
-a verified handle is supplied — a wrong/guessed handle is worse than none.
-
-## 6. Custom domain
-
-Needed: domain choice + purchase/ownership decision (e.g. a
-`wildhub…` domain), then DNS access for GitHub Pages + HTTPS. A custom
-domain also unlocks security headers (HSTS etc.) via a CDN, which
-GitHub Pages alone cannot set.
-Until then: site lives on the github.io URL with relative asset base, so
-the same build works unchanged on a custom domain.
-
-## 7. Google Search Console
-
-Needed: owner Google account to verify the property (DNS or HTML-tag
-verification), submit `sitemap.xml`, and confirm the Google Business
-Profile details (hours, phone, photos) match the site.
-Until then: sitemap/robots/schema are in place but unsubmitted; listing
-facts are taken from the public profile and re-verified manually.
-
-## 8. Telugu content review
-
-Needed: a native Telugu speaker to review full-page Telugu copy before
-an EN/తెలుగు toggle ships (tone, gym terminology, honorifics).
-Until then: a Telugu WhatsApp enquiry link (prefilled message) in
-contact + footer; the page itself stays English rather than shipping
-unreviewed machine translation.
-
-## Also pending (smaller)
-
-- Member transformation stories with written consent (photos + text).
-- Facilities/amenities confirmation (AC, parking, lockers, showers,
-  water, Wi-Fi) and peak-hour guidance.
-- Calculator professional validation (WH-14): a qualified trainer/
-  nutrition professional to sanity-check BMI/TDEE framing.
-- WhatsApp share-preview check on the owner's phone; real-device
-  (Android) and screen-reader passes.
-- Final visual sign-off on the v5 design.
+Nothing else is owner-blocked for v6. In particular, fees (₹2,000/month
+negotiable), standard amenities, certified trainer guidance and trial
+enquiry are decided; Telugu full interface, social creation and domain are
+explicitly not required for this release.

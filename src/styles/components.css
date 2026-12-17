@@ -2286,3 +2286,70 @@
     font-size: 0.85rem;
   }
 }
+
+@layer components {
+  /* ---------- v6: published monthly price, amenities, trial ---------- */
+  .hero-price {
+    margin-top: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ececec;
+    min-height: 1.65em; /* CLS guard, matches hero meta reserve */
+  }
+  .hero-price strong {
+    color: var(--volt);
+    font-size: 1.25rem;
+  }
+  .amenities-strip {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-raised);
+    padding: clamp(1.2rem, 2.5vw, 1.8rem);
+  }
+  .amenities-strip h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+  .amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .amenities-list li {
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--text);
+  }
+  .membership-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    color: var(--text) !important;
+  }
+  .membership-price strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 1.8rem + 2.5vw, 3.8rem);
+    line-height: 1;
+    color: var(--volt);
+  }
+  .membership-negotiable {
+    border: 1px solid var(--volt);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--step--1);
+    color: var(--volt);
+  }
+}

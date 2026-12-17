@@ -7,6 +7,11 @@
 
 [![CI](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/ci.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/ci.yml)
 [![Deploy](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml)
+[![Lighthouse](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml)
+[![Visual regression](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml)
+![Version](https://img.shields.io/badge/version-6.0.0-c8f31d)
+![Tests](https://img.shields.io/badge/unit%20tests-81-success)
+![Lighthouse target](https://img.shields.io/badge/Lighthouse-target%20100-success)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-c8f31d)
@@ -15,11 +20,12 @@
 **Live site:** https://varunjakkampudi-tech.github.io/wildhub-gym-website/
 **Gym:** 3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram,
 Andhra Pradesh 534204 · [Google Maps](https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic) ·
-Call/WhatsApp **+91 98488 84752**
+Call/WhatsApp **+91 98488 84752** · Membership **₹2,000/month, negotiable**
+(owner-provided 2026-12-17)
 
 ![WILDHUB Gym website — desktop](docs/screenshots/desktop-home.jpg)
 
-> Screenshots recaptured 2026-12-17 (v5.1 design, local production build).
+> Screenshots recaptured 2026-12-17 (v6.0 design, local production build).
 > CI also captures 8 viewports per run and pixel-diffs 7 committed
 > baselines in `tests/screenshots/` (Visual regression workflow).
 
@@ -32,7 +38,7 @@ Call/WhatsApp **+91 98488 84752**
 A single-page marketing site does not need a UI framework. This project uses
 **Vite + strict TypeScript + modular vanilla components + modern CSS** (cascade layers,
 custom properties, fluid type) and ships **zero runtime dependencies** — the entire JS
-payload is a few KB, which is how the Lighthouse >90 budget is met honestly rather than
+payload is a few KB, which is how the Lighthouse 100 target is met honestly rather than
 by tuning a framework. Content is static HTML (SEO + works with JS disabled); TypeScript
 only _enhances_ it. If the gym later needs bookings/accounts, the pure logic layer
 (`src/lib`, `src/config`) ports unchanged into React/Next — see
@@ -46,6 +52,36 @@ weight file, and pairs with Manrope without a third family. Brand palette:
 all text pairs computed at WCAG AA or better (see `src/styles/tokens.css`).
 Custom claw-W logo mark in nav, footer and favicon; WILDHUB / Fitness Club ·
 Chinnamiram lockup.
+
+## What's new in v6
+
+Owner decisions recorded 2026-12-17 ([docs/OWNER_REQUIREMENTS.md](docs/OWNER_REQUIREMENTS.md))
+are now published: **membership ₹2,000/month, negotiable** (owner-provided),
+standard amenities (AC training floor, free weights & dumbbells, cable machines, benches, beginner-friendly guidance, certified trainer guidance, flexible early timings, near SRKR Engineering College, WhatsApp support) and certified trainer guidance approved, and a
+**trial enquiry** path with **no free-trial promise** (availability/terms
+confirmed by the gym on WhatsApp). A full Telugu interface is not required
+(the Telugu WhatsApp enquiry link stays); YouTube/Instagram creation is
+client-handled (no guessed handles linked); a custom domain is later/skipped.
+Repo/SEO completion: CODEOWNERS, issue templates with blank issues disabled,
+PR template, Dependabot (npm + GitHub Actions), workflows on current
+Node 24 action majors with minimal per-job permissions and concurrency,
+`sitemap.xml` (lastmod 2026-12-17), `robots.txt`, complete web manifest and
+`humans.txt`. No `.github/FUNDING.yml`: this is a client business site with
+no approved donation/sponsorship channel, so a funding button would imply
+one that does not exist.
+
+**Evidence (dated):** 81 unit tests; v5 verification 2026-12-17 — reviewer
+9.4/10, headline right edges 288/322/335px at 320/360/375px, no horizontal
+overflow 320–1440px, geometry gate 320–430px and screenshot pixel baselines
+in CI ([docs/V5_VERIFICATION.md](docs/V5_VERIFICATION.md)); Lighthouse
+PageSpeed 2026-12-17 (v3.1 build, labelled as such) mobile + desktop
+100/100/100/100, mobile LCP 1.1s, CLS 0.008, TBT 0 — target stays 100 in
+every category, CI gates are floors ([docs/PERFORMANCE_BUDGET.md](docs/PERFORMANCE_BUDGET.md)).
+
+**Pending step:** Google Search Console verification via the owner Gmail
+account and sitemap submission (parent browser step; exact procedure and
+verification slot in [docs/RUNBOOK.md](docs/RUNBOOK.md) — no token is
+committed until Google issues a real one).
 
 ## What's new in v5
 
@@ -129,21 +165,23 @@ business-content authenticity are scored separately there.
 - **Security/privacy** — strict CSP meta (`img-src 'self' data:`; fonts and
   images self-hosted, map click-to-load), `rel="noopener noreferrer"`, no
   first-party cookies/analytics, no secrets.
-- **Fact discipline** — prices/trainers/classes are _not_ invented; unverified items
-  route to WhatsApp. A post-build validator fails CI if copy drifts from verified
-  facts. See [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
+- **Fact discipline** — only owner-approved facts are stated: ₹2,000/month
+  negotiable, standard amenities, certified trainer guidance, trial enquiry
+  with no free promise (2026-12-17). Everything else routes to WhatsApp. A
+  post-build validator fails CI if copy drifts from verified facts. See
+  [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
 
 ## Tech stack
 
-| Layer    | Choice                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                                                    |
-| Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)                                             |
-| UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture                                            |
-| Tests    | Vitest unit tests (open-now, WhatsApp, validation, calculators, booking, filters, config) + headless-Chrome geometry test |
-| Quality  | ESLint flat config + Prettier + custom content validator                                                                  |
-| CI/CD    | GitHub Actions: CI quality gate + Pages deploy (`actions/deploy-pages`)                                                   |
-| Hosting  | GitHub Pages (static, zero server cost)                                                                                   |
+| Layer    | Choice                                                                                                                                       |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                                                                       |
+| Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)                                                                |
+| UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture                                                               |
+| Tests    | 81 Vitest unit tests (open-now, WhatsApp, validation, calculators, booking, filters, config) + headless-Chrome geometry/screenshot gates     |
+| Quality  | ESLint flat config + Prettier + custom content validator                                                                                     |
+| CI/CD    | GitHub Actions: CI + Lighthouse + visual gates, Pages deploy (`actions/deploy-pages@v5`); current Node 24 action majors, minimal permissions |
+| Hosting  | GitHub Pages (static, zero server cost)                                                                                                      |
 
 ## Getting started
 
@@ -195,26 +233,37 @@ Asset base defaults to relative (`./`), so the same build works at
 
 ## Editing content
 
-Read [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) first: which facts are verified,
-where each lives (`src/config/gym.ts` for logic, `index.html` for copy), and why prices
-must never be guessed. The validator catches drift between the two.
+Read [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) first: which facts are verified
+(including the owner-approved ₹2,000/month negotiable price, amenities,
+certified trainer guidance and trial-enquiry wording), where each lives
+(`src/config/gym.ts` for logic, `index.html` for copy), and why anything
+beyond the approved facts must never be guessed. The validator catches
+drift between the two.
 
-## Roadmap
+## Known limitations (owner items only)
 
-- [ ] Real gym photography (owner-approved; config slot ready — see CONTENT_GUIDE)
-- [ ] Published fee table — only after owner confirms prices (slot ready)
-- [ ] Trainer profiles + transformations with consent (slots ready)
-- [ ] Instagram link + custom domain (slots ready)
-- [ ] Telugu language toggle
-- [x] PNG OG image (1200×630) for WhatsApp/social link previews
-- [x] Lighthouse measured on live site (2026-12-17, v3.1: mobile 100/100/100/100,
-      desktop 100/100/100/100 — see docs/QUALITY.md); CI Lighthouse gate in place;
-      re-measure after v5 deploy (AI hero = new LCP element)
-- [x] Commit v5 screenshots to README (recaptured v5.1; CI pixel-diffs baselines)
+Everything engineering-controlled for v6 is done (see
+[docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md) §17). What
+remains needs the owner/client, and nothing on this list may be fabricated:
+
+- [ ] Final client approval of the live v6 site
+- [ ] Google Search Console: verify via owner Gmail + submit sitemap
+      (parent browser step pending; procedure in docs/RUNBOOK.md)
+- [ ] Custom domain — later/skipped by owner decision (2026-12-17);
+      GitHub Pages URL meanwhile, security headers wait with the domain
+- [ ] YouTube/Instagram — client handles account creation; links added
+      only from client-supplied official URLs
+- [ ] Real gym photography — optional; disclosed AI-generated illustrative
+      imagery meanwhile, real photos linked via Google Maps
+
+Done and evidenced: 81 unit tests, geometry (320–430px) + screenshot
+pixel-regression gates, Lighthouse CI gates with a 100 target (dated
+PageSpeed evidence above), PNG OG image (1200×630), README screenshots
+(recaptured v6.0, 2026-12-17; CI pixel-diffs 7 baselines).
 
 ## License
 
 [MIT](LICENSE). Gym name, reviews and listing facts belong to their respective owners.
-Illustrative imagery: AI-generated visuals (disclosed on-site) and photos via
-[Pexels](https://www.pexels.com) — neither shows the real gym; see
+Illustrative imagery: AI-generated visuals, disclosed on-site — they do
+not show the real gym (real photos are on Google Maps); see
 [docs/ASSETS.md](docs/ASSETS.md).

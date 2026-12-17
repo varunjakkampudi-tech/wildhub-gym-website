@@ -3,6 +3,7 @@ import {
   buildCombinedMessage,
   INTERESTS,
   isPersonalTrainingInterest,
+  isTrialVisitInterest,
   isVisitInterest,
   submitLabelFor,
   TRAINING_GOALS,
@@ -149,6 +150,33 @@ describe('buildCombinedMessage', () => {
     expect(msg).toContain('Message: Student at SRKR');
   });
 
+  it('fees interests carry the published monthly price, negotiable', () => {
+    expect(buildCombinedMessage(base)).toContain('₹2,000/month (negotiable)');
+    const student = buildCombinedMessage({ name: base.name, interest: 'Student membership' });
+    expect(student).toContain('₹2,000/month (negotiable)');
+    expect(student).toContain('student gym membership');
+  });
+
+  it('personal training is negotiable with no invented total', () => {
+    const pt = buildCombinedMessage({ name: base.name, interest: 'Personal training' });
+    expect(pt).toMatch(/negotiable/);
+    expect(pt).not.toMatch(/₹/);
+  });
+
+  it('trial visit asks about availability and terms, never free', () => {
+    expect(validateCombined({ name: base.name, interest: 'Trial visit' }, TODAY, 600)).toEqual({});
+    const msg = buildCombinedMessage({
+      name: base.name,
+      interest: 'Trial visit',
+      preferredTime: 'Morning (8–11 AM)',
+    });
+    expect(msg).toContain("I'm interested in: Trial visit.");
+    expect(msg).toContain('Please share trial visit availability and terms.');
+    expect(msg).not.toMatch(/free/i);
+    expect(isTrialVisitInterest('Trial visit')).toBe(true);
+    expect(isTrialVisitInterest('Book a visit')).toBe(false);
+  });
+
   it('includes the preferred-time line only when provided', () => {
     expect(buildCombinedMessage(base)).toContain('Preferred workout time: Early morning (5–8 AM).');
     const without = buildCombinedMessage({ name: base.name, interest: base.interest });
@@ -212,6 +240,7 @@ describe('submitLabelFor', () => {
     expect(submitLabelFor('Book a visit')).toBe('Request a Visit');
     expect(submitLabelFor('Personal training')).toBe('Ask About Training');
     expect(submitLabelFor('Student membership')).toBe('Ask About Student Plans');
+    expect(submitLabelFor('Trial visit')).toBe('Ask About a Trial Visit');
     expect(submitLabelFor('Other')).toBe('Continue on WhatsApp');
   });
 

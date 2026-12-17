@@ -5,7 +5,9 @@
  * The page copy is static HTML (SEO + no-JS), while logic reads
  * src/config/gym.ts. This script fails the build if the built HTML
  * drifts from the verified facts, loses required SEO/meta, contains
- * placeholder text, or invents a price. Run via `npm run validate`
+ * placeholder text, or publishes any price other than the
+ * owner-provided monthly ₹2,000/month (negotiable, 2026-12-17).
+ * Run via `npm run validate`
  * (part of `npm run check` and CI).
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -83,6 +85,41 @@ const REQUIRED = [
   'rel="preload"', // hero image preload (v3.3)
   'form-slot', // reserved form height, no reveal shift (v3.3)
   'personalised or medical advice', // WH-14 calculator framing
+  // v6 owner decisions (2026-12-17): published monthly price,
+  // amenities, certified trainers, trial-visit enquiry, local SEO.
+  '₹2,000/month',
+  'Membership <strong>₹2,000/month</strong> · negotiable', // hero price line
+  'Monthly ₹2,000/month · negotiable',
+  'Quarterly · negotiable — ask on WhatsApp',
+  'Annual · negotiable — ask on WhatsApp',
+  'Student · negotiable — ask on WhatsApp',
+  'Personal training · negotiable — ask on WhatsApp',
+  'Ask about a trial visit',
+  '<option>Trial visit</option>',
+  'id="amenities"',
+  'AC training floor',
+  'Free weights &amp; dumbbells',
+  'Cable machines',
+  'Beginner-friendly guidance',
+  'Certified trainer guidance',
+  'Flexible early timings',
+  'WhatsApp support',
+  'Form correction on every station',
+  'Workout planning for your goal',
+  'Beginner onboarding from day one',
+  'gym in Bhimavaram',
+  'student gym membership',
+  'name="geo.region" content="IN-AP"',
+  'name="geo.placename"',
+  'name="geo.position" content="16.542769;81.494507"',
+  'name="ICBM" content="16.542769, 81.494507"',
+  'property="og:locale" content="en_IN"',
+  'property="og:image:alt"',
+  'name="twitter:image:alt"',
+  // AI-enhanced gallery tiles from actual gym photographs.
+  'images/ai-gym-interior-600.webp',
+  'images/ai-gym-cable-600.webp',
+  'AI-enhanced illustration based on gym photographs. See originals on Google Maps.',
 ];
 for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);
@@ -93,7 +130,6 @@ const FORBIDDEN = [
   /\bTODO\b/,
   // Bare "placeholder" is a legitimate form attribute; match filler copy only.
   /placeholder text|your text here|sample text/i,
-  /₹\s?\d/,
   /Sunday[^<]{0,40}10:00 PM/,
   // Authenticity guards: no invented offers/discounts/guarantees.
   /free trial/i,
@@ -113,6 +149,7 @@ const FORBIDDEN = [
   /images\.pexels\.com/, // photos self-hosted (v4): no Pexels CDN/cookie
   /most-mentioned|Listing photos show|members praise|most-praised/i, // direct gym voice only
   /Start Your Journey/, // replaced by specific Get Membership Fees CTA
+  /Fees aren't published|fees aren't published|aren't published online/, // v6 publishes monthly price
   /feature-strip/, // merged into Why WILDHUB (v4)
   /Loved by every reviewer/i, // replaced by What our members say
   /images\/(?:battle-ropes|bench-press|cable-training|dumbbell-arm-training|dumbbell-rack|dumbbells-training|trainer-guidance|weighted-conditioning|woman-weights-training)-/, // v5.1 stock fully replaced by AI set
@@ -120,6 +157,35 @@ const FORBIDDEN = [
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
 }
+
+// v6 price discipline: ₹2,000 is the ONLY rupee amount allowed,
+// anywhere — visible copy, JSON-LD, percent-encoded WhatsApp links
+// (decoded before scanning) and the built JS/CSS bundles.
+{
+  let decoded = html;
+  try {
+    decoded = decodeURIComponent(html.replace(/%(?![0-9a-fA-F]{2})/g, '%25'));
+  } catch {
+    failures.push('built HTML contains malformed percent-encoding');
+  }
+  const assetDir = join(dist, 'assets');
+  const bundles = existsSync(assetDir)
+    ? readdirSync(assetDir)
+        .filter((f) => /\.(?:js|css)$/.test(f))
+        .map((f) => readFileSync(join(assetDir, f), 'utf8'))
+        .join('\n')
+    : '';
+  const scanned = `${html}\n${decoded}\n${bundles}`;
+  check(scanned.includes('₹2,000/month'), 'published monthly price ₹2,000/month missing');
+  const stray = scanned.replaceAll('₹2,000', '').match(/₹[^\s<"]*/g) ?? [];
+  check(
+    stray.length === 0,
+    `only ₹2,000 may be published; found other rupee amount(s): ${[...new Set(stray)].join(', ')}`,
+  );
+}
+
+// Exactly one H1 (hero headline).
+check((html.match(/<h1[\s>]/g) ?? []).length === 1, 'built HTML must contain exactly one <h1>');
 
 // JSON-LD must parse and carry only verified facts.
 const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -134,6 +200,29 @@ if (ldMatch) {
     check(club?.telephone === '+919848884752', 'JSON-LD telephone mismatch');
     check(!('aggregateRating' in club), 'JSON-LD must not carry aggregateRating');
     check(club?.geo?.latitude === 16.542769, 'JSON-LD geo latitude mismatch');
+    check(club?.priceRange === '₹2,000/month', 'JSON-LD priceRange must be ₹2,000/month');
+    check(club?.makesOffer?.['@type'] === 'Offer', 'JSON-LD makesOffer Offer missing');
+    check(club?.makesOffer?.price === 2000, 'JSON-LD Offer price must be 2000');
+    check(club?.makesOffer?.priceCurrency === 'INR', 'JSON-LD Offer currency must be INR');
+    const amenityNames = (club?.amenityFeature ?? []).map((a) => a.name);
+    for (const name of [
+      'AC training floor',
+      'Free weights & dumbbells',
+      'Cable machines',
+      'Benches',
+      'Beginner-friendly guidance',
+      'Certified trainer guidance',
+      'Flexible early timings',
+      'Near SRKR Engineering College',
+      'WhatsApp support',
+    ]) {
+      check(amenityNames.includes(name), `JSON-LD amenityFeature missing: ${name}`);
+    }
+    const breadcrumb = graph.find((n) => n['@type'] === 'BreadcrumbList');
+    check(
+      Array.isArray(breadcrumb?.itemListElement) && breadcrumb.itemListElement.length >= 1,
+      'JSON-LD BreadcrumbList missing',
+    );
     const sunday = club?.openingHoursSpecification?.find((s) => s.dayOfWeek === 'Sunday');
     check(sunday?.closes === '10:00', 'JSON-LD Sunday close must be 10:00');
     const faq = graph.find((n) => n['@type'] === 'FAQPage');
@@ -141,6 +230,13 @@ if (ldMatch) {
     check(
       Array.isArray(faq?.mainEntity) && faq.mainEntity.length >= 6,
       'JSON-LD FAQPage must carry the visible FAQ questions',
+    );
+    const feeAnswer =
+      faq?.mainEntity?.find((q) => q.name === 'How much is the membership fee?')?.acceptedAnswer
+        ?.text ?? '';
+    check(
+      feeAnswer.includes('₹2,000/month') && /negotiable/.test(feeAnswer),
+      'JSON-LD FAQ fee answer must publish ₹2,000/month negotiable',
     );
   } catch (error) {
     failures.push(`JSON-LD does not parse: ${error.message}`);
@@ -197,8 +293,8 @@ check(
   /AI[- ]generated/i.test(html),
   'built HTML is missing the AI-generated imagery disclosure (v5)',
 );
-// Membership stays one panel/grid of enquiry options — never a
-// priced plan table (prices are owner-blocked, see OWNER_REQUIREMENTS).
+// Membership stays one panel/grid: the published monthly price plus
+// negotiable enquiry chips — never an invented priced plan table.
 check(
   /class="[^"]*membership-(?:panel|grid)/.test(html),
   'membership panel/grid class missing from built HTML (v5)',
@@ -256,6 +352,8 @@ function budget(prefix, maxKb, label) {
   }
 }
 budget('ai-hero-mobile-480', 150, 'AI hero mobile 480w');
+budget('ai-gym-interior-600', 60, 'AI-enhanced interior 600w');
+budget('ai-gym-cable-600', 60, 'AI-enhanced cable 600w');
 budget('ai-hero-desktop-1600', 250, 'AI hero desktop 1600w');
 for (const file of imageFiles.filter((f) => /-600\.[a-z0-9]+$/i.test(f))) {
   const size = statSync(join(imagesDir, file)).size;

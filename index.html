@@ -6,10 +6,16 @@
     <title>WILDHUB Gym Bhimavaram | Near SRKR College, Chinnamiram</title>
     <meta
       name="description"
-      content="Join WILDHUB Gym near SRKR College, Chinnamiram, Bhimavaram. Explore strength training, equipment, opening hours and membership options."
+      content="WILDHUB Gym in Bhimavaram near SRKR College, Chinnamiram: monthly membership ₹2,000/month (negotiable), certified trainer guidance and student gym membership options."
     />
     <link rel="canonical" href="https://varunjakkampudi-tech.github.io/wildhub-gym-website/" />
     <meta name="theme-color" content="#080808" />
+    <meta name="geo.region" content="IN-AP" />
+    <meta name="geo.placename" content="Chinnamiram, Bhimavaram" />
+    <meta name="geo.position" content="16.542769;81.494507" />
+    <meta name="ICBM" content="16.542769, 81.494507" />
+    <!-- Google Search Console: paste the verification meta tag here when
+         the property is created (no token yet — do not invent one). -->
     <meta name="robots" content="index, follow" />
     <!--
       Content-Security-Policy: self only (self-hosted fonts + images)
@@ -25,11 +31,12 @@
     <link rel="manifest" href="manifest.webmanifest" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="WILDHUB Gym" />
     <meta property="og:title" content="WILDHUB Gym — Train Wild in Chinnamiram, Bhimavaram" />
     <meta
       property="og:description"
-      content="Rated 5.0 from 43 Google reviews. Near SRKR Engineering College, Chinnamiram. Open Mon–Sat 5 AM–9 PM. WhatsApp +91 98488 84752."
+      content="Membership ₹2,000/month, negotiable. Rated 5.0 from 43 Google reviews. Near SRKR Engineering College, Chinnamiram, Bhimavaram. Open Mon–Sat 5 AM–9 PM."
     />
     <meta property="og:url" content="https://varunjakkampudi-tech.github.io/wildhub-gym-website/" />
     <meta
@@ -39,21 +46,43 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="WILDHUB Gym — Train wild in Chinnamiram, Bhimavaram, near SRKR Engineering College"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="WILDHUB Gym — Chinnamiram, Bhimavaram" />
     <meta
       name="twitter:description"
-      content="5.0★ from 43 Google reviews. Strength training near SRKR College. Mon–Sat 5 AM–9 PM."
+      content="Membership ₹2,000/month, negotiable. 5.0★ from 43 Google reviews. Strength training near SRKR College, Bhimavaram. Mon–Sat 5 AM–9 PM."
     />
     <meta
       name="twitter:image"
       content="https://varunjakkampudi-tech.github.io/wildhub-gym-website/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="WILDHUB Gym — Train wild in Chinnamiram, Bhimavaram, near SRKR Engineering College"
     />
 
     <!-- Fonts are self-hosted (src/styles/fonts.css): same-origin, so
          they apply before/at first paint instead of swapping late and
          shifting the hero (LHCI mobile CLS fix). Hero image is
          preloaded with the same srcset the <img> uses. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="src/assets/fonts/anton-latin.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="src/assets/fonts/manrope-latin.woff2"
+    />
     <link
       rel="preload"
       as="image"
@@ -88,10 +117,10 @@
             "@id": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/#gym",
             "name": "WILDHUB Gym",
             "slogan": "Train wild. Stay consistent.",
-            "description": "Fitness center in Chinnamiram, Bhimavaram, near SRKR Engineering College.",
+            "description": "Gym in Bhimavaram, Chinnamiram, near SRKR Engineering College. Monthly membership ₹2,000/month, negotiable, with certified trainer guidance and student gym membership options.",
             "url": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/",
             "telephone": "+919848884752",
-            "priceRange": "Ask on WhatsApp",
+            "priceRange": "₹2,000/month",
             "image": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/og-image.png",
             "address": {
               "@type": "PostalAddress",
@@ -106,6 +135,55 @@
               "latitude": 16.542769,
               "longitude": 81.494507
             },
+            "makesOffer": {
+              "@type": "Offer",
+              "name": "Monthly membership",
+              "description": "Monthly gym membership at ₹2,000/month, negotiable — ask on WhatsApp. Quarterly, annual, student and personal training pricing is negotiable; ask on WhatsApp.",
+              "price": 2000,
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/#membership",
+              "eligibleDuration": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "MON"
+              }
+            },
+            "amenityFeature": [
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "AC training floor",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Free weights & dumbbells",
+                "value": true
+              },
+              { "@type": "LocationFeatureSpecification", "name": "Cable machines", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Benches", "value": true },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Beginner-friendly guidance",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Certified trainer guidance",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Flexible early timings",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Near SRKR Engineering College",
+                "value": true
+              },
+              { "@type": "LocationFeatureSpecification", "name": "WhatsApp support", "value": true }
+            ],
             "hasMap": "https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic",
             "sameAs": ["https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"],
             "openingHoursSpecification": [
@@ -132,7 +210,7 @@
                 "name": "How much is the membership fee?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Fees aren't published online, and plans can change. Message the gym on WhatsApp at +91 98488 84752 mentioning monthly, quarterly, annual or student, and the gym will reply with current details."
+                  "text": "Monthly membership is ₹2,000/month and negotiable. Quarterly, annual, student gym membership and personal training pricing is negotiable — ask on WhatsApp at +91 98488 84752 and the gym will reply with current details."
                 }
               },
               {
@@ -140,7 +218,7 @@
                 "name": "I'm a complete beginner. Is this gym for me?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Beginners are welcome — ask the trainers where to start and how to use each station safely."
+                  "text": "Yes. Beginners are welcome — certified trainer guidance covers beginner onboarding, form correction and workout planning, so ask where to start and how to use each station safely."
                 }
               },
               {
@@ -148,7 +226,7 @@
                 "name": "How do I join?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Send a WhatsApp message or call 098488 84752, confirm the plan and fees, then visit the gym during open hours to complete joining."
+                  "text": "Send a WhatsApp message or call 098488 84752, confirm your plan (monthly membership is ₹2,000/month, negotiable), then visit the gym during open hours to complete joining."
                 }
               },
               {
@@ -156,7 +234,7 @@
                 "name": "Is personal training or diet guidance available?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Ask the gym directly on WhatsApp. Availability and pricing for one-to-one coaching and diet guidance aren't published online."
+                  "text": "Ask the gym directly on WhatsApp. Personal training pricing is negotiable — ask on WhatsApp for availability and current details for one-to-one coaching and diet guidance."
                 }
               },
               {
@@ -164,7 +242,7 @@
                 "name": "Can I visit before joining?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Message or call ahead so the team knows you're coming, then drop in during open hours. You can request a visit time using the form on this page; the gym confirms on WhatsApp."
+                  "text": "Yes. Message or call ahead so the team knows you're coming, then drop in during open hours. You can also ask about a trial visit — availability and terms are confirmed by the gym on WhatsApp."
                 }
               },
               {
@@ -174,6 +252,24 @@
                   "@type": "Answer",
                   "text": "No. The BMI/calorie calculator (for adults 18+) and forms run entirely on your device. Nothing is stored or submitted by this website; forms only prepare a WhatsApp message for you to send, and calculator results are shared only if you tap the WhatsApp button."
                 }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "WILDHUB Gym",
+                "item": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Membership",
+                "item": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/#membership"
               }
             ]
           }
@@ -225,6 +321,7 @@
             </button>
             <div class="nav-dropdown-menu" id="training-menu" data-dropdown-menu hidden>
               <a href="#training">Training Zones</a>
+              <a href="#amenities">Amenities</a>
               <a href="#trainers">Training Guidance</a>
               <a href="#tools">Fitness Tools</a>
               <a href="#contact" data-interest="Book a visit">Book a Visit</a>
@@ -242,7 +339,7 @@
           >
           <a
             class="btn btn--volt btn--small header-enquire"
-            href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees.%20Please%20share%20the%20details."
+            href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20more%20about%20membership%20%28%E2%82%B92%2C000%2Fmonth%2C%20negotiable%29%2C%20timings%20and%20joining%20details.%20Please%20share%20the%20details."
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -283,6 +380,7 @@
           <a href="#gallery">Gallery</a>
           <a href="#membership">Membership</a>
           <a href="#about">About</a>
+          <a href="#amenities">Amenities</a>
           <a href="#trainers">Training Guidance</a>
           <a href="#tools">Fitness Tools</a>
           <a href="#contact" data-interest="Book a visit">Book a Visit</a>
@@ -318,6 +416,7 @@
               width="1600"
               height="900"
               fetchpriority="high"
+              loading="eager"
               decoding="async"
             />
           </picture>
@@ -332,13 +431,13 @@
             <span class="hero-line accent">Stay consistent.</span>
           </h1>
           <p class="hero-sub hero-rise d-2">
-            Build strength, train with guidance and reach your fitness goals near SRKR Engineering
-            College, Bhimavaram.
+            Build strength at a gym in Bhimavaram near SRKR Engineering College — certified trainer
+            guidance, beginner-friendly coaching and flexible early timings.
           </p>
           <div class="hero-ctas hero-rise d-3">
             <a
               class="btn btn--volt btn--hero"
-              href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20Please%20share%20the%20current%20membership%20fees%20and%20joining%20details."
+              href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20join%20with%20a%20monthly%20membership%20%28%E2%82%B92%2C000%2Fmonth%2C%20negotiable%29.%20Please%20share%20the%20joining%20details."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -359,6 +458,9 @@
               >Book a Visit</a
             >
           </div>
+          <p class="hero-price hero-rise d-4">
+            Membership <strong>₹2,000/month</strong> · negotiable
+          </p>
           <p class="hero-rating hero-rise d-4">
             <span class="stars" aria-hidden="true">★★★★★</span>
             <strong>5.0</strong><span>· 43 Google reviews</span>
@@ -411,7 +513,9 @@
               </div>
               <span class="why-number" aria-hidden="true">01</span>
               <h3>Strength Equipment</h3>
-              <p>Train with dumbbells, benches and cable equipment.</p>
+              <p>
+                AC training floor with free weights &amp; dumbbells, benches and cable machines.
+              </p>
             </article>
             <article class="card why-card" data-reveal>
               <div class="card-icon">
@@ -430,8 +534,8 @@
                 </svg>
               </div>
               <span class="why-number" aria-hidden="true">02</span>
-              <h3>Trainer Guidance</h3>
-              <p>Learn proper technique and build confidence.</p>
+              <h3>Certified Trainer Guidance</h3>
+              <p>Form correction, workout planning and beginner onboarding.</p>
             </article>
             <article class="card why-card" data-reveal>
               <div class="card-icon">
@@ -449,8 +553,8 @@
                 </svg>
               </div>
               <span class="why-number" aria-hidden="true">03</span>
-              <h3>Early Opening</h3>
-              <p>Start your day at 5 AM, Monday to Saturday.</p>
+              <h3>Flexible Early Timings</h3>
+              <p>Start your day at 5 AM, Monday to Saturday; Sundays 6–10 AM.</p>
             </article>
             <article class="card why-card" data-reveal>
               <div class="card-icon">
@@ -469,8 +573,22 @@
               </div>
               <span class="why-number" aria-hidden="true">04</span>
               <h3>Convenient Location</h3>
-              <p>Find us near SRKR Engineering College.</p>
+              <p>Near SRKR Engineering College, Chinnamiram — with WhatsApp support.</p>
             </article>
+          </div>
+          <div class="amenities-strip" id="amenities" data-reveal>
+            <h3>Amenities</h3>
+            <ul class="amenities-list">
+              <li>AC training floor</li>
+              <li>Free weights &amp; dumbbells</li>
+              <li>Cable machines</li>
+              <li>Benches</li>
+              <li>Beginner-friendly guidance</li>
+              <li>Certified trainer guidance</li>
+              <li>Flexible early timings</li>
+              <li>Near SRKR Engineering College</li>
+              <li>WhatsApp support</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -484,8 +602,8 @@
               Everything you need to <span class="accent">get stronger</span>
             </h2>
             <p>
-              Free weights, benches, cable equipment, mats and mirrors — train your way, at your
-              pace.
+              Free weights, benches and cable machines on an AC training floor — train your way, at
+              your pace, with certified trainer guidance.
             </p>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter training by goal" data-reveal>
@@ -628,7 +746,7 @@
               />
               <div class="zone-card-body">
                 <h3>Personal Training</h3>
-                <p>Ask about one-to-one coaching, availability and fees on WhatsApp.</p>
+                <p>Ask about one-to-one coaching — pricing is negotiable, ask on WhatsApp.</p>
               </div>
             </article>
           </div>
@@ -651,7 +769,8 @@
             <p class="eyebrow">Gallery</p>
             <h2 id="gallery-title">Explore the <span class="accent">training experience</span></h2>
             <p class="gallery-disclosure">
-              AI-generated and illustrative imagery.
+              AI-enhanced illustration based on gym photographs. See originals on Google Maps. Other
+              imagery is AI-generated and illustrative.
               <a
                 href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
                 target="_blank"
@@ -665,22 +784,25 @@
               type="button"
               class="gallery-item gallery-item--large"
               data-gallery-item
-              data-full="images/ai-interior-1200.webp"
-              data-alt="AI-generated illustration of a gym training floor with benches and dumbbells"
-              data-caption="Training floor (AI-generated illustration). Original WILDHUB photographs are on Google Maps."
-              aria-label="Open larger AI-generated illustration: Training floor"
+              data-full="images/ai-gym-interior-1200.webp"
+              data-alt="AI-enhanced illustration based on gym photographs: WILDHUB training floor with benches and dumbbells"
+              data-caption="Training floor — AI-enhanced illustration based on gym photographs. See originals on Google Maps."
+              aria-label="Open larger AI-enhanced illustration: Training floor"
             >
               <img
-                src="images/ai-interior-600.webp"
-                srcset="images/ai-interior-600.webp 600w, images/ai-interior-1200.webp 1200w"
+                src="images/ai-gym-interior-600.webp"
+                srcset="
+                  images/ai-gym-interior-600.webp   600w,
+                  images/ai-gym-interior-1200.webp 1200w
+                "
                 sizes="(min-width: 64rem) 38rem, (min-width: 36rem) 60vw, 92vw"
-                alt="AI-generated illustration of a gym training floor with benches and dumbbells"
+                alt="AI-enhanced illustration based on gym photographs: WILDHUB training floor with benches and dumbbells"
                 width="1200"
                 height="900"
                 loading="lazy"
                 decoding="async"
               />
-              <span>Training floor (AI-generated)</span>
+              <span>Training floor (AI-enhanced)</span>
             </button>
             <button
               type="button"
@@ -731,22 +853,22 @@
               type="button"
               class="gallery-item"
               data-gallery-item
-              data-full="images/ai-functional-1200.webp"
-              data-alt="AI-generated illustration of cable crossover training"
-              data-caption="Cable training (AI-generated). Original WILDHUB photographs are on Google Maps."
-              aria-label="Open larger AI-generated illustration: Cable training"
+              data-full="images/ai-gym-cable-1200.webp"
+              data-alt="AI-enhanced illustration based on gym photographs: cable machine training at WILDHUB"
+              data-caption="Cable training — AI-enhanced illustration based on gym photographs. See originals on Google Maps."
+              aria-label="Open larger AI-enhanced illustration: Cable training"
             >
               <img
-                src="images/ai-functional-600.webp"
-                srcset="images/ai-functional-600.webp 600w, images/ai-functional-1200.webp 1200w"
+                src="images/ai-gym-cable-600.webp"
+                srcset="images/ai-gym-cable-600.webp 600w, images/ai-gym-cable-1200.webp 1200w"
                 sizes="(min-width: 64rem) 18rem, (min-width: 36rem) 30vw, 46vw"
-                alt="AI-generated illustration of cable crossover training"
+                alt="AI-enhanced illustration based on gym photographs: cable machine training at WILDHUB"
                 width="600"
                 height="450"
                 loading="lazy"
                 decoding="async"
               />
-              <span>Cable training (AI-generated)</span>
+              <span>Cable training (AI-enhanced)</span>
             </button>
             <button
               type="button"
@@ -814,13 +936,19 @@
             <div class="membership-copy">
               <p class="eyebrow">Membership</p>
               <h2 id="membership-title">Find your <span class="accent">membership</span></h2>
+              <p class="membership-price">
+                <span>Monthly membership</span>
+                <strong>₹2,000/month</strong>
+                <span class="membership-negotiable">negotiable</span>
+              </p>
               <p>
-                Ask about current membership fees, available durations and student offers — the gym
-                confirms everything on WhatsApp.
+                Quarterly, annual, student gym membership and personal training pricing is
+                negotiable — ask on WhatsApp and the gym confirms everything there. Students near
+                SRKR: ask about student membership options.
               </p>
               <a
                 class="btn btn--volt btn--hero"
-                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20Please%20share%20the%20latest%20membership%20fees%2C%20durations%20and%20student%20offers."
+                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%20saw%20monthly%20membership%20is%20%E2%82%B92%2C000%2Fmonth%20%28negotiable%29.%20Please%20share%20the%20latest%20fees%2C%20durations%20and%20student%20membership%20details."
                 target="_blank"
                 rel="noopener noreferrer"
                 >Get Latest Fees<svg
@@ -838,42 +966,45 @@
                 <a
                   class="enquiry-chip"
                   data-membership-intent="a monthly membership"
-                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20monthly%20membership.%20Please%20share%20the%20information."
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20join%20with%20a%20monthly%20membership%20%28%E2%82%B92%2C000%2Fmonth%2C%20negotiable%29.%20Please%20share%20the%20joining%20details."
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Monthly</a
+                  >Monthly ₹2,000/month · negotiable</a
                 >
                 <a
                   class="enquiry-chip"
                   data-membership-intent="a quarterly membership"
-                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20quarterly%20membership.%20Please%20share%20the%20information."
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20quarterly%20membership.%20I%20understand%20pricing%20is%20negotiable%20%E2%80%94%20please%20share%20the%20information."
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Quarterly</a
+                  >Quarterly · negotiable — ask on WhatsApp</a
                 >
                 <a
                   class="enquiry-chip"
                   data-membership-intent="an annual membership"
-                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20an%20annual%20membership.%20Please%20share%20the%20information."
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20an%20annual%20membership.%20I%20understand%20pricing%20is%20negotiable%20%E2%80%94%20please%20share%20the%20information."
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Annual</a
+                  >Annual · negotiable — ask on WhatsApp</a
                 >
                 <a
                   class="enquiry-chip"
                   data-membership-intent="a student membership"
-                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20student%20membership.%20Please%20share%20the%20information."
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20student%20membership.%20I%20understand%20pricing%20is%20negotiable%20%E2%80%94%20please%20share%20the%20information."
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Student</a
+                  >Student · negotiable — ask on WhatsApp</a
                 >
                 <a
                   class="enquiry-chip"
                   data-membership-intent="personal training"
-                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20personal%20training.%20Please%20share%20the%20information."
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20personal%20training.%20I%20understand%20pricing%20is%20negotiable%20%E2%80%94%20please%20share%20the%20information."
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Personal training</a
+                  >Personal training · negotiable — ask on WhatsApp</a
+                >
+                <a class="enquiry-chip" href="#contact" data-interest="Trial visit"
+                  >Ask about a trial visit</a
                 >
               </div>
             </div>
@@ -901,8 +1032,8 @@
             <p class="eyebrow">Training guidance</p>
             <h2 id="trainers-title">Guidance from <span class="accent">day one</span></h2>
             <p>
-              Meet the team in person — ask where to start, how to use each station safely, and how
-              to progress week by week.
+              Certified trainers guide you from day one — beginner onboarding, form correction on
+              every station, and workout planning so you progress week by week.
             </p>
           </div>
           <div class="trainer-split" data-reveal>
@@ -933,7 +1064,7 @@
                   >
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
-                  <span>Learn correct form</span>
+                  <span>Certified trainer guidance</span>
                 </li>
                 <li>
                   <svg
@@ -947,7 +1078,7 @@
                   >
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
-                  <span>Build confidence</span>
+                  <span>Form correction on every station</span>
                 </li>
                 <li>
                   <svg
@@ -961,7 +1092,21 @@
                   >
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
-                  <span>Train consistently</span>
+                  <span>Workout planning for your goal</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Beginner onboarding from day one</span>
                 </li>
               </ul>
               <p class="mt-2">
@@ -1442,7 +1587,7 @@
                   <p>
                     <a
                       class="btn btn--whatsapp"
-                      href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees."
+                      href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20more%20about%20membership%20%28%E2%82%B92%2C000%2Fmonth%2C%20negotiable%29%2C%20timings%20and%20fees."
                       target="_blank"
                       rel="noopener noreferrer"
                       >Chat on WhatsApp</a
@@ -1467,21 +1612,23 @@
             <details class="faq-item">
               <summary>How much is the membership fee?</summary>
               <div class="faq-body">
-                Fees aren't published online and plans can change. Message us on WhatsApp at
+                Monthly membership is <strong>₹2,000/month</strong> and negotiable. Quarterly,
+                annual, student gym membership and personal training pricing is negotiable — ask on
+                WhatsApp at
                 <a
-                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20Please%20share%20the%20current%20membership%20fees."
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%20saw%20monthly%20membership%20is%20%E2%82%B92%2C000%2Fmonth%20%28negotiable%29.%20Please%20share%20the%20current%20membership%20fees%20and%20joining%20details."
                   target="_blank"
                   rel="noopener noreferrer"
                   >+91 98488 84752</a
                 >
-                — mention monthly, quarterly, annual or student and we will reply with current
-                details.
+                and we will reply with current details.
               </div>
             </details>
             <details class="faq-item">
               <summary>I'm a complete beginner. Is this gym for me?</summary>
               <div class="faq-body">
-                Yes. Beginners are welcome — ask the trainers where to start and how to use each
+                Yes. Beginners are welcome — certified trainer guidance covers beginner onboarding,
+                form correction and workout planning, so ask where to start and how to use each
                 station safely.
               </div>
             </details>
@@ -1489,15 +1636,16 @@
               <summary>How do I join?</summary>
               <div class="faq-body">
                 Send a WhatsApp message or call <a href="tel:+919848884752">098488 84752</a>,
-                confirm the plan and fees, then visit during open hours to complete joining. The
-                form below prepares the message for you.
+                confirm your plan (monthly membership is ₹2,000/month, negotiable), then visit
+                during open hours to complete joining. The form below prepares the message for you.
               </div>
             </details>
             <details class="faq-item">
               <summary>Is personal training or diet guidance available?</summary>
               <div class="faq-body">
-                Ask us directly on WhatsApp — availability and pricing for one-to-one coaching and
-                diet guidance aren't published online.
+                Ask us directly on WhatsApp — personal training pricing is negotiable, so ask on
+                WhatsApp for availability and current details for one-to-one coaching and diet
+                guidance.
               </div>
             </details>
             <details class="faq-item">
@@ -1506,7 +1654,9 @@
                 Yes. Message or call ahead so we know you're coming, then drop in during open hours.
                 Choose “Book a visit” in the
                 <a href="#contact" data-interest="Book a visit">form below</a> and we will confirm
-                the time on WhatsApp.
+                the time on WhatsApp. You can also
+                <a href="#contact" data-interest="Trial visit">ask about a trial visit</a> —
+                availability and terms are confirmed by the gym on WhatsApp.
               </div>
             </details>
             <details class="faq-item">
@@ -1531,8 +1681,9 @@
               Let's get you <span class="accent">started</span>
             </h2>
             <p class="lead mt-2">
-              Tell us what you need — fees, a visit, or guidance. WhatsApp opens with your message
-              ready; nothing is booked or confirmed until the gym replies.
+              Tell us what you need — membership at ₹2,000/month (negotiable), a visit, a trial
+              visit, or guidance. WhatsApp opens with your message ready; nothing is booked or
+              confirmed until the gym replies.
             </p>
             <ul class="check-list">
               <li>
@@ -1601,6 +1752,7 @@
                   <option value="">Choose…</option>
                   <option>Membership fees</option>
                   <option>Book a visit</option>
+                  <option>Trial visit</option>
                   <option>Personal training</option>
                   <option>Student membership</option>
                   <option>Other</option>
@@ -1725,7 +1877,7 @@
                 <p>
                   <a
                     class="btn btn--whatsapp"
-                    href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%20would%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees."
+                    href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%20would%20like%20to%20know%20more%20about%20membership%20%28%E2%82%B92%2C000%2Fmonth%2C%20negotiable%29%2C%20timings%20and%20fees."
                     target="_blank"
                     rel="noopener noreferrer"
                     >Chat on WhatsApp</a
@@ -1747,6 +1899,7 @@
           alt=""
           width="1400"
           height="1050"
+          decoding="async"
         />
         <p data-lightbox-caption></p>
         <div class="lightbox-bar">
@@ -1791,8 +1944,8 @@
               >
             </a>
             <p class="mt-2">
-              A fitness center in Chinnamiram, near SRKR Engineering College, Bhimavaram. Train
-              wild. Stay consistent.
+              A gym in Bhimavaram, Chinnamiram, near SRKR Engineering College. Membership
+              ₹2,000/month, negotiable. Train wild. Stay consistent.
             </p>
           </div>
           <nav aria-label="Footer">
@@ -1803,6 +1956,7 @@
               <li><a href="#reviews">Reviews</a></li>
               <li><a href="#gallery">Gallery</a></li>
               <li><a href="#membership">Membership</a></li>
+              <li><a href="#amenities">Amenities</a></li>
               <li><a href="#tools">Fitness Tools</a></li>
               <li><a href="#contact" data-interest="Book a visit">Book a Visit</a></li>
               <li><a href="#faq">FAQ</a></li>
@@ -1884,7 +2038,7 @@
       </a>
       <a
         class="action-wa"
-        href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees."
+        href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20more%20about%20membership%20%28%E2%82%B92%2C000%2Fmonth%2C%20negotiable%29%2C%20timings%20and%20fees."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with WILDHUB Gym on WhatsApp"

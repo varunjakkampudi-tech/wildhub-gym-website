@@ -37,13 +37,25 @@ lists and must not be mixed.
 | WH-13 | Replace inconsistent stock imagery        | Done in v5.1: 600/1200 variants shipped for all six; training cards, trainer section and gallery supporting tiles wired to the AI set; stock variants removed (validator blocks stock filenames); masters source-only in docs/assets-master/.                                                                |
 | WH-14 | Consistent photographic color grading     | Done in v5.1: single AI set with shared CSS grade across training/gallery/trainer/membership imagery.                                                                                                                                                                                                        |
 | WH-27 | Responsive visual testing beyond geometry | Done in v5.1: geometry (320–430px incl. short heights, sticky-bar overlap) + pixel baselines (320/390/768/1440) + capture gate (320–1440).                                                                                                                                                                   |
-| WH-32 | Production checklist sync                 | Done in v5.1: §15 pending-verification rows closed with this evidence; this mapping added.                                                                                                                                                                                                                   |
+| WH-32 | Production checklist sync                 | Done in v5.1: §15 rows closed with this evidence; this mapping added.                                                                                                                                                                                                                                        |
 | WH-33 | Recapture v5 screenshots                  | Done in v5.1: docs/screenshots recaptured (desktop 1440×900, tablet 768×1024, mobile 390×844, mobile-small 320×568 JPGs) and README updated.                                                                                                                                                                 |
 
-## Owner-blocked (13) — never fabricated
+## Owner-blocked (13) at v5 — v6 disposition (2026-12-17)
 
-Authorized gym reference images, AI reconstruction accuracy, verified
-fees, confirmed plans, trainer info, amenities, trial availability,
-Instagram URL, Google rating/review confirmation, native Telugu
-review, custom domain (deferred by owner), Search Console, final
-business approval. See `docs/OWNER_REQUIREMENTS.md`.
+At v5 these were owner-blocked and never fabricated: authorized gym
+reference images, AI reconstruction accuracy, verified fees, confirmed
+plans, trainer info, amenities, trial availability, Instagram URL,
+Google rating/review confirmation, native Telugu review, custom domain,
+Search Console, final business approval.
+
+Owner decisions on 2026-12-17 (docs/OWNER_REQUIREMENTS.md) closed them
+for v6.0.0: membership **₹2,000/month, negotiable** published; standard
+amenities and certified trainer guidance approved; trial enquiry
+approved with no free-trial promise; full Telugu interface not
+required; YouTube/Instagram client-handled (no developer creation, no
+guessed handles); custom domain later/skipped; real photos optional
+(AI illustrative imagery disclosed, real photos on Google Maps).
+Remaining only: **Search Console verification via owner Gmail (parent
+browser step pending — RUNBOOK.md procedure, no fake token)** and
+**final client approval**. All WH items are therefore Done except
+domain-later / social-client / Search Console pending / final approval.

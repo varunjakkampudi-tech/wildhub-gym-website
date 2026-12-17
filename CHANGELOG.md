@@ -3,6 +3,56 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [6.0.0] — 2026-12-17
+
+Owner decisions recorded 2026-12-17 (docs/OWNER_REQUIREMENTS.md) published;
+docs, repo organisation and SEO files completed. Remaining items are
+owner/client steps only: final client approval, Google Search Console
+verification via the owner Gmail (parent browser step pending), custom
+domain later/skipped, client-handled YouTube/Instagram, optional real
+photography.
+
+### Added
+
+- Membership price published: **₹2,000/month, negotiable**
+  (owner-provided). Standard amenities and certified trainer guidance
+  approved and described; trial enquiry path added with **no free-trial
+  promise** (availability/terms confirmed by the gym on WhatsApp).
+- Repo organisation: `.github/CODEOWNERS`, issue templates completed
+  (bug, content update, feature request) plus
+  `.github/ISSUE_TEMPLATE/config.yml` with blank issues disabled and
+  contact links, expanded PR template, Dependabot for npm (weekly,
+  grouped minor/patch) and GitHub Actions (monthly). No
+  `.github/FUNDING.yml` — client business site, no approved
+  donation/sponsorship channel (rationale in README).
+- SEO files completed: `public/sitemap.xml` (lastmod 2026-12-17),
+  `public/robots.txt` (allow all + sitemap URL),
+  `public/manifest.webmanifest` (name/short name/description incl.
+  ₹2,000/month negotiable, `en-IN`, categories, existing favicon icon),
+  `public/humans.txt` refreshed (no personal name).
+- Google Search Console procedure prepared in docs/RUNBOOK.md
+  (URL-prefix property, HTML-file/meta verification via owner Gmail,
+  sitemap submission, verification slot) — pending the parent browser
+  step; no verification token committed.
+
+### Changed
+
+- Workflows moved to current Node 24 action majors (checkout v7,
+  setup-node v7, upload-artifact v7, configure-pages v6,
+  upload-pages-artifact v5, deploy-pages v5, setup-chrome v2), minimal
+  per-job permissions (deploy: Pages + OIDC only), concurrency kept,
+  job timeouts added.
+- Docs synchronised to the owner decisions and v6 evidence (81 unit
+  tests, dated v5 geometry/Lighthouse numbers, Lighthouse 100 target):
+  OWNER_REQUIREMENTS, PRODUCTION_CHECKLIST (§17 v6, all WH items Done
+  except domain-later / social-client / Search Console pending / final
+  approval), V5_VERIFICATION follow-up, QUALITY, RUNBOOK, CONTENT_GUIDE,
+  ASSETS, PERFORMANCE_BUDGET, README.
+- Decisions closed as not required for v6: full Telugu interface
+  (Telugu WhatsApp enquiry link retained), developer-created
+  YouTube/Instagram accounts (client handles social), custom domain
+  (later/skipped).
+
 ## [5.1.0] — 2026-12-17
 
 v5 verification follow-up (reviewer 9.4/10, 30 closed / 6 open /

@@ -1,6 +1,7 @@
 import {
   buildCombinedMessage,
   isPersonalTrainingInterest,
+  isTrialVisitInterest,
   isVisitInterest,
   submitLabelFor,
   validateCombined,
@@ -143,7 +144,9 @@ export function initCombinedForm(): void {
     if (status) {
       status.textContent = isVisitInterest(input.interest)
         ? 'Opening WhatsApp — the gym will confirm your visit there.'
-        : 'Opening WhatsApp with your enquiry — just press send there.';
+        : isTrialVisitInterest(input.interest)
+          ? 'Opening WhatsApp — the gym will confirm trial visit availability and terms there.'
+          : 'Opening WhatsApp with your enquiry — just press send there.';
     }
     window.open(whatsappLink(buildCombinedMessage(input)), '_blank', 'noopener');
   });

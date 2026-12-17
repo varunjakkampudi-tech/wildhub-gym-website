@@ -1,0 +1,9 @@
+# Default owner for every path in this repository.
+# (Technical GitHub identifier for review routing only — never shown in the app UI.)
+* @varunjakkampudi-tech
+
+# Content facts and SEO files need owner review before merge.
+/index.html @varunjakkampudi-tech
+/public/ @varunjakkampudi-tech
+/docs/ @varunjakkampudi-tech
+/.github/ @varunjakkampudi-tech

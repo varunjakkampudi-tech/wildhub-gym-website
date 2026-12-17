@@ -1,37 +1,45 @@
-# WILDHUB Gym — Performance Budget (v5)
+# WILDHUB Gym — Performance Budget (v6)
 
 Targets, why they exist, and how each is enforced. Evidence is dated —
-a budget without a recent measurement is a hope, not a result. Latest
-full evidence: PageSpeed 2026-12-17 (v3.1) mobile + desktop
-100/100/100/100, mobile LCP 1.1s, CLS 0.008, TBT 0 — **re-measure after
-the v5 deploy** (AI hero imagery changes the LCP element) and update
-this file + README + QUALITY.md together.
+a budget without a recent measurement is a hope, not a result.
+**Lighthouse target: 100 in every category, mobile and desktop.** CI
+thresholds below are regression floors that fail the build, not the
+target. Dated evidence: PageSpeed 2026-12-17 (v3.1 build, labelled as
+such) mobile + desktop 100/100/100/100, mobile LCP 1.1s, CLS 0.008,
+TBT 0; Lighthouse workflow green on v5 commit 535558a; geometry gate
+320–430px with headline right edges 288/322/335px at 320/360/375px and
+no horizontal overflow 320–1440px (docs/V5_VERIFICATION.md). Re-measure
+PageSpeed after significant changes and update this file + README +
+QUALITY.md together. v6 content (₹2,000/month negotiable, amenities,
+certified trainer guidance, trial enquiry) is text-only and adds no
+assets, requests or runtime dependencies.
 
 ## Targets
 
-| Metric                           | Budget          | Enforced by                                           |
-| -------------------------------- | --------------- | ----------------------------------------------------- |
-| Lighthouse Performance (mobile)  | ≥ 90 (CI gate)  | `.lighthouserc.mobile.json` in Lighthouse workflow    |
-| Lighthouse Performance (desktop) | ≥ 95 (CI gate)  | `.lighthouserc.json`                                  |
-| Lighthouse Accessibility         | ≥ 95            | Both LHCI configs                                     |
-| Lighthouse SEO                   | = 100           | Both LHCI configs                                     |
-| Lighthouse Best Practices        | ≥ 75 (see note) | Both LHCI configs                                     |
-| LCP (lab, mobile)                | ≤ 2.5s          | LHCI + PageSpeed spot checks                          |
-| CLS                              | ≤ 0.1           | LHCI; self-hosted fonts, reserved heights             |
-| TBT                              | ≤ 200ms         | LHCI (zero-framework JS keeps this near 0)            |
-| Hero image, mobile 480w          | < 150KB         | Validator (`ai-hero-mobile-480*`)                     |
-| Hero image, desktop 1600w        | < 250KB         | Validator (`ai-hero-desktop-1600*`)                   |
-| Thumbnails `*-600*`              | < 60KB each     | Validator                                             |
-| Master images in `dist/`         | 0               | Validator (any `*-master*` fails)                     |
-| Runtime JS dependencies          | 0               | package.json has no `dependencies`; review discipline |
-| Third-party requests on load     | 0               | Self-hosted fonts/images; map click-to-load; CSP      |
-| Hero text overflow 320–430px     | 0px             | `npm run test:geometry` + visual.yml workflow         |
+| Metric                           | Budget                               | Enforced by                                           |
+| -------------------------------- | ------------------------------------ | ----------------------------------------------------- |
+| Lighthouse Performance (mobile)  | 100 target; ≥ 90 CI floor            | `.lighthouserc.mobile.json` in Lighthouse workflow    |
+| Lighthouse Performance (desktop) | 100 target; ≥ 95 CI floor            | `.lighthouserc.json`                                  |
+| Lighthouse Accessibility         | 100 target; ≥ 95 CI floor            | Both LHCI configs                                     |
+| Lighthouse SEO                   | = 100                                | Both LHCI configs                                     |
+| Lighthouse Best Practices        | 100 target; ≥ 75 CI floor (see note) | Both LHCI configs                                     |
+| LCP (lab, mobile)                | ≤ 2.5s                               | LHCI + PageSpeed spot checks                          |
+| CLS                              | ≤ 0.1                                | LHCI; self-hosted fonts, reserved heights             |
+| TBT                              | ≤ 200ms                              | LHCI (zero-framework JS keeps this near 0)            |
+| Hero image, mobile 480w          | < 150KB                              | Validator (`ai-hero-mobile-480*`)                     |
+| Hero image, desktop 1600w        | < 250KB                              | Validator (`ai-hero-desktop-1600*`)                   |
+| Thumbnails `*-600*`              | < 60KB each                          | Validator                                             |
+| Master images in `dist/`         | 0                                    | Validator (any `*-master*` fails)                     |
+| Runtime JS dependencies          | 0                                    | package.json has no `dependencies`; review discipline |
+| Third-party requests on load     | 0                                    | Self-hosted fonts/images; map click-to-load; CSP      |
+| Hero text overflow 320–430px     | 0px                                  | `npm run test:geometry` + visual.yml workflow         |
 
 Best Practices note: the ≥0.75 gate (not 0.95) is deliberate and
 documented in QUALITY.md — GitHub Pages cannot set custom security
 headers, which caps the lab score for a reason that does not exist in
 the code. Live PageSpeed measured BP 100 on 2026-12-17. Raising the
-gate needs a custom domain + CDN headers (owner-blocked).
+gate needs a custom domain + CDN headers (domain later/skipped by
+owner decision, 2026-12-17).
 
 ## Rules that keep the budget
 

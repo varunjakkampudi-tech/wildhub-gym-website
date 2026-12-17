@@ -31,7 +31,10 @@ describe('gym config integrity', () => {
 });
 
 import {
+  AMENITIES,
   INSTAGRAM_URL,
+  MONTHLY_MEMBERSHIP,
+  TRAINER_GUIDANCE,
   OWNER_PHOTOS,
   PRICING_PLANS,
   TRAINER_PROFILES,
@@ -40,24 +43,62 @@ import {
   ownerContentVisibility,
 } from '../src/config/gym';
 
-describe('owner-content slots (authenticity guard)', () => {
-  it('ships empty until the owner provides real content', () => {
+describe('owner-content slots (authenticity guard, v6 owner decisions)', () => {
+  it('publishes only the owner-provided monthly price, negotiable', () => {
+    expect(MONTHLY_MEMBERSHIP).toEqual({
+      amount: 2000,
+      currency: 'INR',
+      priceLabel: '₹2,000/month',
+      negotiable: true,
+    });
+    expect(PRICING_PLANS).toHaveLength(1);
+    expect(PRICING_PLANS[0]).toMatchObject({
+      name: 'Monthly membership',
+      priceLabel: '₹2,000/month',
+      duration: '1 month',
+      featured: true,
+    });
+    // No other rupee amount may appear anywhere in pricing config.
+    const amounts = JSON.stringify(PRICING_PLANS).match(/₹[\d,]+/g) ?? [];
+    expect(new Set(amounts)).toEqual(new Set(['₹2,000']));
+  });
+
+  it('carries the owner-approved amenities and trainer guidance', () => {
+    expect(AMENITIES).toEqual([
+      'AC training floor',
+      'Free weights & dumbbells',
+      'Cable machines',
+      'Benches',
+      'Beginner-friendly guidance',
+      'Certified trainer guidance',
+      'Flexible early timings',
+      'Near SRKR Engineering College',
+      'WhatsApp support',
+    ]);
+    expect(TRAINER_GUIDANCE.join(' ')).toMatch(/Certified trainer/);
+    expect(TRAINER_GUIDANCE.join(' ')).toMatch(/Form correction/);
+    expect(TRAINER_GUIDANCE.join(' ')).toMatch(/Workout planning/);
+    expect(TRAINER_GUIDANCE.join(' ')).toMatch(/Beginner onboarding/);
+  });
+
+  it('trial visit is ask-only, never a free promise', () => {
+    expect(TRIAL_OFFER.enabled).toBe(true);
+    expect(TRIAL_OFFER.label).toBe('Ask about a trial visit');
+    expect(`${TRIAL_OFFER.label} ${TRIAL_OFFER.terms}`).not.toMatch(/free/i);
+  });
+
+  it('unprovided slots stay empty; pricing and trial now render', () => {
     expect(OWNER_PHOTOS).toEqual([]);
-    expect(PRICING_PLANS).toEqual([]);
     expect(TRAINER_PROFILES).toEqual([]);
     expect(TRANSFORMATIONS).toEqual([]);
     expect(INSTAGRAM_URL).toBe('');
-    expect(TRIAL_OFFER.enabled).toBe(false);
-  });
-
-  it('hides every owner-content section while slots are empty', () => {
     expect(ownerContentVisibility()).toEqual({
       photos: false,
-      pricing: false,
+      pricing: true,
       trainers: false,
       transformations: false,
       instagram: false,
-      trial: false,
+      trial: true,
     });
   });
 });

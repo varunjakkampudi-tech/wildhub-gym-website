@@ -4,6 +4,29 @@ Honest scoring, split into what engineering controls vs what only the gym
 owner can supply. Nothing here is marked verified without evidence; targets
 stay labelled as targets until measured on the deployed site.
 
+## Current status — v6.0.0 (2026-12-17)
+
+Owner decisions recorded 2026-12-17 (docs/OWNER_REQUIREMENTS.md) close the
+authenticity gaps that were publishable: membership **₹2,000/month,
+negotiable** (owner-provided), standard amenities and certified trainer
+guidance approved, trial enquiry approved with **no free-trial promise**.
+Full Telugu interface not required (Telugu WhatsApp link retained);
+YouTube/Instagram client-handled; custom domain later/skipped; real
+photos optional (AI illustrative imagery disclosed). Remaining only:
+Google Search Console verification via owner Gmail (parent browser step
+pending — RUNBOOK.md) and final client approval.
+
+Evidence: **81 unit tests**; geometry gate 320–430px (headline right
+edges 288/322/335px at 320/360/375px, no overflow 320–1440px) and
+screenshot pixel baselines in CI; v5 independent review 9.4/10 with
+CI/Deploy/Lighthouse/Visual green on commit 535558a
+(docs/V5_VERIFICATION.md). Lighthouse **target is 100 in every
+category** (mobile + desktop); dated measurement: PageSpeed 2026-12-17
+on the v3.1 build, mobile + desktop 100/100/100/100, mobile LCP 1.1s,
+CLS 0.008, TBT 0. CI thresholds are regression floors, not the target
+(docs/PERFORMANCE_BUDGET.md). Historical sections below are dated
+records and are superseded by this section where they conflict.
+
 ## Baseline (independent review of v1, 2026-12-17)
 
 | Area                       | v1 score |
@@ -24,7 +47,7 @@ no published prices) is the biggest weakness — not technology.
 ### Technical completion — engineering-controllable
 
 Everything in this column is implemented and gated by `npm run check`
-(typecheck, lint, format, 58 unit tests, build, content validator) plus CI.
+(typecheck, lint, format, 81 unit tests, build, content validator) plus CI.
 
 | Item                                          | Status (v3.2)                   |
 | --------------------------------------------- | ------------------------------- |
@@ -32,9 +55,9 @@ Everything in this column is implemented and gated by `npm run check`
 | Reference hero (battle-ropes photo, no video) | Done                            |
 | Interactive training filters                  | Done                            |
 | Gallery + accessible lightbox                 | Done                            |
-| Trainer-guidance section (evidence-based)     | Done                            |
+| Certified trainer guidance (owner-approved)   | Done (v6)                       |
 | Review carousel + rating summary              | Done                            |
-| Membership enquiry cards + questions table    | Done                            |
+| Membership ₹2,000/month negotiable + enquiry  | Done (v6, owner-provided)       |
 | BMI + calorie calculators                     | Done, unit-tested               |
 | Book-a-visit (hours-aware validation)         | Done, unit-tested               |
 | Live open/closed indicator (IST)              | Done (v1)                       |
@@ -61,21 +84,23 @@ These cannot be engineered. The site is deliberately honest about each gap
 slots in `src/config/gym.ts` render the real sections the moment content is
 supplied (see CONTENT_GUIDE.md).
 
-| Missing owner input                        | Effect on site today                         |
-| ------------------------------------------ | -------------------------------------------- |
-| Real gym photos (floor, equipment, team)   | Illustrative stock, clearly labelled         |
-| Membership prices + plan benefits          | Enquiry cards + comparison, fees on WhatsApp |
-| Trainer names, photos, qualifications      | Review-evidenced guidance section only       |
-| Member transformations (with consent)      | Section hidden                               |
-| Instagram / social handles                 | No social links rendered                     |
-| Trial/visit offer terms (if any)           | Book-a-visit request, no trial claim         |
-| Custom domain                              | GitHub Pages subdomain                       |
-| Verbatim review permissions / testimonials | Paraphrased Google reviews, linked to source |
+| Item                       | Status at v6 (2026-12-17)                   |
+| -------------------------- | ------------------------------------------- |
+| Membership price           | Published: ₹2,000/month, negotiable         |
+| Standard amenities         | Approved and described                      |
+| Certified trainer guidance | Approved; no invented named profiles        |
+| Trial                      | Enquiry approved; no free-trial promise     |
+| Real gym photos            | Optional; AI illustrative, clearly labelled |
+| Instagram / YouTube        | Client-handled; no guessed links            |
+| Custom domain              | Later/skipped; GitHub Pages URL             |
+| Search Console             | Pending parent step via owner Gmail         |
+| Final client approval      | Pending client sign-off                     |
 
-**Authenticity completion: ~60%** (verified facts, rating, hours, location
-are real; imagery, pricing and people are pending owner input). This is the
-ceiling on any overall score until the owner supplies content — a "100/100"
-claim before that would be fabrication.
+**Authenticity at v6:** verified facts, rating, hours, location and the
+owner-provided price/amenities/trainer-guidance/trial-enquiry wording are
+real; imagery remains disclosed AI-generated illustrative (real photos
+optional, linked via Google Maps). Historical ~60% figure below is the
+pre-v6 record.
 
 ## Production-readiness checklist
 
@@ -83,7 +108,7 @@ claim before that would be fabrication.
 
 - [x] TypeScript strict typecheck
 - [x] ESLint + Prettier
-- [x] 58 unit tests (open-now, WhatsApp, validation, calculators, booking,
+- [x] 81 unit tests (open-now, WhatsApp, validation, calculators, booking,
       training filter, config/authenticity guards)
 - [x] Production build; JS bundle within budget
 - [x] Content validator: verified facts present, no invented prices/offers,
@@ -201,13 +226,14 @@ support leaves gallery images visible without lightbox; no IntersectionObserver
 keeps content visible; reduced-motion disables animation;
 no hero video is shipped.
 
-### Owner dependencies (blockers for authenticity, not for launch)
+### Owner dependencies (v6 — remaining only)
 
-1. Real photography set (see CONTENT_GUIDE.md shot list)
-2. Confirmed price list + plan benefits + any student/trial terms
-3. Trainer profiles with qualifications and photos
-4. Transformation stories with written member consent
-5. Instagram handle, custom domain decision
+1. Final client approval of the live v6 site
+2. Google Search Console verification via owner Gmail + sitemap
+   submission (parent browser step; RUNBOOK.md)
+3. Custom domain — later/skipped by owner decision
+4. YouTube/Instagram — client handles accounts and supplies URLs
+5. Real photography — optional (see CONTENT_GUIDE.md shot list)
 
 ### Live re-verification (2026-12-17, commit d242648)
 

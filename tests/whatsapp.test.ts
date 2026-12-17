@@ -44,10 +44,35 @@ describe('buildEnquiryMessage', () => {
 });
 
 describe('membershipEnquiryLink', () => {
-  it('embeds the intent without inventing a price', () => {
+  it('monthly carries the owner-published price, negotiable', () => {
     const link = membershipEnquiryLink('a monthly membership');
     const text = decodeURIComponent(link.split('text=')[1] ?? '');
     expect(text).toContain('monthly membership');
-    expect(text).not.toMatch(/₹\s?\d/);
+    expect(text).toContain('₹2,000/month, negotiable');
+  });
+
+  it('other intents are negotiable with no invented total', () => {
+    for (const intent of [
+      'a quarterly membership',
+      'an annual membership',
+      'a student membership',
+      'personal training',
+    ]) {
+      const text = decodeURIComponent(membershipEnquiryLink(intent).split('text=')[1] ?? '');
+      expect(text).toContain(intent);
+      expect(text).toMatch(/negotiable/);
+      expect(text).not.toMatch(/₹/);
+    }
+  });
+
+  it('default and enquiry messages carry the monthly price', () => {
+    const def = decodeURIComponent(whatsappLink().split('text=')[1] ?? '');
+    expect(def).toContain('₹2,000/month, negotiable');
+    const msg = buildEnquiryMessage({
+      name: 'Asha',
+      goal: 'General fitness',
+      preferredTime: 'Not sure yet',
+    });
+    expect(msg).toContain('₹2,000/month, negotiable');
   });
 });

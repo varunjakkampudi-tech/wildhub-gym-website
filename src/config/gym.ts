@@ -3,10 +3,13 @@
  * logic layer (open-now status, WhatsApp deep links, form handling).
  *
  * IMPORTANT — fact discipline:
- * Only facts verified from the gym's public Google listing live here.
- * Prices, trainer names, class schedules and membership terms were NOT
- * published on the listing, so they are deliberately absent: the site
- * routes those questions to WhatsApp instead of inventing answers.
+ * Listing facts are verified from the gym's public Google listing.
+ * Owner-provided on 2026-12-17: monthly membership is ₹2,000/month
+ * and negotiable; standard amenities and certified-trainer guidance
+ * are approved; a trial visit may be asked about (no free-trial
+ * promise). Quarterly/annual/student/personal-training prices,
+ * trainer names and class schedules remain unpublished, so the site
+ * routes those to WhatsApp instead of inventing answers.
  * See docs/CONTENT_GUIDE.md before editing.
  *
  * Static copy in index.html mirrors these values for SEO / no-JS
@@ -65,20 +68,47 @@ export const WEEK_HOURS: readonly DayHours[] = [
 ] as const;
 
 export const DEFAULT_WHATSAPP_MESSAGE =
-  "Hi WILDHUB Gym! I'd like to know more about membership, timings and fees. Please share the details.";
+  "Hi WILDHUB Gym! I'd like to know more about membership (₹2,000/month, negotiable), timings and joining details. Please share the details.";
+
+/** Owner-provided monthly price (2026-12-17). The only published amount. */
+export const MONTHLY_MEMBERSHIP = {
+  amount: 2000,
+  currency: 'INR',
+  priceLabel: '₹2,000/month',
+  negotiable: true,
+} as const;
+
+/** Owner-approved standard amenities (2026-12-17). */
+export const AMENITIES: readonly string[] = [
+  'AC training floor',
+  'Free weights & dumbbells',
+  'Cable machines',
+  'Benches',
+  'Beginner-friendly guidance',
+  'Certified trainer guidance',
+  'Flexible early timings',
+  'Near SRKR Engineering College',
+  'WhatsApp support',
+];
+
+/** Owner-approved trainer guidance; no names or years of experience. */
+export const TRAINER_GUIDANCE: readonly string[] = [
+  'Certified trainer guidance',
+  'Form correction on every station',
+  'Workout planning for your goal',
+  'Beginner onboarding from day one',
+];
 
 /**
  * ------------------------------------------------------------------
- * Owner-content slots (v2): configurable, currently EMPTY.
+ * Owner-content slots (v2, updated v6 2026-12-17).
  *
- * The gym has not yet provided real photos, prices, trainer
- * profiles, transformations, an Instagram handle or a trial offer.
- * Rather than inventing them, the site ships with these typed slots
- * empty: the UI hides/disables the related sections and routes
- * enquiries to WhatsApp. When the owner supplies real content, fill
- * these in (see docs/CONTENT_GUIDE.md for example shapes) and the
- * sections render without restructuring. Static HTML copy must be
- * updated in the same change; scripts/validate.mjs guards drift.
+ * Owner-provided: monthly pricing, amenities, certified-trainer
+ * guidance and trial-visit enquiries. Still not provided: real
+ * photos, trainer profiles, transformations or an Instagram handle
+ * — those slots stay empty rather than invented, and no social
+ * account is to be created. Static HTML copy must be updated in
+ * the same change; scripts/validate.mjs guards drift.
  * ------------------------------------------------------------------
  */
 
@@ -93,15 +123,27 @@ export const OWNER_PHOTOS: readonly OwnerPhoto[] = [];
 
 export interface PricingPlan {
   readonly name: string;
-  /** e.g. "₹1,000/month" — owner-confirmed text only. */
+  /** Owner-confirmed text only, e.g. MONTHLY_MEMBERSHIP.priceLabel. */
   readonly priceLabel: string;
   readonly duration: string;
   readonly benefits: readonly string[];
   readonly featured?: boolean;
 }
 
-/** Published pricing. Empty = "fees on WhatsApp" enquiry cards. */
-export const PRICING_PLANS: readonly PricingPlan[] = [];
+/**
+ * Published pricing: monthly only (owner-provided, negotiable).
+ * Quarterly/annual/student/personal-training totals are NOT
+ * published — those chips say "negotiable — ask on WhatsApp".
+ */
+export const PRICING_PLANS: readonly PricingPlan[] = [
+  {
+    name: 'Monthly membership',
+    priceLabel: MONTHLY_MEMBERSHIP.priceLabel,
+    duration: '1 month',
+    benefits: ['Negotiable — ask on WhatsApp', ...AMENITIES],
+    featured: true,
+  },
+];
 
 export interface TrainerProfile {
   readonly name: string;
@@ -135,8 +177,16 @@ export interface TrialOffer {
   readonly terms: string;
 }
 
-/** Trial offer. Disabled = book-a-visit wording only, no trial claim. */
-export const TRIAL_OFFER: TrialOffer = { enabled: false, label: '', terms: '' };
+/**
+ * Trial-visit enquiry (owner-approved 2026-12-17): visitors may ask
+ * about a trial visit; availability and terms are confirmed by the
+ * gym on WhatsApp. This is not a free-trial promise.
+ */
+export const TRIAL_OFFER: TrialOffer = {
+  enabled: true,
+  label: 'Ask about a trial visit',
+  terms: 'Availability and terms are confirmed by the gym on WhatsApp.',
+};
 
 /** Which owner-content sections may render. Pure + unit-tested. */
 export function ownerContentVisibility(): {

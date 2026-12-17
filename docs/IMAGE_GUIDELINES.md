@@ -1,4 +1,4 @@
-# WILDHUB Gym — Image Guidelines (v5)
+# WILDHUB Gym — Image Guidelines (v6)
 
 How imagery is sourced, labelled, sized and shipped. Enforced where
 possible by `scripts/validate.mjs`; the rest is review discipline.
@@ -25,12 +25,14 @@ Inventory of every asset: [ASSETS.md](ASSETS.md).
 
 ## Sources, in priority order
 
-1. **Owner-supplied real photography** (goal state; config slot
-   `OWNER_PHOTOS`, see [OWNER_REQUIREMENTS.md](OWNER_REQUIREMENTS.md)).
-2. **AI-generated illustrative imagery** (v5 hero/interior/membership) —
-   generated for this site, disclosed, masters kept source-only.
-3. **Verified Pexels stock** — only IDs recorded in ASSETS.md; never
-   guess a stock ID or hotlink. Self-hosted since v4 (no CDN, no cookie).
+1. **Owner-supplied real photography** (optional since the 2026-12-17
+   owner decisions; config slot `OWNER_PHOTOS`, see
+   [OWNER_REQUIREMENTS.md](OWNER_REQUIREMENTS.md)).
+2. **AI-generated illustrative imagery** (current set: hero, interior,
+   membership, training, trainer, gallery) — generated for this site,
+   disclosed, masters kept source-only.
+3. Stock photography was removed in v5.1 and must not return without a
+   recorded source in ASSETS.md; never guess a stock ID or hotlink.
 
 ## Variants & budgets (validator-enforced)
 
@@ -56,7 +58,7 @@ fails if any `*-master*` file reaches `dist/`.
 
 ## Adding an image — checklist
 
-1. Source verified (owner / generated / Pexels ID) and row added to
+1. Source verified (owner / generated) and row added to
    ASSETS.md with licence/disclosure notes.
 2. Master saved source-only (outside `public/`); variants exported to
    `public/images/` within budget.

@@ -1,8 +1,13 @@
 /* TEAM */
 Site: WILDHUB Gym, Chinnamiram (Bhimavaram), Andhra Pradesh
 Contact: +91 98488 84752 (call / WhatsApp)
+Membership: ₹2,000/month, negotiable (owner-provided, 2026-12-17)
 
 /* SITE */
 Stack: Vite + TypeScript + modern CSS, zero runtime dependencies
 Hosting: GitHub Pages
-Images: Pexels (illustrative) — real gym photos on Google Maps
+Images: AI-generated illustrative imagery, disclosed on-site —
+        real gym photos are on Google Maps
+Standards: HTML, CSS, WCAG 2.2 AA-minded, Lighthouse target 100
+Privacy: no trackers, no stored personal data; enquiries go to WhatsApp
+Last update: 2026-12-17 (v6.0.0)
