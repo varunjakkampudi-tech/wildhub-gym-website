@@ -1,0 +1,40 @@
+name: Visual geometry
+
+# Hero text-fit regression gate (v5): measures rendered .hero-line /
+# .hero-eyebrow glyph geometry in headless Chrome at phone widths
+# (320–430px) via scripts/check-text-fit.mjs — zero npm dependencies,
+# CDP over Node's built-in WebSocket. Catches vw-sized nowrap hero
+# type overflowing narrow viewports, which unit tests cannot see.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  text-fit:
+    name: Hero text fit (320–430px)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+      - name: Check hero text geometry
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run test:geometry
