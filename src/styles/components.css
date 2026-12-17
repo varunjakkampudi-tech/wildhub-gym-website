@@ -622,6 +622,11 @@
     font-size: var(--step-1);
   }
 
+  .faq-item summary:focus-visible {
+    outline: 3px solid var(--volt);
+    outline-offset: -3px;
+  }
+
   .faq-item summary::-webkit-details-marker {
     display: none;
   }
@@ -1080,6 +1085,14 @@
     border-color: var(--volt);
     color: var(--volt);
   }
+  .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .icon-btn:disabled:hover {
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
 
   /* ---------- v2: review carousel ---------- */
   .carousel-controls {
@@ -1100,6 +1113,10 @@
   }
   .review-track .review-card {
     scroll-snap-align: start;
+  }
+  .review-track:focus-visible {
+    outline: 3px solid var(--volt);
+    outline-offset: 3px;
   }
 
   /* ---------- v2: comparison table ---------- */

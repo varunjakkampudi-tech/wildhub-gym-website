@@ -39,6 +39,22 @@ function focusFirstInvalid(
   if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
 }
 
+/** Clear a field's error (and any form status) as soon as it is edited. */
+function clearErrorsOnEdit(form: HTMLFormElement, status: HTMLElement | null): void {
+  form.addEventListener('input', (event) => {
+    if (status) status.textContent = '';
+    const target = event.target as HTMLElement;
+    const field = target.getAttribute('name');
+    if (!field) return;
+    target.removeAttribute('aria-invalid');
+    const errorEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+    if (errorEl) {
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+    }
+  });
+}
+
 const CALC_FIELDS = ['sex', 'age', 'heightCm', 'weightKg', 'activity', 'goal'] as const;
 
 /** BMI + calorie calculator. Computes locally; nothing is sent/stored. */
@@ -46,6 +62,8 @@ export function initCalculator(): void {
   const form = document.querySelector<HTMLFormElement>('[data-calculator-form]');
   if (!form) return;
   const results = form.querySelector<HTMLElement>('[data-calculator-results]');
+  const status = form.querySelector<HTMLElement>('[data-calculator-status]');
+  clearErrorsOnEdit(form, status);
   const waCta = form.querySelector<HTMLAnchorElement>('[data-calculator-whatsapp]');
 
   form.addEventListener('submit', (event) => {
@@ -62,6 +80,7 @@ export function initCalculator(): void {
     const errors: CalculatorErrors = validateCalculatorInput(input);
     renderErrors(form, errors, CALC_FIELDS);
     if (Object.keys(errors).length > 0) {
+      if (status) status.textContent = 'Please fix the highlighted fields and try again.';
       if (results) results.hidden = true;
       focusFirstInvalid(form, errors, CALC_FIELDS);
       return;
@@ -79,6 +98,9 @@ export function initCalculator(): void {
     set('target', `${result.targetCalories.toLocaleString('en-IN')} kcal/day`);
     set('protein', `${result.proteinRange[0]}–${result.proteinRange[1]} g/day`);
     if (results) results.hidden = false;
+    if (status) {
+      status.textContent = `Your results: BMI ${result.bmi.toFixed(1)}, ${result.bmiCategory}. Maintenance ${result.tdee.toLocaleString('en-IN')} kilocalories per day. Goal target ${result.targetCalories.toLocaleString('en-IN')} kilocalories per day. Protein ${result.proteinRange[0]} to ${result.proteinRange[1]} grams per day.`;
+    }
     if (waCta) {
       waCta.href = whatsappLink(
         `Hi WILDHUB Gym! I used your website calculator — BMI ${result.bmi.toFixed(1)} (${result.bmiCategory}), estimated maintenance ${result.tdee} kcal/day, goal target ${result.targetCalories} kcal/day. Please guide me on training and membership.`,
@@ -95,6 +117,7 @@ export function initVisitForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-visit-form]');
   if (!form) return;
   const status = form.querySelector<HTMLElement>('[data-visit-status]');
+  clearErrorsOnEdit(form, status);
   const dateInput = form.elements.namedItem('visitDate') as HTMLInputElement | null;
   if (dateInput) dateInput.min = todayIsoInGymTimeZone();
 

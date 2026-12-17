@@ -56,6 +56,23 @@
     text-underline-offset: 0.2em;
   }
 
+  /* Anchor targets clear the sticky header (also on focus return from
+     the lightbox, where scroll-padding alone is not applied). */
+  section[id],
+  main[id] {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  /* Inline text links: >=24px target height (WCAG 2.2 AA 2.5.8)
+     without changing line layout. */
+  p a,
+  li a,
+  .faq-body a,
+  .form-note a,
+  .check-list a {
+    padding-block: 0.35rem;
+  }
+
   img {
     max-width: 100%;
     display: block;

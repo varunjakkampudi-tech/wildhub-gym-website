@@ -61,7 +61,8 @@ export function validateCalculatorInput(input: CalculatorInput): CalculatorError
     const value = input[key];
     const { min, max, label } = LIMITS[key];
     if (!Number.isFinite(value)) errors[key] = `Please enter your ${label}.`;
-    else if (value < min || value > max) errors[key] = `Please enter a ${label}.`;
+    else if (value < min || value > max)
+      errors[key] = `Please enter ${key === 'age' ? 'an' : 'a'} ${label}.`;
   }
   if (!(input.activity in ACTIVITY_MULTIPLIERS))
     errors.activity = 'Please choose your activity level.';

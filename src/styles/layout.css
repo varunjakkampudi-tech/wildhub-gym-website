@@ -198,7 +198,10 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     position: relative;
-    padding-block: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: 0.65rem;
   }
 
   .main-nav a::after {
@@ -331,12 +334,22 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.55rem;
+    gap: 0.15rem;
   }
 
   .footer-grid a {
     color: var(--muted);
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding-block: 0.35rem;
+  }
+
+  .footer-legal a {
+    display: inline-block;
+    min-height: 1.5rem;
+    padding-block: 0.35rem;
   }
 
   .footer-grid a:hover {

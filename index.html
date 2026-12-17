@@ -189,7 +189,7 @@
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <header class="site-header" data-header>
+    <header class="site-header" data-header role="banner">
       <div class="container header-inner">
         <a class="brand" href="#home" aria-label="WILDHUB Gym — home">
           <span class="brand-mark" aria-hidden="true"
@@ -263,6 +263,8 @@
     <main id="main">
       <!-- ================= HERO ================= -->
       <section class="hero" id="home" aria-labelledby="hero-title">
+        <!-- Hero photo/video are decorative: the headline and copy convey the
+             content, so the media is aria-hidden with empty alt text. -->
         <div class="hero-media" data-parallax="0.12" aria-hidden="true">
           <img
             src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600"
@@ -550,7 +552,7 @@
               Beginner
             </button>
           </div>
-          <p class="visually-hidden" role="status" data-filter-status></p>
+          <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
           <div class="grid grid--4" data-training-grid>
             <article
               class="zone-card"
@@ -580,6 +582,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="strength and muscle training with free weights"
+                  aria-label="Ask trainer about Strength and Muscle on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -619,6 +622,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="cable and functional training"
+                  aria-label="Ask trainer about Cable Training on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -657,6 +661,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="bench press and pressing training"
+                  aria-label="Ask trainer about Pressing Power on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -695,6 +700,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="fat-loss conditioning training"
+                  aria-label="Ask trainer about Fat-Loss Conditioning on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -733,6 +739,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="beginner guidance to start training"
+                  aria-label="Ask trainer about Beginner Guidance on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -771,6 +778,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="trainer-guided form checks"
+                  aria-label="Ask trainer about Guided Form Checks on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -800,6 +808,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="muscle-building detail work"
+                  aria-label="Ask trainer about Muscle Detail Work on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -838,6 +847,7 @@
                 <a
                   class="zone-cta"
                   data-training-intent="training at WILDHUB"
+                  aria-label="Ask trainer about Train Your Way on WhatsApp"
                   href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20Please%20guide%20me%20on%20training%20and%20membership."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1222,7 +1232,7 @@
             </div>
           </div>
 
-          <div class="carousel-controls" data-reveal>
+          <div class="carousel-controls" data-review-controls data-reveal hidden>
             <button type="button" class="icon-btn" data-review-prev aria-label="Previous reviews">
               ←
             </button>
@@ -1525,7 +1535,7 @@
           <form class="form-card" data-calculator-form novalidate data-reveal>
             <div class="form-grid">
               <div class="field">
-                <label for="calc-sex">Sex</label>
+                <label for="calc-sex">Sex <span class="text-muted">(required)</span></label>
                 <select id="calc-sex" name="sex" aria-describedby="error-sex" aria-required="true">
                   <option value="">Select…</option>
                   <option value="male">Male</option>
@@ -1534,7 +1544,7 @@
                 <p class="field-error" id="error-sex" data-error-for="sex" hidden></p>
               </div>
               <div class="field">
-                <label for="calc-age">Age (years)</label>
+                <label for="calc-age">Age (years) <span class="text-muted">(required)</span></label>
                 <input
                   id="calc-age"
                   name="age"
@@ -1549,7 +1559,9 @@
                 <p class="field-error" id="error-age" data-error-for="age" hidden></p>
               </div>
               <div class="field">
-                <label for="calc-height">Height (cm)</label>
+                <label for="calc-height"
+                  >Height (cm) <span class="text-muted">(required)</span></label
+                >
                 <input
                   id="calc-height"
                   name="heightCm"
@@ -1564,7 +1576,9 @@
                 <p class="field-error" id="error-heightCm" data-error-for="heightCm" hidden></p>
               </div>
               <div class="field">
-                <label for="calc-weight">Weight (kg)</label>
+                <label for="calc-weight"
+                  >Weight (kg) <span class="text-muted">(required)</span></label
+                >
                 <input
                   id="calc-weight"
                   name="weightKg"
@@ -1579,7 +1593,9 @@
                 <p class="field-error" id="error-weightKg" data-error-for="weightKg" hidden></p>
               </div>
               <div class="field">
-                <label for="calc-activity">Activity level</label>
+                <label for="calc-activity"
+                  >Activity level <span class="text-muted">(required)</span></label
+                >
                 <select
                   id="calc-activity"
                   name="activity"
@@ -1596,7 +1612,7 @@
                 <p class="field-error" id="error-activity" data-error-for="activity" hidden></p>
               </div>
               <div class="field">
-                <label for="calc-goal">Goal</label>
+                <label for="calc-goal">Goal <span class="text-muted">(required)</span></label>
                 <select
                   id="calc-goal"
                   name="goal"
@@ -1612,7 +1628,8 @@
               </div>
             </div>
             <button class="btn btn--volt" type="submit">Calculate My Numbers</button>
-            <div class="calc-results" data-calculator-results hidden aria-live="polite">
+            <p class="visually-hidden" role="status" aria-live="polite" data-calculator-status></p>
+            <div class="calc-results" data-calculator-results hidden>
               <div class="calc-grid">
                 <div>
                   <span>BMI</span><b><span data-result="bmi">—</span></b
@@ -1678,7 +1695,7 @@
           </div>
           <form class="form-card" data-visit-form novalidate data-reveal>
             <div class="field">
-              <label for="visit-name">Your name</label>
+              <label for="visit-name">Your name <span class="text-muted">(required)</span></label>
               <input
                 id="visit-name"
                 name="visitName"
@@ -1692,7 +1709,9 @@
             </div>
             <div class="form-grid">
               <div class="field">
-                <label for="visit-date">Preferred date</label>
+                <label for="visit-date"
+                  >Preferred date <span class="text-muted">(required)</span></label
+                >
                 <input
                   id="visit-date"
                   name="visitDate"
@@ -1703,7 +1722,9 @@
                 <p class="field-error" id="error-visitDate" data-error-for="visitDate" hidden></p>
               </div>
               <div class="field">
-                <label for="visit-slot">Preferred time</label>
+                <label for="visit-slot"
+                  >Preferred time <span class="text-muted">(required)</span></label
+                >
                 <select
                   id="visit-slot"
                   name="visitSlot"
@@ -1732,7 +1753,9 @@
               </div>
             </div>
             <div class="field">
-              <label for="visit-goal">Your fitness goal</label>
+              <label for="visit-goal"
+                >Your fitness goal <span class="text-muted">(required)</span></label
+              >
               <select
                 id="visit-goal"
                 name="visitGoal"
@@ -2199,7 +2222,7 @@
         />
         <p data-lightbox-caption></p>
         <div class="lightbox-bar">
-          <span data-lightbox-counter aria-live="polite"></span>
+          <span data-lightbox-counter role="status" aria-live="polite"></span>
           <div>
             <button type="button" class="icon-btn" data-lightbox-prev aria-label="Previous image">
               ←
@@ -2221,7 +2244,7 @@
     </dialog>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="site-footer">
+    <footer class="site-footer" role="contentinfo">
       <div class="container">
         <div class="footer-grid">
           <div>

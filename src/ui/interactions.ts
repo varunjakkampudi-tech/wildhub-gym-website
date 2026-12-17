@@ -105,20 +105,41 @@ export function initGallery(): void {
     render();
   };
 
+  const closeButton = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
   items.forEach((item, i) => {
     item.addEventListener('click', () => {
       index = i;
       lastTrigger = item;
       render();
       dialog.showModal();
+      // Land keyboard focus inside the dialog so arrow keys and Tab
+      // work immediately; focus returns to the thumbnail on close.
+      closeButton?.focus();
     });
   });
-  dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+  closeButton?.addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => step(-1));
   dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => step(1));
-  dialog.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') step(-1);
-    if (event.key === 'ArrowRight') step(1);
+  // Listen on the document (guarded by dialog.open) rather than the
+  // dialog itself: if focus sits on the dialog backdrop or body,
+  // keydown never reaches a dialog-scoped listener.
+  document.addEventListener('keydown', (event) => {
+    if (!dialog.open) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      step(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      index = 0;
+      render();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      index = items.length - 1;
+      render();
+    }
   });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
@@ -126,12 +147,29 @@ export function initGallery(): void {
   dialog.addEventListener('close', () => lastTrigger?.focus());
 }
 
-/** Review carousel: scroll-snap track + prev/next buttons. */
+/**
+ * Review carousel: scroll-snap track + prev/next buttons.
+ * Controls exist only when the track actually overflows (on desktop all
+ * reviews fit, so dead buttons would be a keyboard/AT trap). The track
+ * is a focusable, labelled scroll region only while it can scroll.
+ */
 export function initReviewCarousel(): void {
   const track = document.querySelector<HTMLElement>('[data-review-track]');
+  const controls = document.querySelector<HTMLElement>('[data-review-controls]');
   const prev = document.querySelector<HTMLButtonElement>('[data-review-prev]');
   const next = document.querySelector<HTMLButtonElement>('[data-review-next]');
   if (!track || !prev || !next) return;
+
+  const update = (): void => {
+    const overflow = track.scrollWidth > track.clientWidth + 1;
+    if (controls) controls.hidden = !overflow;
+    track.tabIndex = overflow ? 0 : -1;
+    track.setAttribute('aria-label', overflow ? 'Member reviews, scrollable' : 'Member reviews');
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    prev.disabled = !overflow || track.scrollLeft <= 1;
+    next.disabled = !overflow || track.scrollLeft >= maxScroll - 1;
+  };
+
   const scrollByCard = (direction: number): void => {
     const card = track.querySelector<HTMLElement>('.review-card');
     const width = card ? card.offsetWidth + 20 : track.clientWidth;
@@ -139,6 +177,11 @@ export function initReviewCarousel(): void {
   };
   prev.addEventListener('click', () => scrollByCard(-1));
   next.addEventListener('click', () => scrollByCard(1));
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+  update();
 }
 
 /** Subtle card tilt — fine pointers only, never for reduced motion. */

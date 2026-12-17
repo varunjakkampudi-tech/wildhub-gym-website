@@ -27,7 +27,9 @@ describe('validateCalculatorInput', () => {
   });
 
   it('rejects out-of-range and non-numeric measurements', () => {
-    expect(validateCalculatorInput({ ...base, age: 9 }).age).toBeTruthy();
+    expect(validateCalculatorInput({ ...base, age: 9 }).age).toBe(
+      'Please enter an age between 10 and 100.',
+    );
     expect(validateCalculatorInput({ ...base, age: 101 }).age).toBeTruthy();
     expect(validateCalculatorInput({ ...base, heightCm: 99 }).heightCm).toBeTruthy();
     expect(validateCalculatorInput({ ...base, heightCm: 251 }).heightCm).toBeTruthy();

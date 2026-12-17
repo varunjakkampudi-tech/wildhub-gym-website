@@ -135,12 +135,54 @@ claim before that would be fabrication.
 - [x] Image `sizes` capped to actual card widths; 640w hero candidate
       added so mobile does not download the desktop hero
 
+### Manual accessibility fixes (2026-12-17, from live keyboard/a11y-tree pass)
+
+Keyboard-only journey on the live site verified: skip link, logical focus
+order with visible indicators, training filters (aria-pressed + status),
+gallery lightbox open/Esc/focus-return, calculator + visit + enquiry
+validation with focus to first invalid field, FAQ toggling, heading
+hierarchy and landmarks. Defects found there, fixed locally (pending
+deploy + live re-verification):
+
+- [x] Review prev/next controls hidden when the track does not overflow
+      (desktop: all reviews fit); shown and end-disabled when scrollable,
+      updated on resize/scroll; track focusable + labelled only while
+      scrollable
+- [x] Required state consistent across calculator, book-a-visit and
+      enquiry forms: "(required)"/"(optional)" in every label +
+      `aria-required="true"` on all 13 required fields incl. selects/date;
+      native `required` still avoided (invalid-before-interaction);
+      error grammar fixed ("an age")
+- [x] Explicit `role="banner"` / `role="contentinfo"` on the top-level
+      header/footer so landmarks are exposed everywhere
+- [x] Live regions present in DOM before changes: filter status,
+      calculator status (results + error summary), visit/enquiry status,
+      lightbox counter — all `role="status"` + `aria-live="polite"`
+- [x] Lightbox ArrowLeft/ArrowRight (plus Home/End) navigate via a
+      document-level handler guarded by `dialog.open`; focus lands on
+      the close button on open and returns to the thumbnail on close
+- [x] FAQ summary strong `:focus-visible` outline; `scroll-margin-top`
+      on sections so the sticky header never covers anchor targets
+- [x] Per-card "Ask trainer" links carry distinct aria-labels; header nav
+      targets raised to 44px; footer/inline links padded to >=24px
+      (WCAG 2.2 AA target size)
+- [x] Hero photo/video confirmed decorative (`alt=""`, `aria-hidden`,
+      documented in markup) — headline carries the content
+
+Still unverified: screen-reader speech output (NVDA/VoiceOver/TalkBack),
+200% zoom reflow, real iOS Safari + Android Chrome device pass, WhatsApp
+deep-link + social-preview behaviour on a phone. CI Lighthouse gate
+(`.github/workflows/lighthouse.yml` + `.lighthouserc.json`, desktop preset,
+perf >=0.90, a11y/best-practices/SEO >=0.95, CLS <=0.1, TBT <=300ms)
+added; first CI run pending deploy of the workflow file.
+
 ### To verify on the live site after deploy (maintainer)
 
 - [x] Lighthouse (mobile + desktop) measured 2026-12-17 — see measured
       scores above; re-measure after each significant change
 - [ ] Real-device pass: iOS Safari + Android Chrome, 320 px reflow, zoom 200%
-- [ ] Keyboard-only journey: nav → filters → gallery lightbox → forms
+- [x] Keyboard-only journey: nav → filters → gallery lightbox → forms
+      (2026-12-17 live pass; fixes above pending live re-verification)
 - [ ] WhatsApp deep links open with correct prefilled text on a phone
 - [ ] Hero video loads only on eligible devices; poster fallback otherwise
 - [ ] Social preview renders the PNG card (WhatsApp share test)
