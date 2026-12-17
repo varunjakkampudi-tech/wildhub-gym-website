@@ -132,14 +132,18 @@ claim before that would be fabrication.
 
 ### To verify on the live site after deploy (maintainer)
 
-- [ ] Lighthouse (mobile + desktop): performance / accessibility /
-      best practices / SEO against the targets above
+- [x] Lighthouse (mobile + desktop) measured 2026-12-17 — see measured
+      scores above; re-measure after each significant change
 - [ ] Real-device pass: iOS Safari + Android Chrome, 320 px reflow, zoom 200%
 - [ ] Keyboard-only journey: nav → filters → gallery lightbox → forms
 - [ ] WhatsApp deep links open with correct prefilled text on a phone
 - [ ] Hero video loads only on eligible devices; poster fallback otherwise
 - [ ] Social preview renders the PNG card (WhatsApp share test)
-- [ ] Screenshots captured to `docs/screenshots/` and linked from README
+- [x] Screenshots captured to `docs/screenshots/` (desktop/tablet/mobile,
+      2026-12-17) and linked from README
+- [x] Mobile header QA from screenshots: brand lockup single-line,
+      Join Now no wrap, floating WhatsApp hidden below 56rem where the
+      sticky action bar already carries it (was covering hero text)
 - [ ] Broken-link sweep (Maps, wa.me, tel:, anchors)
 
 ### Browser compatibility

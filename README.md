@@ -17,10 +17,11 @@
 Andhra Pradesh 534204 · [Google Maps](https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic) ·
 Call/WhatsApp **+91 98488 84752**
 
-<!-- Screenshots: planned captures live in docs/screenshots/ (desktop-home.png,
-     tablet-home.png, mobile-home.png) — added after the v2 deploy so they show
-     production rendering. See docs/screenshots/README.md. No image links until
-     the files exist, to avoid broken previews. -->
+![WILDHUB Gym website — desktop](docs/screenshots/desktop-home.jpg)
+
+| Tablet                                      | Mobile                                      |
+| ------------------------------------------- | ------------------------------------------- |
+| ![Tablet](docs/screenshots/tablet-home.jpg) | ![Mobile](docs/screenshots/mobile-home.jpg) |
 
 ## Why this stack
 
@@ -152,8 +153,9 @@ must never be guessed. The validator catches drift between the two.
 - [ ] Instagram link + custom domain (slots ready)
 - [ ] Telugu language toggle
 - [x] PNG OG image (1200×630) for WhatsApp/social link previews
-- [ ] Lighthouse measurement on live site + CI budget gate
-- [ ] Live screenshots in docs/screenshots/
+- [x] Lighthouse measured on live site (2026-12-17: mobile 99/100/100/100,
+      desktop 100/100/100/100 — see docs/QUALITY.md); CI budget gate pending
+- [x] Live screenshots in docs/screenshots/ (desktop, tablet, mobile)
 
 ## License
 

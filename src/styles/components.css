@@ -781,6 +781,14 @@
     pointer-events: none;
   }
 
+  /* Below 56rem the sticky action bar already carries WhatsApp —
+     a floating pill would duplicate it and cover content. */
+  @media (max-width: 55.99rem) {
+    .wa-float {
+      display: none;
+    }
+  }
+
   @media (min-width: 56rem) {
     .wa-float {
       bottom: 1.6rem;
