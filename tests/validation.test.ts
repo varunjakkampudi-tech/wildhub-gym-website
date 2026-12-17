@@ -1,6 +1,6 @@
 import { GOALS, PREFERRED_TIMES, validateEnquiry } from '../src/lib/validation';
 
-const valid = { name: 'Varun Rahul', goal: GOALS[0], preferredTime: PREFERRED_TIMES[0] };
+const valid = { name: 'Alex Kumar', goal: GOALS[0], preferredTime: PREFERRED_TIMES[0] };
 
 describe('validateEnquiry', () => {
   it('accepts a complete enquiry', () => {
@@ -13,7 +13,7 @@ describe('validateEnquiry', () => {
   });
 
   it('rejects names with digits or symbols', () => {
-    expect(validateEnquiry({ ...valid, name: 'Varun123' }).valid).toBe(false);
+    expect(validateEnquiry({ ...valid, name: 'Alex123' }).valid).toBe(false);
   });
 
   it('accepts Telugu and punctuated names', () => {
@@ -22,7 +22,7 @@ describe('validateEnquiry', () => {
   });
 
   it('requires goal and preferred time from the known lists', () => {
-    const r = validateEnquiry({ name: 'Varun', goal: '', preferredTime: 'whenever' });
+    const r = validateEnquiry({ name: 'Alex', goal: '', preferredTime: 'whenever' });
     expect(r.valid).toBe(false);
     expect(r.errors.goal).toBeTruthy();
     expect(r.errors.preferredTime).toBeTruthy();

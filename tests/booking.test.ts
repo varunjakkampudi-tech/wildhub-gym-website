@@ -11,7 +11,7 @@ import {
 // Reference: Thu 17 Dec 2026. Sat 19, Sun 20, Mon 21 Dec 2026.
 const TODAY = '2026-12-17';
 const base: VisitInput = {
-  name: 'Varun',
+  name: 'Alex',
   date: '2026-12-21', // Monday
   slotMinutes: 18 * 60,
   goal: 'Build muscle / strength',
@@ -61,7 +61,7 @@ describe('validateVisit', () => {
 
   it('validates name and goal', () => {
     expect(validateVisit({ ...base, name: ' ' }, TODAY).name).toBeTruthy();
-    expect(validateVisit({ ...base, name: 'Varun123' }, TODAY).name).toBeTruthy();
+    expect(validateVisit({ ...base, name: 'Alex123' }, TODAY).name).toBeTruthy();
     expect(validateVisit({ ...base, goal: '' }, TODAY).goal).toBeTruthy();
   });
 

@@ -22,12 +22,12 @@ describe('whatsappLink', () => {
 describe('buildEnquiryMessage', () => {
   it('composes a complete enquiry', () => {
     const msg = buildEnquiryMessage({
-      name: ' Varun ',
+      name: ' Alex ',
       goal: 'Build muscle / strength',
       preferredTime: 'Early morning (5–8 AM)',
       message: 'Near SRKR, student.',
     });
-    expect(msg).toContain("I'm Varun.");
+    expect(msg).toContain("I'm Alex.");
     expect(msg).toContain('My goal: Build muscle / strength.');
     expect(msg).toContain('Preferred workout time: Early morning (5–8 AM).');
     expect(msg).toContain('Message: Near SRKR, student.');

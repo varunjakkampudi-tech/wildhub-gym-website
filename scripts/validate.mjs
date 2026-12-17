@@ -96,6 +96,7 @@ const FORBIDDEN = [
   /deadlift/i, // WH-11: no deadlift photo exists; battle-ropes was miscaptioned
   /wa-float|data-wa-float/, // WH-12: floating WhatsApp removed (overlap)
   /every review five stars/i, // rating claim kept only in Reviews, substantiated
+  /e\.g\.\s*Varun|placeholder="[^"]*Varun/i, // owner name must not appear in the app UI
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);

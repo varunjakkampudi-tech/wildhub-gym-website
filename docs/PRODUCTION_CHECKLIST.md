@@ -90,7 +90,7 @@ https://github.com/varunjakkampudi-tech/wildhub-gym-website
 | Keyboard-only journey            | Done    | Skip link→nav→filters→lightbox→forms              | Live keyboard QA 2026-12-17                                       |
 | Screen-reader speech             | Blocked | NVDA/VoiceOver pass                               | No SR available in this environment                               |
 | SEO meta/OG/schema/sitemap       | Done    | HealthClub (no aggregateRating, v3.1)+FAQ, PNG OG | Validator blocks aggregateRating; visible 5.0/43 stays            |
-| WhatsApp share preview           | Blocked | Preview card renders on phone                     | Needs Varun's phone check                                         |
+| WhatsApp share preview           | Blocked | Preview card renders on phone                     | Needs the owner's phone check                                     |
 
 ## 8. Testing
 
@@ -100,7 +100,7 @@ https://github.com/varunjakkampudi-tech/wildhub-gym-website
 | Integration tests   | Partial | Form→WhatsApp flows              | Covered by live manual QA; no automated integration suite |
 | E2E tests           | Partial | Critical journeys automated      | Manual live QA done; Playwright suite not yet added       |
 | Regression gate     | Done    | CI + Lighthouse gates on push/PR | Workflows green 2026-12-17 (728305d v3.1)                 |
-| Real-device testing | Blocked | iOS + Android pass               | iPhone available to Varun; Android device unavailable     |
+| Real-device testing | Blocked | iOS + Android pass               | iPhone available to the owner; Android device unavailable |
 
 ## 9. Logging, monitoring, CI/CD, backup
 
