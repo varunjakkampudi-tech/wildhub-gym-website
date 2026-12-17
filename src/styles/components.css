@@ -2352,4 +2352,23 @@
     font-size: var(--step--1);
     color: var(--volt);
   }
+
+  /* v6.1: brighten desktop athlete (right side) only; left shade
+     unchanged so headline/body contrast is preserved. */
+  @media (min-width: 48.01rem) {
+    .hero-media img {
+      filter: brightness(0.98) contrast(1.05) saturate(1.05);
+    }
+    .hero-shade {
+      background:
+        linear-gradient(
+          90deg,
+          rgb(8 8 8 / 0.97) 0%,
+          rgb(8 8 8 / 0.86) 40%,
+          rgb(8 8 8 / 0.16) 64%,
+          rgb(8 8 8 / 0.04) 100%
+        ),
+        linear-gradient(180deg, rgb(8 8 8 / 0.5), transparent 34%, transparent 66%, var(--bg) 100%);
+    }
+  }
 }

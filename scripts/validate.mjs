@@ -89,11 +89,11 @@ const REQUIRED = [
   // amenities, certified trainers, trial-visit enquiry, local SEO.
   '₹2,000/month',
   'Membership <strong>₹2,000/month</strong> · negotiable', // hero price line
-  'Monthly ₹2,000/month · negotiable',
-  'Quarterly · negotiable — ask on WhatsApp',
-  'Annual · negotiable — ask on WhatsApp',
-  'Student · negotiable — ask on WhatsApp',
-  'Personal training · negotiable — ask on WhatsApp',
+  'Monthly · ₹2,000',
+  'Quarterly',
+  'Annual',
+  'Student',
+  'Personal Training',
   'Ask about a trial visit',
   '<option>Trial visit</option>',
   'id="amenities"',
@@ -119,7 +119,7 @@ const REQUIRED = [
   // AI-enhanced gallery tiles from actual gym photographs.
   'images/ai-gym-interior-600.webp',
   'images/ai-gym-cable-600.webp',
-  'AI-enhanced illustration based on gym photographs. See originals on Google Maps.',
+  'AI-enhanced illustrations based on gym',
 ];
 for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);

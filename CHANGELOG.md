@@ -3,6 +3,33 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [6.1.0] — 2026-12-17
+
+V6 re-review polish (independent review of live v6.0.0 commit `292e77d`:
+**9.6/10**, up from 9.4/10; all six developer items open at v5 closed,
+no new release-blocking defect).
+
+### Changed
+
+- Desktop hero athlete brightened on the right side (brightness
+  0.9 → 0.98, right overlay lightened); left shade unchanged so
+  headline/body contrast is preserved. Mobile unchanged.
+- Gallery intro: single AI disclosure + one Google Maps link
+  (AI-enhanced vs AI-generated distinction kept).
+- Membership chips shortened (Monthly · ₹2,000 / Quarterly / Annual /
+  Student / Personal Training); "negotiable — ask on WhatsApp" remains
+  in the surrounding copy and WhatsApp messages.
+
+### Docs
+
+- Google Search Console **VERIFIED 2026-12-17** via owner Gmail
+  (HTML-file method); sitemap submitted (initial "Couldn't fetch"
+  pending Google's first read).
+- Google rating 5.0/43 re-verified on Google Maps 2026-12-17.
+- V6 re-review 9.6/10 recorded (docs/V5_VERIFICATION.md,
+  PRODUCTION_CHECKLIST §18). Remaining: custom domain later, client
+  social, final client approval, real-device pass.
+
 ## [6.0.0] — 2026-12-17
 
 Owner decisions recorded 2026-12-17 (docs/OWNER_REQUIREMENTS.md) published;

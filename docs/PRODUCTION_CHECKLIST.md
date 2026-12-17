@@ -1,13 +1,13 @@
 # WILDHUB Gym — Production Checklist
 
 Structured production-readiness checklist (CareerScope-style), created for v3
-(2026-12-17) and maintained through **v6.0.0** — §15 tracks the v4 re-review
+(2026-12-17) and maintained through **v6.1.0** — §15 tracks the v4 re-review
 (8.8/10) items V5-WH-01..49 and §17 tracks v6. Status values: **Done**
 (implemented + verified with evidence), **Deferred** (owner decision to do
 later / optional), **Pending** (named external step), **N/A** (not
 applicable, rationale given). As of v6 (2026-12-17) every WH item is Done
-except: custom domain later, social client-handled, Search Console pending
-(parent step) and final client approval. No item is marked Done without
+except: custom domain later, social client-handled and final client
+approval (Search Console verified 2026-12-17 — §18). No item is marked Done without
 evidence. Live site:
 https://varunjakkampudi-tech.github.io/wildhub-gym-website/ · Repo:
 https://github.com/varunjakkampudi-tech/wildhub-gym-website
@@ -214,29 +214,29 @@ workflow is green on v5 commit 535558a (run #28).
 
 75 checklist items (§1–§11) plus review tables (§12–§17). At v6
 (2026-12-17) all WH items are Done except domain-later, social
-client-handled, Search Console pending (parent step) and final client
+client-handled and final client
 approval. Technical vs authenticity scored separately in docs/QUALITY.md.
 
 ## 14. External review #2 (7.6/10) — v4.0.0 disposition
 
 Full table: docs/reviews/2026-12-17-external-review-2.md.
 
-| Item                                                      | Status   | Evidence / blocker                                                            |
-| --------------------------------------------------------- | -------- | ----------------------------------------------------------------------------- |
-| Page length consolidation (15 → 11 sections)              | Done     | HTML 117.4 → 77.7 kB, DOM ≈922 → ≈646; verified live in v5 review (9.4/10)    |
-| Hero CTA/glow/crop/meta                                   | Done     | Get Membership Fees CTA, glow halved, mobile crop, validator guards           |
-| Navbar simplification + scrollspy                         | Done     | Rating block removed; aria-current active indicator                           |
-| Direct gym-voice copy                                     | Done     | Validator blocks listing-analysis phrases                                     |
-| Membership panel + chips                                  | Done     | No implied plans/prices                                                       |
-| Combined enquiry/visit form                               | Done     | src/lib/combinedForm.ts + 10 tests; Sunday/elapsed preserved                  |
-| Calculators collapsed                                     | Done     | Closed-by-default Fitness Tools details; 18+ safety kept                      |
-| Self-hosted images                                        | Done     | Responsive WebP, CSP img-src self; AI set since v5.1, masters source-only     |
-| SEO title/description/ExerciseGym                         | Done     | Validator checks title + schema types                                         |
-| Telugu WhatsApp link                                      | Done     | Contact + footer; full Telugu interface not required (owner, 2026-12-17)      |
-| Pricing/amenities/trainer guidance/trial enquiry          | Done     | Owner-approved 2026-12-17: ₹2,000/month negotiable, no free-trial promise     |
-| Real photos (optional) / domain (later) / social (client) | Deferred | Owner decisions 2026-12-17 — never fabricated                                 |
-| Search Console                                            | Pending  | Parent browser step via owner Gmail; RUNBOOK.md procedure prepared            |
-| Screenshots recapture                                     | Done     | Recaptured v6.0: desktop/tablet/mobile/mobile-small JPGs in docs/screenshots/ |
+| Item                                                      | Status   | Evidence / blocker                                                              |
+| --------------------------------------------------------- | -------- | ------------------------------------------------------------------------------- |
+| Page length consolidation (15 → 11 sections)              | Done     | HTML 117.4 → 77.7 kB, DOM ≈922 → ≈646; verified live in v5 review (9.4/10)      |
+| Hero CTA/glow/crop/meta                                   | Done     | Get Membership Fees CTA, glow halved, mobile crop, validator guards             |
+| Navbar simplification + scrollspy                         | Done     | Rating block removed; aria-current active indicator                             |
+| Direct gym-voice copy                                     | Done     | Validator blocks listing-analysis phrases                                       |
+| Membership panel + chips                                  | Done     | No implied plans/prices                                                         |
+| Combined enquiry/visit form                               | Done     | src/lib/combinedForm.ts + 10 tests; Sunday/elapsed preserved                    |
+| Calculators collapsed                                     | Done     | Closed-by-default Fitness Tools details; 18+ safety kept                        |
+| Self-hosted images                                        | Done     | Responsive WebP, CSP img-src self; AI set since v5.1, masters source-only       |
+| SEO title/description/ExerciseGym                         | Done     | Validator checks title + schema types                                           |
+| Telugu WhatsApp link                                      | Done     | Contact + footer; full Telugu interface not required (owner, 2026-12-17)        |
+| Pricing/amenities/trainer guidance/trial enquiry          | Done     | Owner-approved 2026-12-17: ₹2,000/month negotiable, no free-trial promise       |
+| Real photos (optional) / domain (later) / social (client) | Deferred | Owner decisions 2026-12-17 — never fabricated                                   |
+| Search Console                                            | Done     | VERIFIED 2026-12-17 via owner Gmail; sitemap submitted (initial Couldn't fetch) |
+| Screenshots recapture                                     | Done     | Recaptured v6.0: desktop/tablet/mobile/mobile-small JPGs in docs/screenshots/   |
 
 ## 15. v4 re-review (8.8/10) — V5-WH-01..49 disposition (v5.0.0)
 
@@ -296,7 +296,7 @@ docs/OWNER_REQUIREMENTS.md and are never fabricated.
 | V5-WH-46 | Trial offer terms                                | Done                | Trial enquiry approved; no free-trial promise, terms confirmed on WhatsApp                   |
 | V5-WH-47 | Instagram handle                                 | Deferred (client)   | Client handles YouTube/Instagram; no guessed handle linked                                   |
 | V5-WH-48 | Custom domain + security headers                 | Deferred (later)    | Owner: domain later/skipped; headers wait with domain + CDN                                  |
-| V5-WH-49 | Search Console + native Telugu review            | Pending (parent)    | Search Console via owner Gmail pending; full Telugu interface not required                   |
+| V5-WH-49 | Search Console + native Telugu review            | Done                | Search Console VERIFIED 2026-12-17, sitemap submitted; full Telugu interface not required    |
 
 ## 16. v5 verification (9.4/10) — reviewer WH-01..49 open items closed in v5.1
 
@@ -315,7 +315,7 @@ Visual geometry #2 all success).
 | WH-27       | Responsive visual testing          | Done            | Geometry 320–430px incl. short heights + screenshot baselines 320/390/768/1440 + capture gate 320–1440                                                              |
 | WH-32       | Production checklist sync          | Done            | This section + docs/V5_VERIFICATION.md mapping; rows closed with evidence                                                                                           |
 | WH-33       | Recapture screenshots              | Done            | docs/screenshots desktop/tablet/mobile/mobile-small recaptured v6.0                                                                                                 |
-| WH-37..49   | Owner-dependent items              | Done / Deferred | Closed by owner decisions 2026-12-17 except domain-later, social-client, Search Console pending, final approval (docs/OWNER_REQUIREMENTS.md)                        |
+| WH-37..49   | Owner-dependent items              | Done / Deferred | Closed by owner decisions 2026-12-17 except domain-later, social-client, final approval (docs/OWNER_REQUIREMENTS.md)                                                |
 
 ## 17. v6.0.0 — owner decisions, docs/org/SEO completion (2026-12-17)
 
@@ -323,9 +323,8 @@ Owner decisions (docs/OWNER_REQUIREMENTS.md): membership **₹2,000/month,
 negotiable** (owner-provided); standard amenities + certified trainer
 guidance approved; trial enquiry approved with no free-trial promise;
 full Telugu interface not required; no YouTube/Instagram creation
-(client handles social); custom domain later/skipped; Search Console via
-owner Gmail (parent browser step pending, procedure in RUNBOOK.md, no
-fake token).
+(client handles social); custom domain later/skipped; Search Console verified 2026-12-17 via
+owner Gmail (HTML-file method), sitemap submitted.
 
 | Item                                                                          | Status              | Evidence / blocker                                                                                                                      |
 | ----------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -335,7 +334,7 @@ fake token).
 | Telugu full interface                                                         | N/A                 | Not required (owner); Telugu WhatsApp enquiry link retained                                                                             |
 | YouTube/Instagram creation                                                    | Deferred (client)   | Client handles social accounts; no guessed handles linked                                                                               |
 | Custom domain + CDN security headers                                          | Deferred (later)    | Owner: later/skipped; relative base keeps build domain-ready                                                                            |
-| Google Search Console (verify + submit sitemap)                               | Pending (parent)    | Via owner Gmail; RUNBOOK.md steps + verification slot prepared, no token committed                                                      |
+| Google Search Console (verify + submit sitemap)                               | Done                | VERIFIED 2026-12-17 via owner Gmail (HTML file); sitemap submitted, initial Couldn't fetch pending Google read                          |
 | Final client approval                                                         | Pending (client)    | Client sign-off on live v6 site                                                                                                         |
 | Real gym photography                                                          | Deferred (optional) | AI illustrative imagery disclosed; real photos linked via Google Maps                                                                   |
 | CODEOWNERS / issue templates + config.yml / PR template                       | Done                | .github/CODEOWNERS, ISSUE_TEMPLATE/* (blank issues disabled), pull_request_template.md                                                  |
@@ -345,3 +344,24 @@ fake token).
 | sitemap.xml / robots.txt / manifest / humans.txt                              | Done                | lastmod 2026-12-17; allow + sitemap URL; complete manifest; no personal name                                                            |
 | README/CHANGELOG/QUALITY/RUNBOOK/CONTENT_GUIDE/ASSETS/PERFORMANCE_BUDGET sync | Done                | v6 pricing/amenities/trial, 88 tests, dated Lighthouse/geometry evidence, 100 target                                                    |
 | Version 6.0.0                                                                 | Done                | package.json + package-lock.json version fields                                                                                         |
+
+## 18. v6 re-review (9.6/10) + v6.1.0 polish (2026-12-17)
+
+Independent V6 re-review of live v6.0.0 (commit `292e77d`): **9.6/10**
+(up from 9.4/10 at v5). All six developer items open at v5 are closed:
+WH-09 screenshot regression, WH-13 consistent AI imagery, WH-14 grading,
+WH-27 responsive visual testing, WH-32 checklist sync, WH-33 screenshot
+recapture. No new release-blocking frontend defect found. Evidence:
+docs/V5_VERIFICATION.md (V6 follow-up) and §16–§17 above.
+
+| Item                                                                               | Status            | Evidence / blocker                                                                                                                          |
+| ---------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Google Search Console                                                              | Done              | VERIFIED 2026-12-17 via owner Gmail (HTML-file method); sitemap submitted 2026-12-17 — initial "Couldn't fetch" pending Google's first read |
+| Google rating 5.0 / 43 reviews                                                     | Done              | Re-verified on Google Maps listing 2026-12-17 (all 43 five-star)                                                                            |
+| v6.1 polish: desktop hero athlete brightened (right side, left contrast preserved) | Done              | CSS overlay/brightness, desktop-only                                                                                                        |
+| v6.1 polish: gallery single disclosure + one Maps link                             | Done              | AI-enhanced vs AI-generated distinction kept                                                                                                |
+| v6.1 polish: membership chips shortened                                            | Done              | Quarterly/Annual/Student/Personal Training; negotiable explained in copy                                                                    |
+| Custom domain                                                                      | Deferred (later)  | Owner decision; GitHub Pages URL meanwhile                                                                                                  |
+| Social accounts                                                                    | Deferred (client) | Client handles YouTube/Instagram; links only from client URLs                                                                               |
+| Final client approval                                                              | Pending (client)  | Sign-off on live site, incl. "certified trainers" wording                                                                                   |
+| Real-device pass                                                                   | Pending           | iOS Safari + Android Chrome: sticky bar, gallery swipe, trial/date, WhatsApp handoff                                                        |

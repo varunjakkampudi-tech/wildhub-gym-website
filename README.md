@@ -9,7 +9,7 @@
 [![Deploy](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml)
 [![Lighthouse](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml)
 [![Visual regression](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml)
-![Version](https://img.shields.io/badge/version-6.0.0-c8f31d)
+![Version](https://img.shields.io/badge/version-6.1.0-c8f31d)
 ![Tests](https://img.shields.io/badge/unit%20tests-81-success)
 ![Lighthouse target](https://img.shields.io/badge/Lighthouse-target%20100-success)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
@@ -78,10 +78,9 @@ PageSpeed 2026-12-17 (v3.1 build, labelled as such) mobile + desktop
 100/100/100/100, mobile LCP 1.1s, CLS 0.008, TBT 0 — target stays 100 in
 every category, CI gates are floors ([docs/PERFORMANCE_BUDGET.md](docs/PERFORMANCE_BUDGET.md)).
 
-**Pending step:** Google Search Console verification via the owner Gmail
-account and sitemap submission (parent browser step; exact procedure and
-verification slot in [docs/RUNBOOK.md](docs/RUNBOOK.md) — no token is
-committed until Google issues a real one).
+**Search Console:** VERIFIED 2026-12-17 via the owner Gmail account;
+sitemap submitted (initial “Couldn't fetch” pending Google's first
+read). V6 re-review: **9.6/10**, all six v5-open items closed.
 
 ## What's new in v5
 
@@ -246,9 +245,8 @@ Everything engineering-controlled for v6 is done (see
 [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md) §17). What
 remains needs the owner/client, and nothing on this list may be fabricated:
 
-- [ ] Final client approval of the live v6 site
-- [ ] Google Search Console: verify via owner Gmail + submit sitemap
-      (parent browser step pending; procedure in docs/RUNBOOK.md)
+- [ ] Final client approval of the live site
+- [ ] Real-device pass (iOS Safari + Android Chrome)
 - [ ] Custom domain — later/skipped by owner decision (2026-12-17);
       GitHub Pages URL meanwhile, security headers wait with the domain
 - [ ] YouTube/Instagram — client handles account creation; links added

@@ -4,7 +4,7 @@ Honest scoring, split into what engineering controls vs what only the gym
 owner can supply. Nothing here is marked verified without evidence; targets
 stay labelled as targets until measured on the deployed site.
 
-## Current status — v6.0.0 (2026-12-17)
+## Current status — v6.1.0 (2026-12-17)
 
 Owner decisions recorded 2026-12-17 (docs/OWNER_REQUIREMENTS.md) close the
 authenticity gaps that were publishable: membership **₹2,000/month,
@@ -13,8 +13,10 @@ guidance approved, trial enquiry approved with **no free-trial promise**.
 Full Telugu interface not required (Telugu WhatsApp link retained);
 YouTube/Instagram client-handled; custom domain later/skipped; real
 photos optional (AI illustrative imagery disclosed). Remaining only:
-Google Search Console verification via owner Gmail (parent browser step
-pending — RUNBOOK.md) and final client approval.
+final client approval and a real-device pass. Search Console VERIFIED
+2026-12-17 via owner Gmail; sitemap submitted (initial “Couldn't
+fetch” pending Google read). Google rating 5.0/43 re-verified on Maps
+2026-12-17. V6 re-review: 9.6/10, all six v5-open items closed.
 
 Evidence: **81 unit tests**; geometry gate 320–430px (headline right
 edges 288/322/335px at 320/360/375px, no overflow 320–1440px) and
@@ -93,7 +95,7 @@ supplied (see CONTENT_GUIDE.md).
 | Real gym photos            | Optional; AI illustrative, clearly labelled |
 | Instagram / YouTube        | Client-handled; no guessed links            |
 | Custom domain              | Later/skipped; GitHub Pages URL             |
-| Search Console             | Pending parent step via owner Gmail         |
+| Search Console             | VERIFIED 2026-12-17; sitemap submitted      |
 | Final client approval      | Pending client sign-off                     |
 
 **Authenticity at v6:** verified facts, rating, hours, location and the
@@ -228,9 +230,8 @@ no hero video is shipped.
 
 ### Owner dependencies (v6 — remaining only)
 
-1. Final client approval of the live v6 site
-2. Google Search Console verification via owner Gmail + sitemap
-   submission (parent browser step; RUNBOOK.md)
+1. Final client approval of the live site
+2. Real-device pass (iOS Safari + Android Chrome)
 3. Custom domain — later/skipped by owner decision
 4. YouTube/Instagram — client handles accounts and supplies URLs
 5. Real photography — optional (see CONTENT_GUIDE.md shot list)

@@ -55,7 +55,22 @@ approved with no free-trial promise; full Telugu interface not
 required; YouTube/Instagram client-handled (no developer creation, no
 guessed handles); custom domain later/skipped; real photos optional
 (AI illustrative imagery disclosed, real photos on Google Maps).
-Remaining only: **Search Console verification via owner Gmail (parent
-browser step pending — RUNBOOK.md procedure, no fake token)** and
-**final client approval**. All WH items are therefore Done except
-domain-later / social-client / Search Console pending / final approval.
+Search Console was then **VERIFIED 2026-12-17** via owner Gmail
+(HTML-file method) and the sitemap submitted (initial “Couldn't fetch”
+pending Google's first read). Remaining only: domain-later /
+social-client / final approval / real-device pass.
+
+## V6 re-review follow-up (2026-12-17)
+
+Independent re-review of live v6.0.0 (commit `292e77d`, all four
+workflows green): **9.6/10**, up from 9.4/10. All six developer items
+open at v5 (WH-09, WH-13, WH-14, WH-27, WH-32, WH-33) closed; headline
+fits 320–430px, no overflow to 1440px, form/gallery/labels rechecked.
+No new release-blocking frontend defect. Google rating **5.0 from 43
+reviews re-verified on Google Maps 2026-12-17**. Search Console
+**VERIFIED 2026-12-17**, sitemap submitted (initial “Couldn't fetch”
+pending Google read). v6.1.0 polish from the review: desktop hero
+athlete brightened (right side only), gallery single disclosure + one
+Maps link, membership chips shortened. Remaining: custom domain later,
+client social, final client approval, real-device pass (iOS Safari +
+Android Chrome).

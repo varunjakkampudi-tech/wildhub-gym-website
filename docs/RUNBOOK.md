@@ -67,11 +67,15 @@ replaced images. A custom domain is later/skipped: when approved, add
 DNS + HTTPS, update canonical/sitemap/robots/OG URLs and add CDN
 security headers in the same change.
 
-## Google Search Console (pending parent step — owner Gmail)
+## Google Search Console (VERIFIED 2026-12-17 — owner Gmail)
 
-Status at v6: **not yet verified**; this is a parent browser step using
-the owner Gmail account. No verification token exists in the repo and
-none may be invented. Procedure:
+Status: **VERIFIED 2026-12-17** via the owner Gmail account (HTML-file
+method, `public/google2ac5b2cae5fd9afd.html` — keep it deployed;
+removing it un-verifies the property). Sitemap submitted 2026-12-17;
+Search Console initially showed "Couldn't fetch" pending Google's
+first read — recheck the Sitemaps report until it flips to Success.
+Google rating 5.0/43 re-verified on Maps 2026-12-17. Original
+procedure (for reference / future custom domain):
 
 1. Sign in to Google Search Console with the **owner Gmail** account.
 2. Add a **URL-prefix property** for exactly

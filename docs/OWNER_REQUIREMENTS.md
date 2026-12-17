@@ -31,10 +31,10 @@ PRODUCTION_CHECKLIST.md (status) and RUNBOOK.md (procedures).
    GitHub Pages URL; the relative asset base means the same build works
    unchanged on a future custom domain. Security headers that need a
    domain + CDN wait with it.
-7. **Google Search Console:** to be set up via the **owner Gmail account**
-   (parent browser step, pending — see "Remaining" below). Docs and the
-   verification slot are prepared in RUNBOOK.md; **no verification token
-   is committed until Google issues a real one** — never fabricate one.
+7. **Google Search Console:** **VERIFIED 2026-12-17** via the owner
+   Gmail account (HTML-file method; keep
+   `public/google2ac5b2cae5fd9afd.html` deployed). Sitemap submitted
+   2026-12-17; initial "Couldn't fetch" pending Google's first read.
 
 ## Remaining (complete list)
 
@@ -42,8 +42,8 @@ PRODUCTION_CHECKLIST.md (status) and RUNBOOK.md (procedures).
 | ---------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Custom domain          | Owner, later      | Skipped for v6; revisit when the owner wants one. Then: DNS for GitHub Pages + HTTPS, update canonical/sitemap/robots/OG URLs, add CDN security headers.                                                                                                                                                          |
 | Social accounts        | Client            | Client creates/handles YouTube/Instagram. Developer adds links only from client-supplied official URLs.                                                                                                                                                                                                           |
-| Google Search Console  | Parent step       | Verify via owner Gmail and submit the sitemap — full steps and the verification slot (HTML file in `public/` root, or meta tag in `index.html` head) are in RUNBOOK.md. Pending the parent browser session; no fake token in the repo meanwhile.                                                                  |
-| Final client approval  | Client            | Client reviews the live v6 site (price, amenities, trial-enquiry wording) and signs off.                                                                                                                                                                                                                          |
+| Google Search Console  | Done              | VERIFIED 2026-12-17 via owner Gmail (HTML-file method); sitemap submitted 2026-12-17, initial "Couldn't fetch" pending Google's first read. Keep the verification file deployed.                                                                                                                                  |
+| Final client approval  | Client            | Client reviews the live site (price, amenities, trial-enquiry wording) and signs off.                                                                                                                                                                                                                             |
 | Real photos (optional) | Owner, optional   | Real gym photography would replace the disclosed AI-generated illustrative imagery. Optional for launch: imagery is labelled illustrative/AI-generated and real photos are linked via Google Maps. If supplied: entrance, training floor, equipment, cardio, changing area, consented action shots, ≥1600px hero. |
 
 Nothing else is owner-blocked for v6. In particular, fees (₹2,000/month
