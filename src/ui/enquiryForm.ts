@@ -1,6 +1,8 @@
 import {
   buildCombinedMessage,
+  isPersonalTrainingInterest,
   isVisitInterest,
+  submitLabelFor,
   validateCombined,
   type CombinedErrors,
 } from '../lib/combinedForm';
@@ -20,17 +22,24 @@ const FIELD_IDS = [
   'interest',
   'visitDate',
   'visitSlot',
+  'goal',
   'preferredTime',
   'message',
 ] as const;
 
 /**
- * Combined enquiry + book-a-visit form (v4): one form, one WhatsApp
- * handoff. "Book a visit" reveals date/slot fields (Sunday
- * morning-only, elapsed slots removed — same booking rules as v3).
- * Ships hidden so it can never native-GET submit without JS; the
- * <noscript> fallback offers direct Call/WhatsApp links. Typed values
- * are preserved on validation failure (we never reset the form).
+ * Combined enquiry + book-a-visit form (v4, conditional fields v5):
+ * one form, one WhatsApp handoff. "Book a visit" reveals date/slot
+ * fields (Sunday morning-only, elapsed slots removed — same booking
+ * rules as v3) and hides preferred workout time; "Personal training"
+ * reveals the optional goal field. The submit label follows the
+ * chosen interest. Ships hidden so it can never native-GET submit
+ * without JS; the <noscript> fallback offers direct Call/WhatsApp
+ * links. Typed values are preserved on validation failure and when
+ * switching interest (we never reset or clear the form; hidden
+ * fields are excluded by the pure logic, not by clearing them).
+ * All v5 hooks are optional — missing elements are skipped so this
+ * works before/after the markup lands.
  */
 export function initCombinedForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-combined-form]');
@@ -39,24 +48,35 @@ export function initCombinedForm(): void {
   const status = form.querySelector<HTMLElement>('[data-form-status]');
   const interestSelect = form.elements.namedItem('interest') as HTMLSelectElement | null;
   const visitFields = form.querySelector<HTMLElement>('[data-visit-fields]');
+  const preferredTimeField = form.querySelector<HTMLElement>('[data-preferred-time-field]');
+  const goalField = form.querySelector<HTMLElement>('[data-goal-field]');
+  const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
   const dateInput = form.elements.namedItem('visitDate') as HTMLInputElement | null;
   const slotSelect = form.elements.namedItem('visitSlot') as HTMLSelectElement | null;
   if (dateInput) dateInput.min = todayIsoInGymTimeZone();
 
-  const syncVisitFields = (): void => {
-    if (visitFields && interestSelect) {
-      visitFields.hidden = !isVisitInterest(interestSelect.value);
-    }
-  };
-  interestSelect?.addEventListener('change', syncVisitFields);
-  syncVisitFields();
+  // Preferred workout time and goal are optional — never advertise
+  // them as required to assistive tech, whatever the markup says.
+  for (const name of ['preferredTime', 'goal'] as const) {
+    (form.elements.namedItem(name) as HTMLElement | null)?.removeAttribute('aria-required');
+  }
 
-  // Hero/nav/FAQ "Book a Visit" links preselect the visit interest.
+  const syncConditionalFields = (): void => {
+    const interest = interestSelect?.value ?? '';
+    if (visitFields) visitFields.hidden = !isVisitInterest(interest);
+    if (preferredTimeField) preferredTimeField.hidden = isVisitInterest(interest);
+    if (goalField) goalField.hidden = !isPersonalTrainingInterest(interest);
+    if (submitLabel) submitLabel.textContent = submitLabelFor(interest);
+  };
+  interestSelect?.addEventListener('change', syncConditionalFields);
+  syncConditionalFields();
+
+  // Hero/nav/FAQ links preselect an interest (e.g. "Book a Visit").
   document.querySelectorAll<HTMLAnchorElement>('[data-interest]').forEach((link) => {
     link.addEventListener('click', () => {
       if (interestSelect && link.dataset.interest) {
         interestSelect.value = link.dataset.interest;
-        syncVisitFields();
+        syncConditionalFields();
       }
     });
   });
@@ -103,6 +123,7 @@ export function initCombinedForm(): void {
       name: String(data.get('name') ?? ''),
       interest: String(data.get('interest') ?? ''),
       preferredTime: String(data.get('preferredTime') ?? ''),
+      goal: String(data.get('goal') ?? ''),
       message: String(data.get('message') ?? ''),
       visitDate: String(data.get('visitDate') ?? ''),
       visitSlotMinutes: Number(data.get('visitSlot')),

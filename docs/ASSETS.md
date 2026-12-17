@@ -1,7 +1,7 @@
 # Asset & Licence Inventory
 
 Every third-party asset the site loads, where it comes from, and under what
-terms. Updated for v4.0 (2026-12-17). Rule: no asset may be added without a
+terms. Updated for v5.0 (2026-12-17). Rule: no asset may be added without a
 row here and a verified source — never guess a stock ID or hotlink URL.
 
 ## Stock photography — Pexels (illustrative, labelled on-site)
@@ -34,8 +34,29 @@ supplies real photography (config slot `OWNER_PHOTOS`); inventing further
 stock IDs is forbidden. All stock is labelled "illustrative" in alt text,
 captions and the footer, with a real-photos link to Google Maps.
 
-Binary note: `public/images/*.webp` must be web-uploaded on deploy
-(snapshot push is text-only), like `og-image.png` and screenshots.
+Binary note: image binaries are committed with the repo and deploy via
+GitHub Actions like every other file.
+
+## AI-generated imagery — illustrative, disclosed (v5)
+
+Generated for this site (hero desktop/mobile, interior, membership
+visuals) and **disclosed as AI-generated on-site** wherever the
+illustrative-imagery disclosure appears; alt text/captions label them
+illustrative. They do not show the real WILDHUB gym, its members or
+trainers, and must never be captioned as if they do
+(docs/IMAGE_GUIDELINES.md). The validator fails the build if the
+disclosure text disappears.
+
+Shipped variants live in `public/images/` under hard budgets
+(validator-enforced): `ai-hero-mobile-480*` < 150KB,
+`ai-hero-desktop-1600*` < 250KB, `*-600*` thumbnails < 60KB.
+
+**Masters are source-only.** The full-resolution `*-master.webp`
+originals (~0.6–1.8MB each) are retained outside `public/` so Vite
+cannot copy them into `dist/`; the validator scans all of `dist/` and
+fails if any `*-master*` file deploys. Regenerate variants from the
+masters — never upscale a shipped variant, and never move a master
+into `public/` "temporarily".
 
 Removed: the v2 hero video (`videos.pexels.com` 10483846) was removed in
 v3; the CSP no longer allows `media-src` for it.

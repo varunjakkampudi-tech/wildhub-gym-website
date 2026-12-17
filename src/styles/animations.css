@@ -88,3 +88,34 @@
     }
   }
 }
+
+@layer animations {
+  /* v5: lightbox fade-in (disabled under reduced motion) */
+  @keyframes lightbox-fade {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .lightbox[open] {
+    animation: lightbox-fade 0.25s var(--ease-out);
+  }
+  .lightbox::backdrop {
+    animation: lightbox-fade 0.25s var(--ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox[open],
+    .lightbox::backdrop {
+      animation: none;
+    }
+    .btn svg,
+    .enquiry-chip,
+    .filter-btn {
+      transition: none;
+    }
+  }
+}

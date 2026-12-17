@@ -19,7 +19,7 @@ Call/WhatsApp **+91 98488 84752**
 
 ![WILDHUB Gym website — desktop](docs/screenshots/desktop-home.jpg)
 
-> Screenshots show the v3 design; recapture after the v4.0 deploy.
+> Screenshots predate the v5 design; recapture pending after the v5 deploy.
 
 | Tablet                                      | Mobile                                      |
 | ------------------------------------------- | ------------------------------------------- |
@@ -44,6 +44,24 @@ weight file, and pairs with Manrope without a third family. Brand palette:
 all text pairs computed at WCAG AA or better (see `src/styles/tokens.css`).
 Custom claw-W logo mark in nav, footer and favicon; WILDHUB / Fitness Club ·
 Chinnamiram lockup.
+
+## What's new in v5
+
+v4 re-review (8.8/10) refinement: AI-generated hero/interior/membership
+imagery (disclosed as AI-generated and labelled illustrative — it does not
+show the real gym; real photos remain on Google Maps), hero headline sized
+12.7vw on mobile so it fits 320px phones, membership panel/grid, shortened
+meta description, hard image budgets with masters kept source-only, a
+zero-dependency headless-Chrome geometry regression test
+(`npm run test:geometry`, CI: visual.yml) measuring hero text fit at
+320–430px, and new docs: [design system](docs/DESIGN_SYSTEM.md),
+[image guidelines](docs/IMAGE_GUIDELINES.md),
+[owner requirements](docs/OWNER_REQUIREMENTS.md),
+[performance budget](docs/PERFORMANCE_BUDGET.md). Disposition V5-WH-01..49:
+[docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md) §15.
+Verification (geometry run, screenshots, PageSpeed) pending on the merged
+v5 build — performance evidence below is dated 2026-12-17 (v3.1) until
+re-measured.
 
 ## What's new in v3.2
 
@@ -106,23 +124,24 @@ business-content authenticity are scored separately there.
   verified facts only, `sitemap.xml`, `robots.txt`, branded `404.html`, web manifest.
 - **Accessibility** — semantic landmarks, skip link, focus-visible rings, aria labels,
   inline form errors with `aria-describedby`, AA-checked colour pairs.
-- **Security/privacy** — strict CSP meta (self + fonts + Pexels + Maps embed),
-  `rel="noopener noreferrer"`, no first-party cookies/analytics (third-party photo/font/map cookies disclosed in footer), no secrets.
+- **Security/privacy** — strict CSP meta (`img-src 'self' data:`; fonts and
+  images self-hosted, map click-to-load), `rel="noopener noreferrer"`, no
+  first-party cookies/analytics, no secrets.
 - **Fact discipline** — prices/trainers/classes are _not_ invented; unverified items
   route to WhatsApp. A post-build validator fails CI if copy drifts from verified
   facts. See [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
 
 ## Tech stack
 
-| Layer    | Choice                                                                                   |
-| -------- | ---------------------------------------------------------------------------------------- |
-| Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                   |
-| Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)            |
-| UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture           |
-| Tests    | Vitest, 58 tests (open-now, WhatsApp, validation, calculators, booking, filters, config) |
-| Quality  | ESLint flat config + Prettier + custom content validator                                 |
-| CI/CD    | GitHub Actions: CI quality gate + Pages deploy (`actions/deploy-pages`)                  |
-| Hosting  | GitHub Pages (static, zero server cost)                                                  |
+| Layer    | Choice                                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                                                    |
+| Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)                                             |
+| UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture                                            |
+| Tests    | Vitest unit tests (open-now, WhatsApp, validation, calculators, booking, filters, config) + headless-Chrome geometry test |
+| Quality  | ESLint flat config + Prettier + custom content validator                                                                  |
+| CI/CD    | GitHub Actions: CI quality gate + Pages deploy (`actions/deploy-pages`)                                                   |
+| Hosting  | GitHub Pages (static, zero server cost)                                                                                   |
 
 ## Getting started
 
@@ -134,17 +153,18 @@ npm run dev        # http://localhost:5173
 
 ## Scripts
 
-| Script              | Purpose                                 |
-| ------------------- | --------------------------------------- |
-| `npm run dev`       | Vite dev server                         |
-| `npm run build`     | Typecheck + production build to `dist/` |
-| `npm run preview`   | Serve the production build locally      |
-| `npm run typecheck` | `tsc --noEmit` (strict)                 |
-| `npm run lint`      | ESLint + Prettier check                 |
-| `npm run format`    | Prettier write                          |
-| `npm test`          | Vitest unit tests                       |
-| `npm run validate`  | Post-build fact/SEO/asset gate          |
-| `npm run check`     | **All gates** — run before every push   |
+| Script                  | Purpose                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| `npm run dev`           | Vite dev server                                                 |
+| `npm run build`         | Typecheck + production build to `dist/`                         |
+| `npm run preview`       | Serve the production build locally                              |
+| `npm run typecheck`     | `tsc --noEmit` (strict)                                         |
+| `npm run lint`          | ESLint + Prettier check                                         |
+| `npm run format`        | Prettier write                                                  |
+| `npm test`              | Vitest unit tests                                               |
+| `npm run validate`      | Post-build fact/SEO/asset/budget gate                           |
+| `npm run test:geometry` | Hero text-fit geometry, 320–430px (needs Chrome; `CHROME_PATH`) |
+| `npm run check`         | **All gates** — run before every push                           |
 
 ## Project structure
 
@@ -158,7 +178,7 @@ npm run dev        # http://localhost:5173
 │   ├── styles/             # tokens → base → layout → components → animations
 │   └── main.ts             # Composition root
 ├── tests/                  # Vitest unit tests for lib + config
-├── scripts/validate.mjs    # Build-content gate (facts, meta, assets)
+├── scripts/                # validate.mjs (fact/budget gate), check-text-fit.mjs (geometry), serve-dist.mjs
 ├── docs/                   # Architecture, content guide, quality scorecard, screenshots/
 └── .github/                # CI, Pages deploy, Dependabot, templates
 ```
@@ -185,11 +205,14 @@ must never be guessed. The validator catches drift between the two.
 - [ ] Instagram link + custom domain (slots ready)
 - [ ] Telugu language toggle
 - [x] PNG OG image (1200×630) for WhatsApp/social link previews
-- [x] Lighthouse measured on live site (2026-12-17: mobile 100/100/100/100,
-      desktop 100/100/100/100 — see docs/QUALITY.md); CI Lighthouse gate in place
-- [x] Live screenshots in docs/screenshots/ (desktop, tablet, mobile)
+- [x] Lighthouse measured on live site (2026-12-17, v3.1: mobile 100/100/100/100,
+      desktop 100/100/100/100 — see docs/QUALITY.md); CI Lighthouse gate in place;
+      re-measure after v5 deploy (AI hero = new LCP element)
+- [ ] Screenshot recapture for v5 (desktop, tablet, mobile) — current shots predate v5
 
 ## License
 
-[MIT](LICENSE). Gym name, reviews and listing facts belong to their respective owners;
-illustrative photos via [Pexels](https://www.pexels.com).
+[MIT](LICENSE). Gym name, reviews and listing facts belong to their respective owners.
+Illustrative imagery: AI-generated visuals (disclosed on-site) and photos via
+[Pexels](https://www.pexels.com) — neither shows the real gym; see
+[docs/ASSETS.md](docs/ASSETS.md).

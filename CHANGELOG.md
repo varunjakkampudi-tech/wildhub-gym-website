@@ -3,6 +3,45 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [5.0.0] — 2026-12-17
+
+v4 re-review (8.8/10) — fix all issues. Full disposition V5-WH-01..49:
+docs/PRODUCTION_CHECKLIST.md §15; summary:
+docs/reviews/2026-12-17-v4-rereview.md. Visual items implemented in
+parallel workstreams; verification (geometry run, screenshot recapture,
+PageSpeed re-measure) pending on the merged build.
+
+### Changed
+
+- Hero: mobile headline lines sized 12.7vw (nowrap) so the longest
+  line fits a 320px viewport; AI-generated hero imagery with separate
+  desktop (1600w) and mobile (480w) variants.
+- Membership presented as one panel/grid of enquiry options — still
+  no implied plans or prices (owner-blocked, validator-enforced).
+- Meta description shortened from 237 chars (was truncating in
+  search results); validator caps it at 185 with place facts retained.
+- AI-generated interior/membership visuals; all AI imagery disclosed
+  as AI-generated and labelled illustrative on-site — it does not
+  show the real gym (real photos remain linked via Google Maps).
+
+### Added
+
+- Geometry regression test `scripts/check-text-fit.mjs`
+  (`npm run test:geometry`): zero-dependency CDP client measuring
+  rendered `.hero-line`/`.hero-eyebrow` glyph rects and horizontal
+  overflow at 320/360/375/390/412/430px in headless Chrome; exit 2
+  with a clear message when no Chrome binary is found.
+- `.github/workflows/visual.yml`: build + browser-actions/setup-chrome
+  - geometry gate on push/PR.
+- Validator v5 guards: 12.7vw hero rule in built CSS, AI disclosure
+  text, meta-description cap, membership panel/grid class, image
+  budgets (ai-hero-mobile-480 <150KB, ai-hero-desktop-1600 <250KB,
+  `*-600` thumbs <60KB, absence fails), and zero `*-master*` files
+  anywhere in `dist/` (masters are source-only, outside `public/`).
+- Docs: DESIGN_SYSTEM.md, IMAGE_GUIDELINES.md, OWNER_REQUIREMENTS.md,
+  PERFORMANCE_BUDGET.md, reviews/2026-12-17-v4-rereview.md; ASSETS.md
+  AI-imagery inventory; checklist §15.
+
 ## [4.0.0] — 2026-12-17
 
 External review #2 (7.6/10) — "fix all issues". Full disposition:

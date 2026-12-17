@@ -36,6 +36,25 @@ export function initTrainingFilter(): void {
   });
 }
 
+/**
+ * Lightbox swipe direction: a horizontal swipe past the threshold
+ * steps one image (left = next, right = previous). Vertical-dominant
+ * gestures return 0 so scrolling the dialog never changes the image.
+ * Pure, unit-tested.
+ */
+export function swipeStep(
+  startX: number,
+  startY: number,
+  endX: number,
+  endY: number,
+  threshold = 40,
+): -1 | 0 | 1 {
+  const dx = endX - startX;
+  const dy = endY - startY;
+  if (Math.abs(dx) <= threshold || Math.abs(dx) <= Math.abs(dy)) return 0;
+  return dx < 0 ? 1 : -1;
+}
+
 /** Accessible gallery lightbox using the native <dialog> element. */
 export function initGallery(): void {
   const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
@@ -101,6 +120,38 @@ export function initGallery(): void {
   });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
+  });
+  // Touch swipe (v5): horizontal swipe >40px steps prev/next, same
+  // wrap-around as buttons/arrows. Gestures starting on a button are
+  // ignored so a tap/swipe on prev/next/close can never double-fire
+  // with the button's click. Listeners are passive — native scroll
+  // and pinch zoom are untouched.
+  let touchStart: { x: number; y: number } | null = null;
+  dialog.addEventListener(
+    'touchstart',
+    (event) => {
+      const touch = event.touches.length === 1 ? event.touches[0] : undefined;
+      const onButton = (event.target as HTMLElement).closest('button, a') !== null;
+      touchStart = touch && !onButton ? { x: touch.clientX, y: touch.clientY } : null;
+    },
+    { passive: true },
+  );
+  dialog.addEventListener(
+    'touchend',
+    (event) => {
+      const touch = event.changedTouches[0];
+      if (!touchStart || !touch || !dialog.open) {
+        touchStart = null;
+        return;
+      }
+      const delta = swipeStep(touchStart.x, touchStart.y, touch.clientX, touch.clientY);
+      touchStart = null;
+      if (delta !== 0) step(delta);
+    },
+    { passive: true },
+  );
+  dialog.addEventListener('touchcancel', () => {
+    touchStart = null;
   });
   dialog.addEventListener('close', () => lastTrigger?.focus());
 }

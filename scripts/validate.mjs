@@ -8,7 +8,7 @@
  * placeholder text, or invents a price. Run via `npm run validate`
  * (part of `npm run check` and CI).
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -50,12 +50,12 @@ const REQUIRED = [
   'data-gallery-item',
   'data-lightbox',
   'data-calculator-form',
-  'See Real Gym Photos on Google Maps',
+  'See original gym photographs on Google Maps',
   'Pexels', // illustrative-image credit
   // v4 consolidation (external review 2026-12-17)
-  'Enquire on WhatsApp',
+  'WhatsApp Us', // v5 shortened header CTA
   'Get Membership Fees', // specific primary CTA (was Start Your Journey)
-  'Get Latest Fees on WhatsApp',
+  'Get Latest Fees',
   'Book a Visit',
   'Why train at',
   'What our',
@@ -64,7 +64,9 @@ const REQUIRED = [
   'Fitness Tools',
   'data-tools-details', // calculators collapsed by default
   'data-interest="Book a visit"', // visit preselect links
-  'images/battle-ropes-1200.webp', // self-hosted hero (was Pexels CDN)
+  'images/ai-hero-desktop-1600.webp', // v5 AI hero (art-directed)
+  'images/ai-hero-mobile-768.webp',
+  'AI-generated illustrative imagery',
   'WILDHUB Gym Bhimavaram | Near SRKR College, Chinnamiram', // v4 title
   'తెలుగులో అడగండి', // Telugu WhatsApp enquiry option
   'Strength Training',
@@ -184,6 +186,96 @@ check(
   'noscript direct-contact fallbacks missing for forms',
 );
 check(html.includes('min="18"'), 'calculator age input must enforce adults 18+');
+
+// --- v5 guards -------------------------------------------------------
+// AI imagery ships in v5, so disclosure is a hard requirement, not
+// copy polish: any AI-generated visual must be labelled as such
+// wherever the illustrative-imagery disclosure appears.
+check(
+  /AI[- ]generated/i.test(html),
+  'built HTML is missing the AI-generated imagery disclosure (v5)',
+);
+// Membership stays one panel/grid of enquiry options — never a
+// priced plan table (prices are owner-blocked, see OWNER_REQUIREMENTS).
+check(
+  /class="[^"]*membership-(?:panel|grid)/.test(html),
+  'membership panel/grid class missing from built HTML (v5)',
+);
+
+// Meta description shortened in v5 (was 237 chars, truncated in
+// search results). Cap at 185 with the place facts retained.
+const metaDesc =
+  html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/s)?.[1] ??
+  html.match(/<meta[^>]*content="([^"]*)"[^>]*name="description"/s)?.[1] ??
+  '';
+check(metaDesc.length > 0, 'meta description missing');
+check(
+  metaDesc.length <= 185,
+  `meta description too long: ${metaDesc.length} chars (v5 cap 185, was 237)`,
+);
+check(
+  /WILDHUB/.test(metaDesc) && /Chinnamiram/.test(metaDesc),
+  'meta description must keep WILDHUB + Chinnamiram',
+);
+
+// Hero mobile type rule: nowrap headline lines sized at 12.7vw so
+// the longest line fits a 320px viewport. The geometry test
+// (scripts/check-text-fit.mjs) proves the fit; this guard proves
+// the rule survived the build/minification.
+const cssDir = join(dist, 'assets');
+const css = existsSync(cssDir)
+  ? readdirSync(cssDir)
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(cssDir, f), 'utf8'))
+      .join('\n')
+  : '';
+check(css.length > 0, 'no built CSS found in dist/assets');
+check(
+  /12\.7vw/.test(css),
+  'built CSS is missing the hero mobile font rule (12.7vw) — see docs/DESIGN_SYSTEM.md',
+);
+
+// Image budgets (docs/IMAGE_GUIDELINES.md, docs/PERFORMANCE_BUDGET.md).
+// Required v5 variants must exist AND fit; absence fails, it is not
+// skipped — a missing hero variant means the srcset silently 404s
+// or falls back to a multi-hundred-KB master.
+const imagesDir = join(dist, 'images');
+const imageFiles = existsSync(imagesDir) ? readdirSync(imagesDir) : [];
+const kb = (bytes) => `${(bytes / 1024).toFixed(0)}KB`;
+function budget(prefix, maxKb, label) {
+  const matches = imageFiles.filter((f) => f.startsWith(prefix));
+  check(matches.length > 0, `required image variant missing from dist/images: ${prefix}*`);
+  for (const file of matches) {
+    const size = statSync(join(imagesDir, file)).size;
+    check(
+      size < maxKb * 1024,
+      `${label} over budget: dist/images/${file} is ${kb(size)} (budget <${maxKb}KB)`,
+    );
+  }
+}
+budget('ai-hero-mobile-480', 150, 'AI hero mobile 480w');
+budget('ai-hero-desktop-1600', 250, 'AI hero desktop 1600w');
+for (const file of imageFiles.filter((f) => /-600\.[a-z0-9]+$/i.test(f))) {
+  const size = statSync(join(imagesDir, file)).size;
+  check(
+    size < 60 * 1024,
+    `thumbnail over budget: dist/images/${file} is ${kb(size)} (budget <60KB)`,
+  );
+}
+
+// Masters are source-only and must never deploy: they are ~1MB each
+// and live outside public/ (docs/ASSETS.md). Scan all of dist.
+function scanForMasters(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (/-master/i.test(entry.name)) {
+      failures.push(
+        `master asset must not deploy: ${join(dir, entry.name).replace(`${dist}/`, 'dist/')}`,
+      );
+    }
+    if (entry.isDirectory()) scanForMasters(join(dir, entry.name));
+  }
+}
+scanForMasters(dist);
 
 report();
 

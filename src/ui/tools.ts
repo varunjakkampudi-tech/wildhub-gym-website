@@ -96,6 +96,42 @@ export function initCalculator(): void {
   form.addEventListener('input', invalidateStaleResults);
   form.addEventListener('change', invalidateStaleResults);
 
+  // Reset (v5): clear inputs, results, share preview/link, status and
+  // errors, then focus the first field. The hook is optional so this
+  // is inert until the markup lands. Clearing values programmatically
+  // fires no input events, and computedFor is nulled first, so the
+  // stale-result guard can never resurrect or mislabel anything.
+  const resetButton =
+    form.querySelector<HTMLElement>('[data-calc-reset]') ??
+    document.querySelector<HTMLElement>('[data-calc-reset]');
+  resetButton?.addEventListener('click', (event) => {
+    event.preventDefault();
+    computedFor = null;
+    form
+      .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        'input, select, textarea',
+      )
+      .forEach((field) => {
+        field.value = '';
+        field.removeAttribute('aria-invalid');
+      });
+    renderErrors(form, {}, CALC_FIELDS);
+    form.querySelectorAll<HTMLElement>('[data-result]').forEach((el) => {
+      el.textContent = '—';
+    });
+    if (results) results.hidden = true;
+    if (preview) {
+      preview.textContent = '';
+      preview.hidden = true;
+    }
+    if (waCta) {
+      waCta.hidden = true;
+      waCta.removeAttribute('href');
+    }
+    if (status) status.textContent = '';
+    (form.elements.namedItem(CALC_FIELDS[0]) as HTMLElement | null)?.focus();
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const input = readInput();

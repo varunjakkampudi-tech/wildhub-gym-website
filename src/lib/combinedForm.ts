@@ -1,11 +1,15 @@
 import { formatVisitDate, slotLabel, validateVisit } from './booking';
-import { PREFERRED_TIMES } from './validation';
+import { GOALS, PREFERRED_TIMES } from './validation';
 
 /**
- * Combined enquiry + book-a-visit form (v4). One form, one WhatsApp
- * handoff: choosing "Book a visit" reveals date/slot fields validated
- * by the same booking rules as before (Sunday morning-only, elapsed
- * slots rejected in IST). Nothing is booked by the website — the gym
+ * Combined enquiry + book-a-visit form (v4, conditional fields v5).
+ * One form, one WhatsApp handoff: choosing "Book a visit" reveals
+ * date/slot fields validated by the same booking rules as before
+ * (Sunday morning-only, elapsed slots rejected in IST) and hides the
+ * preferred-workout-time field; "Personal training" reveals an
+ * optional goal field. Preferred workout time is optional for every
+ * interest — validated only when provided, and ignored entirely for
+ * visit requests. Nothing is booked by the website — the gym
  * confirms on WhatsApp. Pure logic, unit-tested.
  */
 
@@ -19,10 +23,30 @@ export const INTERESTS = [
 
 export type Interest = (typeof INTERESTS)[number];
 
+/**
+ * Allowed values for the optional personal-training goal select:
+ * the v5 select options (Strength / Muscle building / Fat loss /
+ * General fitness) plus the legacy enquiry goal list, so validation
+ * accepts whichever set the markup ships. Option values must match
+ * these strings exactly.
+ */
+export const TRAINING_GOALS = [
+  'Strength',
+  'Muscle building',
+  'Fat loss',
+  'General fitness',
+  ...GOALS.filter((goal) => goal !== 'General fitness'),
+] as const;
+
+export type TrainingGoal = (typeof TRAINING_GOALS)[number];
+
 export interface CombinedInput {
   readonly name: string;
   readonly interest: string;
-  readonly preferredTime: string;
+  /** Optional for all interests; ignored for visit requests. */
+  readonly preferredTime?: string;
+  /** Optional; only used for personal-training enquiries. */
+  readonly goal?: string;
   readonly message?: string;
   /** ISO date, required only for visit requests. */
   readonly visitDate?: string;
@@ -31,10 +55,32 @@ export interface CombinedInput {
 }
 
 export type CombinedErrors = Partial<
-  Record<'name' | 'interest' | 'preferredTime' | 'message' | 'visitDate' | 'visitSlot', string>
+  Record<
+    'name' | 'interest' | 'preferredTime' | 'goal' | 'message' | 'visitDate' | 'visitSlot',
+    string
+  >
 >;
 
 export const isVisitInterest = (interest: string): boolean => interest === 'Book a visit';
+
+export const isPersonalTrainingInterest = (interest: string): boolean =>
+  interest === 'Personal training';
+
+/** Submit-button label for the chosen interest (default: generic). */
+export function submitLabelFor(interest: string): string {
+  switch (interest) {
+    case 'Membership fees':
+      return 'Get Membership Fees';
+    case 'Book a visit':
+      return 'Request a Visit';
+    case 'Personal training':
+      return 'Ask About Training';
+    case 'Student membership':
+      return 'Ask About Student Plans';
+    default:
+      return 'Continue on WhatsApp';
+  }
+}
 
 const MAX_NAME = 60;
 const MAX_MESSAGE = 500;
@@ -56,8 +102,27 @@ export function validateCombined(
   if (!(INTERESTS as readonly string[]).includes(input.interest))
     errors.interest = 'Please choose what you are interested in.';
 
-  if (!(PREFERRED_TIMES as readonly string[]).includes(input.preferredTime))
-    errors.preferredTime = 'Please choose a preferred workout time.';
+  // Preferred workout time is optional. For visit requests the field
+  // is hidden, so a stale value must neither block nor be sent; for
+  // other interests a provided value must be a known option.
+  const preferredTime = input.preferredTime?.trim() ?? '';
+  if (
+    !isVisitInterest(input.interest) &&
+    preferredTime.length > 0 &&
+    !(PREFERRED_TIMES as readonly string[]).includes(preferredTime)
+  )
+    errors.preferredTime = 'Please choose a valid preferred workout time.';
+
+  // Goal is optional and only shown for personal training; a stale
+  // value from another interest is ignored, a provided one must be
+  // a known option.
+  const goal = input.goal?.trim() ?? '';
+  if (
+    isPersonalTrainingInterest(input.interest) &&
+    goal.length > 0 &&
+    !(TRAINING_GOALS as readonly string[]).includes(goal)
+  )
+    errors.goal = 'Please choose a valid goal.';
 
   if ((input.message?.trim().length ?? 0) > MAX_MESSAGE)
     errors.message = `Keep the message under ${MAX_MESSAGE} characters.`;
@@ -84,7 +149,8 @@ export function validateCombined(
 /** Compose the prefilled WhatsApp message for the combined form. */
 export function buildCombinedMessage(input: CombinedInput): string {
   const lines = [`Hi WILDHUB Gym! I'm ${input.name.trim()}.`];
-  if (isVisitInterest(input.interest) && input.visitDate && input.visitSlotMinutes !== undefined) {
+  const visit = isVisitInterest(input.interest);
+  if (visit && input.visitDate && input.visitSlotMinutes !== undefined) {
     lines.push(
       `I would like to visit the gym on ${formatVisitDate(input.visitDate)} at ${slotLabel(input.visitSlotMinutes)}.`,
       'Please confirm if this time works.',
@@ -92,7 +158,10 @@ export function buildCombinedMessage(input: CombinedInput): string {
   } else {
     lines.push(`I'm interested in: ${input.interest.trim()}.`);
   }
-  lines.push(`Preferred workout time: ${input.preferredTime.trim()}.`);
+  const goal = input.goal?.trim() ?? '';
+  if (isPersonalTrainingInterest(input.interest) && goal) lines.push(`My goal: ${goal}.`);
+  const preferredTime = input.preferredTime?.trim() ?? '';
+  if (!visit && preferredTime) lines.push(`Preferred workout time: ${preferredTime}.`);
   const extra = input.message?.trim();
   if (extra) lines.push(`Message: ${extra}`);
   lines.push('Please share membership fees and joining details. Thank you!');

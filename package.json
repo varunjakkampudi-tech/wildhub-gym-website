@@ -24,10 +24,11 @@
     "lint": "eslint . && prettier --check .",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:geometry": "node scripts/check-text-fit.mjs",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate.mjs"
   },
   "type": "module",
-  "version": "4.0.0"
+  "version": "5.0.0"
 }

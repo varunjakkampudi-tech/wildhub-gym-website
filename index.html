@@ -6,7 +6,7 @@
     <title>WILDHUB Gym Bhimavaram | Near SRKR College, Chinnamiram</title>
     <meta
       name="description"
-      content="Join WILDHUB Gym in Chinnamiram, Bhimavaram, near SRKR Engineering College. Strength training, free weights and cable equipment, gym timings and membership enquiries. Rated 5.0 from 43 Google reviews. Open Mon–Sat 5 AM–9 PM, Sun 6–10 AM."
+      content="Join WILDHUB Gym near SRKR College, Chinnamiram, Bhimavaram. Explore strength training, equipment, opening hours and membership options."
     />
     <link rel="canonical" href="https://varunjakkampudi-tech.github.io/wildhub-gym-website/" />
     <meta name="theme-color" content="#080808" />
@@ -58,12 +58,24 @@
       rel="preload"
       as="image"
       fetchpriority="high"
+      media="(max-width: 48rem)"
       imagesizes="100vw"
       imagesrcset="
-        images/battle-ropes-640.webp   640w,
-        images/battle-ropes-800.webp   800w,
-        images/battle-ropes-1200.webp 1200w,
-        images/battle-ropes-1600.webp 1600w
+        images/ai-hero-mobile-480.webp   480w,
+        images/ai-hero-mobile-768.webp   768w,
+        images/ai-hero-mobile-1080.webp 1080w
+      "
+    />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      media="(min-width: 48.01rem)"
+      imagesizes="100vw"
+      imagesrcset="
+        images/ai-hero-desktop-800.webp   800w,
+        images/ai-hero-desktop-1200.webp 1200w,
+        images/ai-hero-desktop-1600.webp 1600w
       "
     />
 
@@ -239,7 +251,7 @@
                 d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
               />
             </svg>
-            Enquire on WhatsApp
+            WhatsApp Us
           </a>
           <button
             class="menu-toggle"
@@ -283,27 +295,37 @@
     <main id="main">
       <!-- ================= HERO ================= -->
       <section class="hero" id="home" aria-labelledby="hero-title">
-        <div class="hero-media" aria-hidden="true">
-          <img
-            src="images/battle-ropes-1200.webp"
-            srcset="
-              images/battle-ropes-640.webp   640w,
-              images/battle-ropes-800.webp   800w,
-              images/battle-ropes-1200.webp 1200w,
-              images/battle-ropes-1600.webp 1600w
-            "
-            sizes="100vw"
-            alt=""
-            width="1600"
-            height="2400"
-            fetchpriority="high"
-            decoding="async"
-          />
+        <div class="hero-media">
+          <picture>
+            <source
+              media="(max-width: 48rem)"
+              srcset="
+                images/ai-hero-mobile-480.webp   480w,
+                images/ai-hero-mobile-768.webp   768w,
+                images/ai-hero-mobile-1080.webp 1080w
+              "
+              sizes="100vw"
+            />
+            <img
+              src="images/ai-hero-desktop-1200.webp"
+              srcset="
+                images/ai-hero-desktop-800.webp   800w,
+                images/ai-hero-desktop-1200.webp 1200w,
+                images/ai-hero-desktop-1600.webp 1600w
+              "
+              sizes="100vw"
+              alt="AI-generated illustration of an athlete training with battle ropes"
+              width="1600"
+              height="900"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="container">
           <p class="hero-eyebrow hero-rise">
-            Wildhub Fitness Club <span aria-hidden="true">•</span> Chinnamiram
+            WILDHUB FITNESS CLUB<span class="hero-eyebrow-place">&nbsp;• CHINNAMIRAM</span>
           </p>
           <h1 id="hero-title" class="hero-rise d-1">
             <span class="hero-line">Train wild.</span>
@@ -339,7 +361,7 @@
           </div>
           <p class="hero-rating hero-rise d-4">
             <span class="stars" aria-hidden="true">★★★★★</span>
-            <strong>5.0 Google Rating</strong><span>· 43 Reviews</span>
+            <strong>5.0</strong><span>· 43 Google reviews</span>
           </p>
           <p class="hero-meta hero-rise d-4">
             <span class="hero-meta-status" data-open-status
@@ -361,6 +383,7 @@
               Chinnamiram, near SRKR College</span
             >
           </p>
+          <p class="hero-disclosure">AI-generated illustrative imagery.</p>
         </div>
       </section>
 
@@ -386,8 +409,9 @@
                   <path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11" />
                 </svg>
               </div>
-              <h3>Strength Training</h3>
-              <p>Build strength with free weights, benches and cable equipment.</p>
+              <span class="why-number" aria-hidden="true">01</span>
+              <h3>Strength Equipment</h3>
+              <p>Train with dumbbells, benches and cable equipment.</p>
             </article>
             <article class="card why-card" data-reveal>
               <div class="card-icon">
@@ -405,8 +429,9 @@
                   <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
               </div>
-              <h3>Personal Guidance</h3>
-              <p>Learn proper technique and train with confidence, whatever your level.</p>
+              <span class="why-number" aria-hidden="true">02</span>
+              <h3>Trainer Guidance</h3>
+              <p>Learn proper technique and build confidence.</p>
             </article>
             <article class="card why-card" data-reveal>
               <div class="card-icon">
@@ -423,8 +448,9 @@
                   <path d="M12 7v5l3 2" />
                 </svg>
               </div>
-              <h3>Flexible Timings</h3>
-              <p>Start as early as 5 AM, Monday to Saturday — Sunday mornings too.</p>
+              <span class="why-number" aria-hidden="true">03</span>
+              <h3>Early Opening</h3>
+              <p>Start your day at 5 AM, Monday to Saturday.</p>
             </article>
             <article class="card why-card" data-reveal>
               <div class="card-icon">
@@ -441,8 +467,9 @@
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </div>
+              <span class="why-number" aria-hidden="true">04</span>
               <h3>Convenient Location</h3>
-              <p>Find us near SRKR Engineering College, Chinnamiram, Bhimavaram.</p>
+              <p>Find us near SRKR Engineering College.</p>
             </article>
           </div>
         </div>
@@ -634,21 +661,47 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <p class="eyebrow">Gallery</p>
-            <h2 id="gallery-title">Training at <span class="accent">WILDHUB</span></h2>
-            <p>
-              Illustrative photos of the training style — not photos of WILDHUB itself. See the real
-              floor on our Google listing.
+            <h2 id="gallery-title">Explore the <span class="accent">training experience</span></h2>
+            <p class="gallery-disclosure">
+              AI-generated and illustrative imagery.
+              <a
+                href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+                >See original gym photographs on Google Maps.</a
+              >
             </p>
           </div>
           <div class="gallery-grid" data-reveal>
+            <button
+              type="button"
+              class="gallery-item gallery-item--large"
+              data-gallery-item
+              data-full="images/ai-interior-1200.webp"
+              data-alt="AI-generated illustration of a gym training floor with benches and dumbbells"
+              data-caption="Training floor (AI-generated illustration). Original WILDHUB photographs are on Google Maps."
+              aria-label="Open larger AI-generated illustration: Training floor"
+            >
+              <img
+                src="images/ai-interior-600.webp"
+                srcset="images/ai-interior-600.webp 600w, images/ai-interior-1200.webp 1200w"
+                sizes="(min-width: 64rem) 38rem, (min-width: 36rem) 60vw, 92vw"
+                alt="AI-generated illustration of a gym training floor with benches and dumbbells"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Training floor (AI-generated)</span>
+            </button>
             <button
               type="button"
               class="gallery-item"
               data-gallery-item
               data-full="images/battle-ropes-1200.webp"
               data-alt="Illustrative photo of battle rope training"
-              data-caption="Battle rope conditioning (illustrative). Real WILDHUB photos are on Google Maps."
-              aria-label="Open larger illustrative photo: Battle rope conditioning (illustrative)"
+              data-caption="Battle rope conditioning (illustrative). Original WILDHUB photographs are on Google Maps."
+              aria-label="Open larger illustrative photo: Battle rope conditioning"
             >
               <img
                 src="images/battle-ropes-640.webp"
@@ -668,8 +721,8 @@
               data-gallery-item
               data-full="images/dumbbell-rack-1200.webp"
               data-alt="Illustrative photo of dumbbell rack by a brick wall"
-              data-caption="Free-weight area (illustrative). Real WILDHUB photos are on Google Maps."
-              aria-label="Open larger illustrative photo: Free-weight area (illustrative)"
+              data-caption="Free-weight area (illustrative). Original WILDHUB photographs are on Google Maps."
+              aria-label="Open larger illustrative photo: Free-weight area"
             >
               <img
                 src="images/dumbbell-rack-600.webp"
@@ -689,8 +742,8 @@
               data-gallery-item
               data-full="images/cable-training-1200.webp"
               data-alt="Illustrative photo of cable machine training"
-              data-caption="Cable training (illustrative). Real WILDHUB photos are on Google Maps."
-              aria-label="Open larger illustrative photo: Cable training (illustrative)"
+              data-caption="Cable training (illustrative). Original WILDHUB photographs are on Google Maps."
+              aria-label="Open larger illustrative photo: Cable training"
             >
               <img
                 src="images/cable-training-600.webp"
@@ -710,8 +763,8 @@
               data-gallery-item
               data-full="images/bench-press-1200.webp"
               data-alt="Illustrative photo of bench press training"
-              data-caption="Bench pressing (illustrative). Real WILDHUB photos are on Google Maps."
-              aria-label="Open larger illustrative photo: Bench pressing (illustrative)"
+              data-caption="Bench pressing (illustrative). Original WILDHUB photographs are on Google Maps."
+              aria-label="Open larger illustrative photo: Bench pressing"
             >
               <img
                 src="images/bench-press-600.webp"
@@ -727,12 +780,12 @@
             </button>
             <button
               type="button"
-              class="gallery-item"
+              class="gallery-item gallery-item--wide"
               data-gallery-item
               data-full="images/woman-weights-training-1200.webp"
               data-alt="Illustrative photo of a woman training with weights"
-              data-caption="Strength training for all levels (illustrative). Real WILDHUB photos are on Google Maps."
-              aria-label="Open larger illustrative photo: Strength training for all levels (illustrative)"
+              data-caption="Strength training for all levels (illustrative). Original WILDHUB photographs are on Google Maps."
+              aria-label="Open larger illustrative photo: Strength training for all levels"
             >
               <img
                 src="images/woman-weights-training-600.webp"
@@ -740,51 +793,27 @@
                   images/woman-weights-training-600.webp   600w,
                   images/woman-weights-training-1200.webp 1200w
                 "
-                sizes="(min-width: 64rem) 18rem, (min-width: 36rem) 30vw, 46vw"
+                sizes="(min-width: 64rem) 38rem, (min-width: 36rem) 60vw, 92vw"
                 alt="Illustrative photo of a woman training with weights"
-                width="600"
-                height="450"
+                width="1200"
+                height="675"
                 loading="lazy"
                 decoding="async"
               />
               <span>Strength training for all levels (illustrative)</span>
             </button>
-            <button
-              type="button"
-              class="gallery-item"
-              data-gallery-item
-              data-full="images/trainer-guidance-1200.webp"
-              data-alt="Illustrative photo of a trainer guiding a member"
-              data-caption="Trainer guidance (illustrative). Real WILDHUB photos are on Google Maps."
-              aria-label="Open larger illustrative photo: Trainer guidance (illustrative)"
-            >
-              <img
-                src="images/trainer-guidance-600.webp"
-                srcset="
-                  images/trainer-guidance-600.webp   600w,
-                  images/trainer-guidance-1200.webp 1200w
-                "
-                sizes="(min-width: 64rem) 18rem, (min-width: 36rem) 30vw, 46vw"
-                alt="Illustrative photo of a trainer guiding a member"
-                width="600"
-                height="450"
-                loading="lazy"
-                decoding="async"
-              />
-              <span>Trainer guidance (illustrative)</span>
-            </button>
           </div>
           <div class="gallery-cta" data-reveal>
             <p>
-              <strong>Want the real thing?</strong> See actual WILDHUB Gym photos, reviews and
-              directions on Google Maps.
+              <strong>Want the real thing?</strong> See original WILDHUB Gym photographs, reviews
+              and directions on Google Maps.
             </p>
             <a
               class="btn btn--volt"
               href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
               target="_blank"
               rel="noopener noreferrer"
-              >See Real Gym Photos on Google Maps</a
+              >See Original Gym Photographs on Google Maps</a
             >
           </div>
         </div>
@@ -794,61 +823,85 @@
       <section class="section" id="membership" aria-labelledby="membership-title">
         <div class="container">
           <div class="membership-panel" data-reveal>
-            <p class="eyebrow">Membership</p>
-            <h2 id="membership-title">Find your <span class="accent">membership</span></h2>
-            <p>
-              Ask about current membership fees, available durations and student offers — the gym
-              confirms everything on WhatsApp.
-            </p>
-            <a
-              class="btn btn--whatsapp btn--hero"
-              href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20Please%20share%20the%20latest%20membership%20fees%2C%20durations%20and%20student%20offers."
-              target="_blank"
-              rel="noopener noreferrer"
-              >Get Latest Fees on WhatsApp</a
-            >
-            <div class="enquiry-chips" aria-label="Ask about a specific option">
+            <div class="membership-copy">
+              <p class="eyebrow">Membership</p>
+              <h2 id="membership-title">Find your <span class="accent">membership</span></h2>
+              <p>
+                Ask about current membership fees, available durations and student offers — the gym
+                confirms everything on WhatsApp.
+              </p>
               <a
-                class="enquiry-chip"
-                data-membership-intent="a monthly membership"
-                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20monthly%20membership.%20Please%20share%20the%20information."
+                class="btn btn--volt btn--hero"
+                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20Please%20share%20the%20latest%20membership%20fees%2C%20durations%20and%20student%20offers."
                 target="_blank"
                 rel="noopener noreferrer"
-                >Monthly</a
-              >
-              <a
-                class="enquiry-chip"
-                data-membership-intent="a quarterly membership"
-                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20quarterly%20membership.%20Please%20share%20the%20information."
-                target="_blank"
-                rel="noopener noreferrer"
-                >Quarterly</a
-              >
-              <a
-                class="enquiry-chip"
-                data-membership-intent="an annual membership"
-                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20an%20annual%20membership.%20Please%20share%20the%20information."
-                target="_blank"
-                rel="noopener noreferrer"
-                >Annual</a
-              >
-              <a
-                class="enquiry-chip"
-                data-membership-intent="a student membership"
-                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20student%20membership.%20Please%20share%20the%20information."
-                target="_blank"
-                rel="noopener noreferrer"
-                >Student</a
-              >
-              <a
-                class="enquiry-chip"
-                data-membership-intent="personal training"
-                href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20personal%20training.%20Please%20share%20the%20information."
-                target="_blank"
-                rel="noopener noreferrer"
-                >Personal training</a
-              >
+                >Get Latest Fees<svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></a>
+              <div class="enquiry-chips" aria-label="Ask about a specific option">
+                <a
+                  class="enquiry-chip"
+                  data-membership-intent="a monthly membership"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20monthly%20membership.%20Please%20share%20the%20information."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Monthly</a
+                >
+                <a
+                  class="enquiry-chip"
+                  data-membership-intent="a quarterly membership"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20quarterly%20membership.%20Please%20share%20the%20information."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Quarterly</a
+                >
+                <a
+                  class="enquiry-chip"
+                  data-membership-intent="an annual membership"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20an%20annual%20membership.%20Please%20share%20the%20information."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Annual</a
+                >
+                <a
+                  class="enquiry-chip"
+                  data-membership-intent="a student membership"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20a%20student%20membership.%20Please%20share%20the%20information."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Student</a
+                >
+                <a
+                  class="enquiry-chip"
+                  data-membership-intent="personal training"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20know%20the%20fees%20and%20details%20for%20personal%20training.%20Please%20share%20the%20information."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Personal training</a
+                >
+              </div>
             </div>
+            <figure class="membership-media">
+              <img
+                src="images/ai-membership-600.webp"
+                srcset="images/ai-membership-600.webp 600w, images/ai-membership-1200.webp 1200w"
+                sizes="(min-width: 56rem) 34rem, 92vw"
+                alt="AI-generated illustration of dumbbells on a rack"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>AI-generated illustrative imagery.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -864,21 +917,89 @@
               to progress week by week.
             </p>
           </div>
-          <div class="grid grid--3">
-            <article class="card" data-reveal>
-              <h3>Beginners, guided</h3>
-              <p>
-                Never trained before? Start with the basics and build confidence session by session.
+          <div class="trainer-split" data-reveal>
+            <figure class="trainer-media">
+              <img
+                src="images/trainer-guidance-600.webp"
+                srcset="
+                  images/trainer-guidance-600.webp   600w,
+                  images/trainer-guidance-1200.webp 1200w
+                "
+                sizes="(min-width: 56rem) 34rem, 92vw"
+                alt="Illustrative photo of a trainer guiding a member with a dumbbell"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Illustrative imagery.</figcaption>
+            </figure>
+            <div class="trainer-copy">
+              <ul class="check-list trainer-checklist">
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Learn correct form</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Build confidence</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Train consistently</span>
+                </li>
+              </ul>
+              <p class="mt-2">
+                <a
+                  class="btn btn--volt"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym%21%20I%27d%20like%20to%20ask%20about%20training%20guidance%20and%20personal%20training%20availability."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ask About Training
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
               </p>
-            </article>
-            <article class="card" data-reveal>
-              <h3>Form before ego</h3>
-              <p>Get your lifts checked, load sensibly, and build strength that lasts.</p>
-            </article>
-            <article class="card" data-reveal>
-              <h3>Atmosphere that pulls you back</h3>
-              <p>A motivating floor makes consistency easier — show up, train, repeat.</p>
-            </article>
+            </div>
           </div>
         </div>
       </section>
@@ -890,9 +1011,34 @@
             <p class="eyebrow">Member reviews</p>
             <h2 id="reviews-title">What our <span class="accent">members say</span></h2>
             <p>
-              <strong>5.0 ★ from 43 Google reviews.</strong> Summaries below are paraphrased from
-              the gym's public Google listing — not direct quotations.
+              Summaries below are paraphrased from the gym's public Google listing — not direct
+              quotations.
             </p>
+          </div>
+          <div class="rating-summary" data-reveal>
+            <span class="rating-summary-score" aria-hidden="true">5.0</span>
+            <div class="rating-summary-body">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <p><strong>5.0</strong> · Based on 43 Google reviews</p>
+            </div>
+            <a
+              class="btn btn--ghost"
+              href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read Google Reviews
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
           </div>
           <div class="carousel-controls" data-review-controls data-reveal hidden>
             <button type="button" class="icon-btn" data-review-prev aria-label="Previous reviews">
@@ -916,7 +1062,7 @@
               </blockquote>
               <div class="review-meta">
                 <span class="avatar" aria-hidden="true">M</span>
-                <div><b>Manu</b><span>Paraphrased Google review</span></div>
+                <div><b>Manu</b></div>
               </div>
             </article>
             <article class="card review-card" data-reveal>
@@ -927,7 +1073,7 @@
               </blockquote>
               <div class="review-meta">
                 <span class="avatar" aria-hidden="true">H</span>
-                <div><b>Honey</b><span>Paraphrased Google review</span></div>
+                <div><b>Honey</b></div>
               </div>
             </article>
             <article class="card review-card" data-reveal>
@@ -937,7 +1083,7 @@
               </blockquote>
               <div class="review-meta">
                 <span class="avatar" aria-hidden="true">G</span>
-                <div><b>Govardhan</b><span>Paraphrased Google review</span></div>
+                <div><b>Govardhan</b></div>
               </div>
             </article>
           </div>
@@ -947,7 +1093,7 @@
               href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
               target="_blank"
               rel="noopener noreferrer"
-              >Read all 43 reviews on Google Maps →</a
+              >Read Google Reviews on Google Maps →</a
             >
           </p>
         </div>
@@ -979,10 +1125,13 @@
                   </svg>
                   <div>
                     <b>Address</b>
-                    <span
-                      >3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram,
-                      Chinamiram Rural, Andhra Pradesh 534204</span
-                    >
+                    <span class="address-lines">
+                      <span>3rd Floor, Chanti Raju Plaza</span>
+                      <span>Near SRKR Engineering College</span>
+                      <span>Chinnamiram, Bhimavaram</span>
+                      <span>Andhra Pradesh – 534204</span>
+                      <span class="address-plus">Plus code: GFVV+4R Chinamiram Rural</span>
+                    </span>
                   </div>
                 </div>
                 <div class="info-row">
@@ -1022,10 +1171,6 @@
                   <div>
                     <b>Call / WhatsApp</b>
                     <a href="tel:+919848884752">+91 98488 84752</a>
-                    <span
-                      >Landmark: near SRKR Engineering College · Plus code GFVV+4R Chinamiram Rural,
-                      Andhra Pradesh</span
-                    >
                   </div>
                 </div>
               </div>
@@ -1090,26 +1235,38 @@
             </div>
             <div class="map-frame" data-map-frame data-reveal>
               <div class="map-facade">
-                <p>
-                  <strong>WILDHUB Gym</strong><br />
-                  3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram, Andhra
-                  Pradesh 534204
+                <span class="map-pin" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+                    />
+                  </svg>
+                </span>
+                <p class="map-facade-name"><strong>WILDHUB Gym</strong></p>
+                <p class="address-lines map-facade-address">
+                  <span>3rd Floor, Chanti Raju Plaza</span>
+                  <span>Near SRKR Engineering College</span>
+                  <span>Chinnamiram, Bhimavaram</span>
+                  <span>Andhra Pradesh – 534204</span>
                 </p>
-                <button class="btn btn--volt" type="button" data-map-load>Load Google Map</button>
-                <p>
+                <div class="map-facade-actions">
+                  <button class="btn btn--volt" type="button" data-map-load>Load Google Map</button>
+                  <a
+                    class="btn btn--ghost"
+                    href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Get Directions</a
+                  >
+                </div>
+                <p class="map-facade-note">
                   The map loads from Google only when you tap — until then no Google cookies are set
-                  by this page. Directions work without it via “Open in Google Maps”.
+                  by this page.
                 </p>
                 <noscript>
                   <p>
-                    JavaScript is off, so the embedded map cannot load here. Use
-                    <a
-                      href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Open in Google Maps</a
-                    >
-                    for directions.
+                    JavaScript is off, so the embedded map cannot load here. Use Get Directions for
+                    directions.
                   </p>
                 </noscript>
               </div>
@@ -1235,7 +1392,16 @@
                     <p class="field-error" id="error-calc-goal" data-error-for="goal" hidden></p>
                   </div>
                 </div>
-                <button class="btn btn--volt" type="submit">Calculate My Numbers</button>
+                <div class="calc-actions">
+                  <button class="btn btn--volt" type="submit">Calculate My Numbers</button>
+                  <button class="btn btn--ghost" type="button" data-calc-reset>Reset</button>
+                </div>
+                <p class="form-note calc-formula">
+                  How it is calculated: BMI = weight (kg) ÷ height (m)². BMR uses the Mifflin–St
+                  Jeor equation — men: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5; women:
+                  10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161. Maintenance calories
+                  estimate BMR × your activity level. All results are estimates only.
+                </p>
                 <p
                   class="visually-hidden"
                   role="status"
@@ -1504,9 +1670,9 @@
                   <p class="field-error" id="error-visitSlot" data-error-for="visitSlot" hidden></p>
                 </div>
               </div>
-              <div class="field">
+              <div class="field" data-preferred-time-field>
                 <label for="field-time"
-                  >Preferred workout time <span class="text-muted">(required)</span></label
+                  >Preferred workout time <span class="text-muted">(optional)</span></label
                 >
                 <select
                   id="field-time"
@@ -1528,6 +1694,19 @@
                   hidden
                 ></p>
               </div>
+              <div class="field" data-goal-field hidden>
+                <label for="field-goal"
+                  >Fitness goal <span class="text-muted">(optional)</span></label
+                >
+                <select id="field-goal" name="goal">
+                  <option value="">Choose…</option>
+                  <option>Strength</option>
+                  <option>Muscle building</option>
+                  <option>Fat loss</option>
+                  <option>General fitness</option>
+                </select>
+                <p class="field-error" id="error-goal" data-error-for="goal" hidden></p>
+              </div>
               <div class="field">
                 <label for="field-message"
                   >Message <span class="text-muted">(optional)</span></label
@@ -1541,7 +1720,10 @@
                 ></textarea>
                 <p class="field-error" id="error-message" data-error-for="message" hidden></p>
               </div>
-              <button class="btn btn--whatsapp" type="submit">Continue on WhatsApp ↗</button>
+              <button class="btn btn--whatsapp" type="submit" data-combined-submit>
+                <span data-submit-label>Continue on WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </button>
               <p class="form-status" data-form-status role="status" aria-live="polite"></p>
               <p class="form-note">
                 This form only prepares a WhatsApp message on your device — nothing is submitted or
@@ -1644,9 +1826,12 @@
           <div>
             <h3>Contact</h3>
             <ul>
-              <li>
-                3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram, Andhra
-                Pradesh 534204
+              <li class="address-lines">
+                <span>3rd Floor, Chanti Raju Plaza</span>
+                <span>Near SRKR Engineering College</span>
+                <span>Chinnamiram, Bhimavaram</span>
+                <span>Andhra Pradesh – 534204</span>
+                <span class="address-plus">Plus code: GFVV+4R Chinamiram Rural</span>
               </li>
               <li><a href="tel:+919848884752">+91 98488 84752</a></li>
               <li>Mon–Sat 5 AM–9 PM · Sun 6–10 AM</li>
@@ -1674,8 +1859,8 @@
           <p>© <span data-year>2026</span> WILDHUB Gym. All rights reserved.</p>
           <p>
             Gym facts (address, hours, phone, rating) are from the gym's public Google listing.
-            Training photos on this page are illustrative stock images (Pexels, self-hosted) — see
-            real photos of the gym on
+            Imagery on this page is AI-generated or illustrative stock (Pexels, self-hosted) — see
+            original photographs of the gym on
             <a
               href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
               target="_blank"
@@ -1696,7 +1881,7 @@
 
     <!-- Mobile sticky action bar -->
     <nav class="action-bar" aria-label="Quick actions">
-      <a href="tel:+919848884752">
+      <a href="tel:+919848884752" aria-label="Call WILDHUB Gym">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -1717,18 +1902,20 @@
         href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees."
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chat with WILDHUB Gym on WhatsApp"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path
             d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
           />
         </svg>
-        WhatsApp
+        Chat
       </a>
       <a
         href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Get directions to WILDHUB Gym"
       >
         <svg
           viewBox="0 0 24 24"
