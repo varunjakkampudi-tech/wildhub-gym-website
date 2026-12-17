@@ -44,12 +44,44 @@ export function dayIndexForIsoDate(iso: string): number | null {
 }
 
 /**
+ * Slots actually offerable on a date: within that day's opening hours
+ * (start ≥ opening, ≥30 min before close — so Sunday is morning-only)
+ * and, for today, not already elapsed in gym-local time.
+ * `nowMinutes` is gym-local minutes-from-midnight, injected for testing;
+ * pass null/undefined to skip the elapsed check (future dates).
+ */
+export function slotsForDate(
+  isoDate: string,
+  todayIso: string,
+  nowMinutes?: number | null,
+): readonly number[] {
+  const dayIndex = dayIndexForIsoDate(isoDate);
+  if (dayIndex === null || isoDate < todayIso) return [];
+  const hours = WEEK_HOURS.find((d) => d.day === dayIndex);
+  if (!hours) return [];
+  return VISIT_SLOTS.filter(
+    (slot) =>
+      slot >= hours.openMinutes &&
+      slot <= hours.closeMinutes - 30 &&
+      (isoDate !== todayIso ||
+        nowMinutes === null ||
+        nowMinutes === undefined ||
+        slot > nowMinutes),
+  );
+}
+
+/**
  * Validate a visit request against verified opening hours.
  * `todayIso` is the gym-local (IST) date, injected for testing.
+ * `nowMinutes` (gym-local) rejects today's already-elapsed slots.
  * A visit must start at/after opening and at least 30 minutes
  * before closing, so Sunday visits are morning-only (6–9:30 AM).
  */
-export function validateVisit(input: VisitInput, todayIso: string): VisitErrors {
+export function validateVisit(
+  input: VisitInput,
+  todayIso: string,
+  nowMinutes?: number | null,
+): VisitErrors {
   const errors: VisitErrors = {};
 
   const name = input.name.trim();
@@ -70,7 +102,14 @@ export function validateVisit(input: VisitInput, todayIso: string): VisitErrors 
     const hours = WEEK_HOURS.find((d) => d.day === dayIndex);
     if (hours) {
       const latestStart = hours.closeMinutes - 30;
-      if (input.slotMinutes < hours.openMinutes || input.slotMinutes > latestStart) {
+      if (
+        input.date === todayIso &&
+        nowMinutes !== null &&
+        nowMinutes !== undefined &&
+        input.slotMinutes <= nowMinutes
+      ) {
+        errors.slot = 'That time has already passed today. Please pick a later slot.';
+      } else if (input.slotMinutes < hours.openMinutes || input.slotMinutes > latestStart) {
         errors.slot =
           dayIndex === 0
             ? 'Sunday visits are morning-only (6:00–10:00 AM). Please pick a morning slot.'
@@ -82,6 +121,18 @@ export function validateVisit(input: VisitInput, todayIso: string): VisitErrors 
   if (input.goal.trim().length === 0) errors.goal = 'Please choose your goal.';
 
   return errors;
+}
+
+/** Gym-local (IST) minutes-from-midnight for an instant. */
+export function nowMinutesInGymTimeZone(now: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return (get('hour') % 24) * 60 + get('minute');
 }
 
 /** Gym-local (IST) ISO date for an instant. */

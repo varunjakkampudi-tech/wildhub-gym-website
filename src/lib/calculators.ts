@@ -9,8 +9,10 @@
  * - Goal target = TDEE ∓ 500 kcal, never below BMR for fat loss
  *   (a conservative floor so the tool never suggests crash dieting).
  *
- * These are population estimates, not medical advice — the UI shows
- * a disclaimer and routes personal guidance to the gym/trainers.
+ * Adults only (18–100): BMI categories and calorie targets here are
+ * adult population estimates, not medical advice, and must never be
+ * presented to minors. The UI states this and routes personal
+ * guidance to the gym/trainers or a qualified professional.
  */
 
 export type Sex = 'male' | 'female';
@@ -49,7 +51,7 @@ export interface CalculatorResult {
 }
 
 const LIMITS = {
-  age: { min: 10, max: 100, label: 'age between 10 and 100' },
+  age: { min: 18, max: 100, label: 'age between 18 and 100' },
   heightCm: { min: 100, max: 250, label: 'height between 100 and 250 cm' },
   weightKg: { min: 25, max: 400, label: 'weight between 25 and 400 kg' },
 } as const;
@@ -62,7 +64,10 @@ export function validateCalculatorInput(input: CalculatorInput): CalculatorError
     const { min, max, label } = LIMITS[key];
     if (!Number.isFinite(value)) errors[key] = `Please enter your ${label}.`;
     else if (value < min || value > max)
-      errors[key] = `Please enter ${key === 'age' ? 'an' : 'a'} ${label}.`;
+      errors[key] =
+        key === 'age'
+          ? 'This calculator is for adults aged 18–100. Please enter an age in that range.'
+          : `Please enter a ${label}.`;
   }
   if (!(input.activity in ACTIVITY_MULTIPLIERS))
     errors.activity = 'Please choose your activity level.';

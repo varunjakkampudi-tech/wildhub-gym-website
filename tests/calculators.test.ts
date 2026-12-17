@@ -27,9 +27,8 @@ describe('validateCalculatorInput', () => {
   });
 
   it('rejects out-of-range and non-numeric measurements', () => {
-    expect(validateCalculatorInput({ ...base, age: 9 }).age).toBe(
-      'Please enter an age between 10 and 100.',
-    );
+    expect(validateCalculatorInput({ ...base, age: 17 }).age).toContain('adults aged 18–100');
+    expect(validateCalculatorInput({ ...base, age: 10 }).age).toContain('adults aged 18–100');
     expect(validateCalculatorInput({ ...base, age: 101 }).age).toBeTruthy();
     expect(validateCalculatorInput({ ...base, heightCm: 99 }).heightCm).toBeTruthy();
     expect(validateCalculatorInput({ ...base, heightCm: 251 }).heightCm).toBeTruthy();
@@ -38,7 +37,7 @@ describe('validateCalculatorInput', () => {
   });
 
   it('accepts boundary values', () => {
-    expect(validateCalculatorInput({ ...base, age: 10, heightCm: 100, weightKg: 25 })).toEqual({});
+    expect(validateCalculatorInput({ ...base, age: 18, heightCm: 100, weightKg: 25 })).toEqual({});
     expect(validateCalculatorInput({ ...base, age: 100, heightCm: 250, weightKg: 400 })).toEqual(
       {},
     );

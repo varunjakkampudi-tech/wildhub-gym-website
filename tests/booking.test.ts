@@ -1,6 +1,8 @@
 import {
   dayIndexForIsoDate,
   formatVisitDate,
+  nowMinutesInGymTimeZone,
+  slotsForDate,
   validateVisit,
   VISIT_SLOTS,
   type VisitInput,
@@ -61,6 +63,29 @@ describe('validateVisit', () => {
     expect(validateVisit({ ...base, name: ' ' }, TODAY).name).toBeTruthy();
     expect(validateVisit({ ...base, name: 'Varun123' }, TODAY).name).toBeTruthy();
     expect(validateVisit({ ...base, goal: '' }, TODAY).goal).toBeTruthy();
+  });
+
+  it('rejects elapsed slots today but allows later ones (IST)', () => {
+    const now = 17 * 60 + 30; // 5:30 PM gym-local
+    expect(
+      validateVisit({ ...base, date: TODAY, slotMinutes: 17 * 60 }, TODAY, now).slot,
+    ).toContain('already passed');
+    expect(validateVisit({ ...base, date: TODAY, slotMinutes: 18 * 60 }, TODAY, now)).toEqual({});
+    // Same clock time on a future date is fine.
+    expect(validateVisit({ ...base, slotMinutes: 17 * 60 }, TODAY, now)).toEqual({});
+  });
+
+  it('slotsForDate: Sunday morning-only, today excludes elapsed, past empty', () => {
+    expect(slotsForDate('2026-12-20', TODAY)).toEqual([360, 420, 480, 540]);
+    expect(slotsForDate(TODAY, TODAY, 17 * 60 + 30)).toEqual([1080, 1140, 1200]);
+    expect(slotsForDate('2026-12-16', TODAY)).toEqual([]);
+    expect(slotsForDate('not-a-date', TODAY)).toEqual([]);
+    expect(slotsForDate('2026-12-21', TODAY)).toHaveLength(16);
+  });
+
+  it('nowMinutesInGymTimeZone converts UTC to IST', () => {
+    // 2026-12-17T12:00:00Z = 17:30 IST.
+    expect(nowMinutesInGymTimeZone(new Date('2026-12-17T12:00:00Z'))).toBe(17 * 60 + 30);
   });
 
   it('offers hourly slots from 5 AM to 8 PM', () => {

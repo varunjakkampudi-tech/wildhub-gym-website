@@ -3,6 +3,47 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [3.1.0] — 2026-12-17
+
+Bro (ChatGPT) P0/P1 hardening. Each claim validated in code first;
+WH-10 (hamburger missing) was invalid — full disposition in
+docs/PRODUCTION_CHECKLIST.md §12.
+
+### Fixed
+
+- Calculator safety: adults 18–100 only (validation, label, help text,
+  disclaimer); results never auto-shared — exact WhatsApp message
+  previewed, sent only on explicit tap.
+- No-JS form privacy: enquiry/visit/calculator forms ship hidden and are
+  revealed by JS, so they can never native-GET submit personal data;
+  `<noscript>` WhatsApp/call fallback for each.
+- Book-a-visit: today's elapsed slots rejected (IST), slot options
+  filtered per date (Sunday morning-only in the selector too).
+- Membership authenticity: cards/comparison reframed as enquiry
+  questions; no implied confirmed plans, benefits or flexibility.
+- Privacy accuracy: "no cookies" claim replaced with a truthful notice
+  (no first-party cookies/analytics; Pexels/fonts/Map may set cookies);
+  Google Map is now click-to-load.
+- Structured data: `aggregateRating` removed (self-serving markup);
+  visible 5.0/43 rating unchanged; FAQ schema kept accurate.
+- Motion: infinite pulse/sweep/Ken Burns, card tilt and parallax
+  removed; reveal is transform-only so content is never blank.
+- Floating WhatsApp: smaller, appears only after the hero, not
+  focusable while hidden.
+- "Trainers" renamed "Training Guidance" until real profiles exist.
+- About image deduped to a non-gallery stock ID; compact hours summary
+  with today highlight and full table in `<details>`.
+- Hero top padding trimmed so CTAs stay visible at 1280×720.
+
+### Added
+
+- docs/ASSETS.md (asset/licence inventory), docs/RUNBOOK.md
+  (deploy/rollback/fact-update procedures).
+- Validator guards: no aggregateRating, no inaccurate cookie claim, no
+  auto-embedded map, forms hidden-until-JS, calculator 18+.
+- CI Lighthouse thresholds raised: Performance ≥0.95, SEO 1.0
+  (Best Practices ≥0.75 documented platform limit). 55 unit tests.
+
 ## [3.0.0] — 2026-12-17
 
 Reference-design redesign: header, hero and feature strip rebuilt to match

@@ -19,6 +19,7 @@ const FIELD_IDS = ['name', 'goal', 'preferredTime', 'message'] as const;
 export function initEnquiryForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]');
   if (!form) return;
+  form.hidden = false; // ships hidden: no native-GET submit without JS
   const status = form.querySelector<HTMLElement>('[data-form-status]');
 
   const showErrors = (errors: EnquiryErrors): void => {

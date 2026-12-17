@@ -53,7 +53,7 @@ const REQUIRED = [
   'data-visit-form',
   'Strength · Discipline · Transformation',
   'See Real Gym Photos on Google Maps',
-  'Fees confirmed on WhatsApp',
+  'Confirmed by the gym on WhatsApp',
   'not medical advice',
   'Pexels', // illustrative-image credit
   // v3 reference-design composition
@@ -65,6 +65,12 @@ const REQUIRED = [
   'Guided Training',
   'data-dropdown-toggle',
   '4164507', // verified battle-ropes hero photo
+  // v3.1 hardening guards
+  'For adults 18+',
+  'data-map-load', // click-to-load map facade (no iframe until tapped)
+  'no first-party cookies', // accurate privacy notice
+  'Training Guidance',
+  'Ask about monthly membership',
 ];
 for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);
@@ -84,6 +90,9 @@ const FORBIDDEN = [
   /before.?and.?after/i,
   /instagram\.com/i,
   /4\.8\s*(?:★|star|Google)/i, // reference mockup rating is wrong; verified is 5.0/43
+  /aggregateRating/, // self-serving review markup removed (visible rating stays)
+  /uses no cookies|no cookies or trackers/i, // inaccurate: Pexels sets a cookie
+  /<iframe[^>]+google\.com\/maps/i, // map must stay click-to-load, never auto-embedded
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
@@ -99,8 +108,7 @@ if (ldMatch) {
     const club = graph.find((n) => n['@type'] === 'HealthClub');
     check(Boolean(club), 'JSON-LD HealthClub node missing');
     check(club?.telephone === '+919848884752', 'JSON-LD telephone mismatch');
-    check(club?.aggregateRating?.reviewCount === '43', 'JSON-LD reviewCount mismatch');
-    check(club?.aggregateRating?.ratingValue === '5.0', 'JSON-LD ratingValue mismatch');
+    check(!('aggregateRating' in club), 'JSON-LD must not carry aggregateRating');
     check(club?.geo?.latitude === 16.542769, 'JSON-LD geo latitude mismatch');
     const sunday = club?.openingHoursSpecification?.find((s) => s.dayOfWeek === 'Sunday');
     check(sunday?.closes === '10:00', 'JSON-LD Sunday close must be 10:00');
@@ -134,6 +142,19 @@ for (const file of [
 ]) {
   check(existsSync(join(dist, file)), `dist/${file} missing`);
 }
+
+// No-JS form privacy: every form ships hidden (JS reveals it) so it can
+// never native-GET submit personal data into the URL, and each is
+// followed by a <noscript> direct-contact fallback.
+for (const attr of ['data-calculator-form', 'data-visit-form', 'data-enquiry-form']) {
+  const formTag = html.match(new RegExp(`<form[^>]*${attr}[^>]*>`))?.[0] ?? '';
+  check(formTag.includes('hidden'), `${attr} must ship hidden (no-JS GET-submit guard)`);
+}
+check(
+  (html.match(/<noscript>/g) ?? []).length >= 3,
+  'noscript direct-contact fallbacks missing for forms',
+);
+check(html.includes('min="18"'), 'calculator age input must enforce adults 18+');
 
 report();
 

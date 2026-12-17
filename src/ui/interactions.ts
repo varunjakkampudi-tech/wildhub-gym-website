@@ -153,18 +153,43 @@ export function initReviewCarousel(): void {
   update();
 }
 
-/** Subtle card tilt — fine pointers only, never for reduced motion. */
-export function initCardTilt(): void {
-  if (reducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
-    card.addEventListener('pointermove', (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
-    });
+/**
+ * Floating WhatsApp pill (desktop): appears only after scrolling past
+ * the hero so it never covers hero/card content on arrival. Hidden
+ * state uses visibility + tabindex management via the `hidden`
+ * attribute pattern in CSS class `.is-visible`; when hidden it is not
+ * focusable (inert-like behaviour via visibility:hidden).
+ */
+export function initWhatsAppFloat(): void {
+  const float = document.querySelector<HTMLAnchorElement>('[data-wa-float]');
+  if (!float) return;
+  const update = (): void => {
+    const show = window.scrollY > window.innerHeight * 0.85;
+    float.classList.toggle('is-visible', show);
+    float.tabIndex = show ? 0 : -1;
+    float.setAttribute('aria-hidden', String(!show));
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+}
+
+/**
+ * Click-to-load Google Map facade: no third-party iframe (and its
+ * cookies) loads until the visitor explicitly asks for the map.
+ * Address + directions links are plain HTML and work without JS.
+ */
+export function initMapFacade(): void {
+  const button = document.querySelector<HTMLButtonElement>('[data-map-load]');
+  const frame = document.querySelector<HTMLElement>('[data-map-frame]');
+  if (!button || !frame) return;
+  button.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.title = 'Map showing WILDHUB Gym location in Chinnamiram, Bhimavaram';
+    iframe.src = 'https://www.google.com/maps?q=16.542769,81.494507&z=16&output=embed';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
   });
 }

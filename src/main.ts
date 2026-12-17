@@ -1,13 +1,14 @@
 import './styles/main.css';
 import { initDropdown, initNav } from './ui/nav';
-import { initParallax, initReveal } from './ui/reveal';
+import { initReveal } from './ui/reveal';
 import { initOpenStatus } from './ui/openStatus';
 import { initEnquiryForm, initMembershipLinks } from './ui/enquiryForm';
 import {
-  initCardTilt,
   initGallery,
+  initMapFacade,
   initReviewCarousel,
   initTrainingFilter,
+  initWhatsAppFloat,
 } from './ui/interactions';
 import { initCalculator, initVisitForm } from './ui/tools';
 
@@ -21,11 +22,11 @@ function boot(): void {
   initDropdown();
   initOpenStatus();
   initReveal();
-  initParallax();
   initTrainingFilter();
   initGallery();
   initReviewCarousel();
-  initCardTilt();
+  initWhatsAppFloat();
+  initMapFacade();
   initMembershipLinks();
   initCalculator();
   initVisitForm();

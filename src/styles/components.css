@@ -149,7 +149,6 @@
 
   .pill[data-open-status].is-open::before {
     background: var(--whatsapp);
-    animation: pulse-dot 2s infinite;
   }
 
   .pill[data-open-status].is-closed::before {
@@ -462,6 +461,29 @@
     overflow: hidden;
   }
 
+  .hours-summary {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .hours-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    font-weight: 700;
+  }
+  .hours-summary-row span:last-child {
+    color: var(--volt);
+    white-space: nowrap;
+  }
+  .hours-details summary {
+    cursor: pointer;
+    font-weight: 800;
+    padding-block: 0.6rem;
+  }
   .hours-table caption {
     text-align: left;
     font-weight: 800;
@@ -510,6 +532,23 @@
     border: 0;
     display: block;
     filter: grayscale(0.35) contrast(1.05);
+  }
+  .map-facade {
+    min-height: 22rem;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+    background:
+      radial-gradient(24rem 14rem at 50% 30%, rgb(198 255 0 / 0.1), transparent 65%),
+      var(--bg-raised);
+  }
+  .map-facade p {
+    color: var(--muted);
+    max-width: 26rem;
   }
 
   .info-rows {
@@ -637,6 +676,11 @@
     border-color: var(--danger);
   }
 
+  .field-help {
+    color: var(--muted);
+    font-size: var(--step--1);
+    margin-top: 0.35rem;
+  }
   .field-error {
     color: var(--danger);
     font-size: var(--step--1);
@@ -696,15 +740,29 @@
     z-index: 55;
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
     background: var(--whatsapp);
     color: #062b16;
     font-weight: 800;
+    font-size: 0.92rem;
     text-decoration: none;
-    padding: 0.85rem 1.25rem 0.85rem 1rem;
+    padding: 0.65rem 1.05rem 0.65rem 0.85rem;
     border-radius: 999px;
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
-    transition: transform 0.25s var(--ease-out);
+    /* Hidden until scrolled past the hero (JS toggles .is-visible);
+       visibility:hidden also removes it from keyboard focus. */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.3s var(--ease-out),
+      visibility 0.3s;
+  }
+  .wa-float.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   .wa-float:hover {
@@ -714,16 +772,6 @@
   .wa-float svg {
     width: 1.7rem;
     height: 1.7rem;
-  }
-
-  .wa-float::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border: 2px solid rgb(37 211 102 / 0.7);
-    animation: pulse-ring 2.4s infinite;
-    pointer-events: none;
   }
 
   /* Below 56rem the sticky action bar already carries WhatsApp —
@@ -781,33 +829,6 @@
     .action-bar {
       display: none;
     }
-  }
-
-  /* ---------- Hero motion ---------- */
-  .hero-media img {
-    animation: kenburns 24s ease-in-out infinite alternate;
-  }
-  .hero-sweep {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      transparent 40%,
-      rgb(198 255 0 / 0.09) 50%,
-      transparent 60%
-    );
-    background-size: 250% 100%;
-    animation: light-sweep 9s ease-in-out infinite;
-  }
-  .hero-kicker {
-    font-weight: 800;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--volt);
-    font-size: var(--step--1);
-    margin-top: 1.2rem;
   }
 
   /* Button shine */
@@ -1279,7 +1300,6 @@
   }
   .open-pill.is-open .open-dot {
     background: var(--whatsapp);
-    animation: pulse-dot 2s infinite;
   }
   .open-pill.is-closed {
     border-color: var(--danger);
@@ -1350,7 +1370,7 @@
   }
   .hero {
     align-items: center;
-    padding-block: calc(var(--header-h) + 2.5rem) clamp(3rem, 7vw, 5rem);
+    padding-block: calc(var(--header-h) + 1.5rem) clamp(2.5rem, 6vw, 4rem);
   }
   .hero-media img {
     object-position: 76% 14%;
@@ -1551,5 +1571,24 @@
   .card:hover,
   .plan-card:hover {
     border-color: var(--line-strong);
+  }
+
+  /* 320px: brand + hamburger must fit without crowding (components
+     layer wins over layout, so the small-screen shrink lives here). */
+  @media (max-width: 30rem) {
+    .brand-mark {
+      width: 2.3rem;
+      height: 2.3rem;
+    }
+    .brand-mark svg {
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+    .brand-text small {
+      letter-spacing: 0.18em;
+    }
+    .header-inner {
+      gap: 0.5rem;
+    }
   }
 }

@@ -43,6 +43,16 @@ all text pairs computed at WCAG AA or better (see `src/styles/tokens.css`).
 Custom claw-W logo mark in nav, footer and favicon; WILDHUB / Fitness Club ·
 Chinnamiram lockup.
 
+## What's new in v3.1
+
+Bro-review hardening: calculator adults-18+ gate with share preview, no-JS
+form privacy (hidden-until-JS + noscript contact), elapsed-slot rejection,
+membership reframed as enquiry questions, accurate privacy notice +
+click-to-load map, schema aggregateRating removed, all infinite motion
+removed, floating WhatsApp after-hero only, "Training Guidance" rename,
+compact hours, [asset inventory](docs/ASSETS.md),
+[runbook](docs/RUNBOOK.md), raised CI thresholds.
+
 ## What's new in v3
 
 Reference-design redesign (2026-12-17): black header with Training dropdown,
@@ -67,7 +77,7 @@ business-content authenticity are scored separately there.
 
 - **Live Open Now / Closed pill** — computed in `Asia/Kolkata` regardless of visitor
   timezone, refreshed every minute; today's row highlighted in the hours table.
-- **WhatsApp everywhere** — floating chat button with pulse ring, membership cards with
+- **WhatsApp everywhere** — floating chat button (appears after the hero), membership cards with
   intent-specific prefilled messages, mobile sticky Call / WhatsApp / Directions bar.
 - **Enquiry builder** — validated form (name, goal, preferred time) that composes a
   ready-to-send WhatsApp message. Nothing is stored or submitted by the site.
@@ -83,7 +93,7 @@ business-content authenticity are scored separately there.
 - **Accessibility** — semantic landmarks, skip link, focus-visible rings, aria labels,
   inline form errors with `aria-describedby`, AA-checked colour pairs.
 - **Security/privacy** — strict CSP meta (self + fonts + Pexels + Maps embed),
-  `rel="noopener noreferrer"`, no cookies, no trackers, no secrets.
+  `rel="noopener noreferrer"`, no first-party cookies/analytics (third-party photo/font/map cookies disclosed in footer), no secrets.
 - **Fact discipline** — prices/trainers/classes are _not_ invented; unverified items
   route to WhatsApp. A post-build validator fails CI if copy drifts from verified
   facts. See [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
@@ -95,7 +105,7 @@ business-content authenticity are scored separately there.
 | Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                   |
 | Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)            |
 | UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture           |
-| Tests    | Vitest, 51 tests (open-now, WhatsApp, validation, calculators, booking, filters, config) |
+| Tests    | Vitest, 55 tests (open-now, WhatsApp, validation, calculators, booking, filters, config) |
 | Quality  | ESLint flat config + Prettier + custom content validator                                 |
 | CI/CD    | GitHub Actions: CI quality gate + Pages deploy (`actions/deploy-pages`)                  |
 | Hosting  | GitHub Pages (static, zero server cost)                                                  |
@@ -162,7 +172,7 @@ must never be guessed. The validator catches drift between the two.
 - [ ] Telugu language toggle
 - [x] PNG OG image (1200×630) for WhatsApp/social link previews
 - [x] Lighthouse measured on live site (2026-12-17: mobile 100/100/100/100,
-      desktop 100/100/100/100 — see docs/QUALITY.md); CI budget gate pending
+      desktop 100/100/100/100 — see docs/QUALITY.md); CI Lighthouse gate in place
 - [x] Live screenshots in docs/screenshots/ (desktop, tablet, mobile)
 
 ## License

@@ -13,12 +13,13 @@
     <meta name="robots" content="index, follow" />
     <!--
       Content-Security-Policy: self + Google Fonts + Pexels images +
-      Google Maps embed only. No trackers, no third-party scripts.
+      Google Maps (click-to-load) only. No third-party scripts; see the
+      footer privacy note for third-party cookies (Pexels/fonts/Map).
       (frame-ancestors / report-uri are ignored in meta CSP by design.)
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pexels.com data:; media-src https://videos.pexels.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pexels.com data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me"
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -91,12 +92,6 @@
             },
             "hasMap": "https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic",
             "sameAs": ["https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"],
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "5.0",
-              "reviewCount": "43",
-              "bestRating": "5"
-            },
             "openingHoursSpecification": [
               {
                 "@type": "OpeningHoursSpecification",
@@ -177,7 +172,7 @@
                 "name": "Does the website store my calculator or form data?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. The BMI/calorie calculator and forms run entirely on your device. Nothing is stored or submitted by this website; forms only prepare a WhatsApp message for you to send."
+                  "text": "No. The BMI/calorie calculator (for adults 18+) and forms run entirely on your device. Nothing is stored or submitted by this website; forms only prepare a WhatsApp message for you to send, and calculator results are shared only if you tap the WhatsApp button."
                 }
               }
             ]
@@ -230,7 +225,7 @@
             </button>
             <div class="nav-dropdown-menu" id="training-menu" data-dropdown-menu hidden>
               <a href="#training">Training Zones</a>
-              <a href="#trainers">Trainers</a>
+              <a href="#trainers">Training Guidance</a>
               <a href="#tools">BMI &amp; Calorie Calculators</a>
               <a href="#visit">Book a Visit</a>
             </div>
@@ -312,7 +307,7 @@
           <a href="#gallery">Gallery</a>
           <a href="#membership">Membership</a>
           <a href="#about">About</a>
-          <a href="#trainers">Trainers</a>
+          <a href="#trainers">Training Guidance</a>
           <a href="#tools">Calculators</a>
           <a href="#visit">Book a Visit</a>
           <a href="#faq">FAQ</a>
@@ -326,7 +321,7 @@
       <section class="hero" id="home" aria-labelledby="hero-title">
         <!-- Hero photo/video are decorative: the headline and copy convey the
              content, so the media is aria-hidden with empty alt text. -->
-        <div class="hero-media" data-parallax="0.12" aria-hidden="true">
+        <div class="hero-media" aria-hidden="true">
           <img
             src="https://images.pexels.com/photos/4164507/pexels-photo-4164507.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600"
             srcset="
@@ -343,8 +338,6 @@
           />
         </div>
         <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-sweep" aria-hidden="true"></div>
-        <div class="hero-ghost" data-parallax="-0.06" aria-hidden="true">Wild</div>
 
         <div class="container">
           <p class="hero-eyebrow hero-rise">
@@ -614,13 +607,13 @@
           </div>
           <div class="photo-frame" data-reveal>
             <img
-              src="https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900&h=720&fit=crop"
+              src="https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900&h=720&fit=crop"
               srcset="
-                https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600&h=480&fit=crop 600w,
-                https://images.pexels.com/photos/6389886/pexels-photo-6389886.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900&h=720&fit=crop 600w
+                https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600&h=480&fit=crop 600w,
+                https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900&h=720&fit=crop 900w
               "
               sizes="(min-width: 56rem) 42vw, 92vw"
-              alt="Illustrative photo of a dumbbell rack against a brick wall in a gym"
+              alt="Illustrative photo of dumbbells ready for a workout"
               width="1200"
               height="800"
               loading="lazy"
@@ -677,13 +670,7 @@
           </div>
           <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
           <div class="grid grid--4" data-training-grid>
-            <article
-              class="zone-card"
-              data-training-card
-              data-goals="strength muscle"
-              data-tilt
-              data-reveal
-            >
+            <article class="zone-card" data-training-card data-goals="strength muscle" data-reveal>
               <img
                 src="https://images.pexels.com/photos/29053054/pexels-photo-29053054.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600&h=800&fit=crop"
                 srcset="
@@ -717,7 +704,6 @@
               class="zone-card"
               data-training-card
               data-goals="strength muscle beginner"
-              data-tilt
               data-reveal
             >
               <img
@@ -753,13 +739,7 @@
                 >
               </div>
             </article>
-            <article
-              class="zone-card"
-              data-training-card
-              data-goals="strength muscle"
-              data-tilt
-              data-reveal
-            >
+            <article class="zone-card" data-training-card data-goals="strength muscle" data-reveal>
               <img
                 src="https://images.pexels.com/photos/5327556/pexels-photo-5327556.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600&h=800&fit=crop"
                 srcset="
@@ -796,7 +776,6 @@
               class="zone-card"
               data-training-card
               data-goals="fat-loss beginner"
-              data-tilt
               data-reveal
             >
               <img
@@ -835,7 +814,6 @@
               class="zone-card"
               data-training-card
               data-goals="beginner fat-loss"
-              data-tilt
               data-reveal
             >
               <img
@@ -874,7 +852,6 @@
               class="zone-card"
               data-training-card
               data-goals="beginner strength"
-              data-tilt
               data-reveal
             >
               <img
@@ -909,7 +886,7 @@
                 >
               </div>
             </article>
-            <article class="zone-card" data-training-card data-goals="muscle" data-tilt data-reveal>
+            <article class="zone-card" data-training-card data-goals="muscle" data-reveal>
               <img
                 src="https://images.pexels.com/photos/2475878/pexels-photo-2475878.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=600&h=800&fit=crop"
                 srcset="
@@ -943,7 +920,6 @@
               class="zone-card"
               data-training-card
               data-goals="strength muscle fat-loss beginner"
-              data-tilt
               data-reveal
             >
               <img
@@ -1293,21 +1269,21 @@
             </p>
           </div>
           <div class="grid grid--3">
-            <article class="card" data-tilt data-reveal>
+            <article class="card" data-reveal>
               <h3>Beginners, guided</h3>
               <p>
                 Reviewers call the gym beginner-friendly. Ask the trainers where to start, how to
                 use each station safely, and how to progress week by week.
               </p>
             </article>
-            <article class="card" data-tilt data-reveal>
+            <article class="card" data-reveal>
               <h3>Form before ego</h3>
               <p>
                 Good equipment only works with good technique. Get your lifts checked, load
                 sensibly, and build strength that lasts.
               </p>
             </article>
-            <article class="card" data-tilt data-reveal>
+            <article class="card" data-reveal>
               <h3>Atmosphere that pulls you back</h3>
               <p>
                 Motivating atmosphere is the second most-mentioned review theme (6 mentions) —
@@ -1321,7 +1297,7 @@
               href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20meet%20the%20trainers%20and%20see%20the%20gym.%20When%20can%20I%20visit%3F"
               target="_blank"
               rel="noopener noreferrer"
-              >Meet the Trainers — Ask on WhatsApp</a
+              >Ask About Training Guidance on WhatsApp</a
             >
             <a class="btn btn--ghost" href="#visit">Book a Visit</a>
           </div>
@@ -1419,20 +1395,20 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <p class="eyebrow">Membership</p>
-            <h2 id="membership-title">Pick your plan, <span class="accent">ask the price</span></h2>
+            <h2 id="membership-title">Ask about <span class="accent">membership</span></h2>
             <p>
-              Fees aren't published online, so we won't guess them here. Tap any plan and WhatsApp
-              opens with your enquiry ready — the gym replies with current fees and joining details.
+              Plans and fees aren't published online, so we won't guess them here. These are enquiry
+              options, not confirmed plans: tap one and WhatsApp opens with your question ready —
+              the gym confirms what is actually available, the fees and joining details.
             </p>
           </div>
           <div class="grid grid--3">
             <article class="card plan-card plan-card--featured" data-reveal>
-              <h3>Monthly</h3>
+              <h3>Ask about monthly membership</h3>
               <p class="plan-for">
-                Flexible month-to-month start. Best if you want to try the floor and build the habit
-                first.
+                Ask whether a monthly option is available, what it costs, and what it includes.
               </p>
-              <p class="plan-ask">Fees on WhatsApp →</p>
+              <p class="plan-ask">Confirmed by the gym on WhatsApp →</p>
               <a
                 class="btn btn--whatsapp"
                 data-membership-intent="a monthly membership"
@@ -1443,12 +1419,11 @@
               >
             </article>
             <article class="card plan-card" data-reveal>
-              <h3>Quarterly</h3>
+              <h3>Ask about quarterly membership</h3>
               <p class="plan-for">
-                Three months of consistency — enough time to see real strength and body-composition
-                change.
+                Ask whether a three-month option is available and how its fees compare.
               </p>
-              <p class="plan-ask">Fees on WhatsApp →</p>
+              <p class="plan-ask">Confirmed by the gym on WhatsApp →</p>
               <a
                 class="btn btn--volt"
                 data-membership-intent="a quarterly (3-month) membership"
@@ -1459,12 +1434,11 @@
               >
             </article>
             <article class="card plan-card" data-reveal>
-              <h3>Annual</h3>
+              <h3>Ask about annual membership</h3>
               <p class="plan-for">
-                A full year of training. Ask about the best-value long-term option and what's
-                included.
+                Ask whether an annual option is available, what it costs, and what it includes.
               </p>
-              <p class="plan-ask">Fees on WhatsApp →</p>
+              <p class="plan-ask">Confirmed by the gym on WhatsApp →</p>
               <a
                 class="btn btn--volt"
                 data-membership-intent="an annual membership"
@@ -1475,11 +1449,11 @@
               >
             </article>
             <article class="card plan-card" data-reveal>
-              <h3>Student</h3>
+              <h3>Ask about student membership</h3>
               <p class="plan-for">
                 Studying at SRKR or nearby? Ask if student pricing or timings are available for you.
               </p>
-              <p class="plan-ask">Fees on WhatsApp →</p>
+              <p class="plan-ask">Confirmed by the gym on WhatsApp →</p>
               <a
                 class="btn btn--volt"
                 data-membership-intent="a student membership"
@@ -1490,11 +1464,11 @@
               >
             </article>
             <article class="card plan-card" data-reveal>
-              <h3>Personal Training</h3>
+              <h3>Ask about personal training</h3>
               <p class="plan-for">
                 Want one-to-one coaching, a structured plan or diet guidance? Ask what's available.
               </p>
-              <p class="plan-ask">Details on WhatsApp →</p>
+              <p class="plan-ask">Confirmed by the gym on WhatsApp →</p>
               <a
                 class="btn btn--volt"
                 data-membership-intent="personal training"
@@ -1507,7 +1481,7 @@
             <article class="card plan-card" data-reveal>
               <h3>Not sure yet?</h3>
               <p class="plan-for">
-                Tell us your goal and schedule — the gym will suggest the right starting point.
+                Tell the gym your goal and schedule and ask what they recommend.
               </p>
               <p class="plan-ask">Free to ask →</p>
               <a class="btn btn--ghost" href="#contact">Build My Enquiry</a>
@@ -1515,36 +1489,36 @@
           </div>
 
           <div class="compare-wrap" data-reveal>
-            <h3 class="compare-title">Compare membership options</h3>
+            <h3 class="compare-title">Membership questions to ask</h3>
             <p class="text-muted">
-              Fees are not published online — every option below is confirmed by the gym on
-              WhatsApp. No invented prices, ever.
+              Enquiry options only — plans, durations and fees are confirmed by the gym on WhatsApp,
+              not promised here. Use this table as questions to ask.
             </p>
             <div
               class="table-scroll"
               tabindex="0"
               role="region"
-              aria-label="Membership comparison table, scrollable"
+              aria-label="Membership questions table, scrollable"
             >
               <table class="compare-table">
                 <caption class="visually-hidden">
-                  Membership comparison. Fees confirmed on WhatsApp.
+                  Membership enquiry options. Plans and fees confirmed by the gym on WhatsApp.
                 </caption>
                 <thead>
                   <tr>
-                    <th scope="col">Plan</th>
-                    <th scope="col">Duration</th>
-                    <th scope="col">Best for</th>
-                    <th scope="col">Flexibility</th>
-                    <th scope="col">Fees</th>
+                    <th scope="col">Ask about</th>
+                    <th scope="col">Duration to confirm</th>
+                    <th scope="col">Who might ask</th>
+                    <th scope="col">What to confirm</th>
+                    <th scope="col">Ask on WhatsApp</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">Monthly</th>
-                    <td>1 month</td>
+                    <td>Is a 1-month option offered?</td>
                     <td>Trying the floor, building the habit</td>
-                    <td>Highest — renew month to month</td>
+                    <td>Fees, inclusions, renewal terms</td>
                     <td>
                       <a
                         data-membership-intent="a monthly membership"
@@ -1557,9 +1531,9 @@
                   </tr>
                   <tr>
                     <th scope="row">Quarterly</th>
-                    <td>3 months</td>
-                    <td>Seeing real strength and body-composition change</td>
-                    <td>Balanced commitment</td>
+                    <td>Is a 3-month option offered?</td>
+                    <td>Committing for a season of training</td>
+                    <td>Fees vs monthly, pause/transfer terms</td>
                     <td>
                       <a
                         data-membership-intent="a quarterly (3-month) membership"
@@ -1572,9 +1546,9 @@
                   </tr>
                   <tr>
                     <th scope="row">Annual</th>
-                    <td>12 months</td>
-                    <td>Long-term transformation, best routine</td>
-                    <td>Lowest flexibility, ask about best value</td>
+                    <td>Is a 12-month option offered?</td>
+                    <td>Long-term routine</td>
+                    <td>Total fees, inclusions, pause terms</td>
                     <td>
                       <a
                         data-membership-intent="an annual membership"
@@ -1587,9 +1561,9 @@
                   </tr>
                   <tr>
                     <th scope="row">Student</th>
-                    <td>Ask the gym</td>
+                    <td>Is a student option offered?</td>
                     <td>SRKR and nearby students</td>
-                    <td>Ask about student pricing/timings</td>
+                    <td>Student pricing, timings, ID needed</td>
                     <td>
                       <a
                         data-membership-intent="a student membership"
@@ -1602,9 +1576,9 @@
                   </tr>
                   <tr>
                     <th scope="row">Personal Training</th>
-                    <td>Ask the gym</td>
-                    <td>One-to-one coaching, structured plan, diet guidance questions</td>
-                    <td>Fully personalised — ask availability</td>
+                    <td>Session/block length?</td>
+                    <td>One-to-one coaching questions</td>
+                    <td>Availability, fees, what is included</td>
                     <td>
                       <a
                         data-membership-intent="personal training"
@@ -1631,8 +1605,8 @@
               Know your <span class="accent">starting point</span>
             </h2>
             <p class="lead mt-2">
-              Estimate your BMI and daily calorie needs in seconds — then send the result to WILDHUB
-              on WhatsApp for a training conversation.
+              For adults 18+: estimate your BMI and daily calorie needs in seconds. Results stay on
+              your device unless you choose to share them with WILDHUB on WhatsApp.
             </p>
             <ul class="check-list">
               <li>
@@ -1649,13 +1623,15 @@
               </li>
               <li>
                 <span
-                  ><strong>Next step included</strong> — one tap sends your numbers to the gym for
-                  guidance.</span
+                  ><strong>You control sharing</strong> — results are never auto-sent; the exact
+                  WhatsApp message is previewed before you tap.</span
                 >
               </li>
             </ul>
           </div>
-          <form class="form-card" data-calculator-form novalidate data-reveal>
+          <!-- Ships hidden: without JS it must never native-GET submit personal
+               data into the URL. JS reveals it; <noscript> below offers direct contact. -->
+          <form class="form-card" data-calculator-form novalidate data-reveal hidden>
             <div class="form-grid">
               <div class="field">
                 <label for="calc-sex">Sex <span class="text-muted">(required)</span></label>
@@ -1667,18 +1643,21 @@
                 <p class="field-error" id="error-sex" data-error-for="sex" hidden></p>
               </div>
               <div class="field">
-                <label for="calc-age">Age (years) <span class="text-muted">(required)</span></label>
+                <label for="calc-age"
+                  >Age (years, 18+) <span class="text-muted">(required)</span></label
+                >
                 <input
                   id="calc-age"
                   name="age"
                   type="number"
                   inputmode="numeric"
-                  min="10"
+                  min="18"
                   max="100"
                   placeholder="e.g. 24"
-                  aria-describedby="error-age"
+                  aria-describedby="calc-age-help error-age"
                   aria-required="true"
                 />
+                <p class="field-help" id="calc-age-help">For adults 18+ only.</p>
                 <p class="field-error" id="error-age" data-error-for="age" hidden></p>
               </div>
               <div class="field">
@@ -1770,6 +1749,7 @@
                   <span>Protein</span><b data-result="protein">—</b><small>daily range</small>
                 </div>
               </div>
+              <p class="form-note" data-calculator-preview hidden></p>
               <a
                 class="btn btn--whatsapp"
                 data-calculator-whatsapp
@@ -1781,11 +1761,31 @@
               >
             </div>
             <p class="form-note">
-              Estimates only — not medical advice. BMI does not distinguish muscle from fat. For
-              personal nutrition or health guidance, talk to the trainers and, where needed, a
-              qualified professional.
+              For adults 18+; estimates only, not medical advice. BMI does not distinguish muscle
+              from fat. For personal nutrition or health guidance, talk to the trainers and, where
+              needed, a qualified professional. Under 18? Skip the calculator and ask the gym for
+              age-appropriate guidance.
             </p>
           </form>
+          <noscript>
+            <div class="form-card">
+              <h3>JavaScript is off</h3>
+              <p>
+                This form needs JavaScript so your details are never sent in the page address. You
+                can still reach the gym directly:
+              </p>
+              <p>
+                <a
+                  class="btn btn--whatsapp"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Chat on WhatsApp</a
+                >
+                <a class="btn btn--ghost" href="tel:+919848884752">Call +91 98488 84752</a>
+              </p>
+            </div>
+          </noscript>
         </div>
       </section>
 
@@ -1816,7 +1816,7 @@
               </li>
             </ul>
           </div>
-          <form class="form-card" data-visit-form novalidate data-reveal>
+          <form class="form-card" data-visit-form novalidate data-reveal hidden>
             <div class="field">
               <label for="visit-name">Your name <span class="text-muted">(required)</span></label>
               <input
@@ -1902,6 +1902,25 @@
               only when the gym replies.
             </p>
           </form>
+          <noscript>
+            <div class="form-card">
+              <h3>JavaScript is off</h3>
+              <p>
+                This form needs JavaScript so your details are never sent in the page address. You
+                can still reach the gym directly:
+              </p>
+              <p>
+                <a
+                  class="btn btn--whatsapp"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Chat on WhatsApp</a
+                >
+                <a class="btn btn--ghost" href="tel:+919848884752">Call +91 98488 84752</a>
+              </p>
+            </div>
+          </noscript>
         </div>
       </section>
 
@@ -1922,41 +1941,52 @@
             </p>
           </div>
           <div class="card" data-reveal>
-            <table class="hours-table">
-              <caption>
-                Weekly opening hours (IST)
-              </caption>
-              <tbody>
-                <tr data-day-row="1">
-                  <th scope="row">Monday</th>
-                  <td>5:00 AM – 9:00 PM</td>
-                </tr>
-                <tr data-day-row="2">
-                  <th scope="row">Tuesday</th>
-                  <td>5:00 AM – 9:00 PM</td>
-                </tr>
-                <tr data-day-row="3">
-                  <th scope="row">Wednesday</th>
-                  <td>5:00 AM – 9:00 PM</td>
-                </tr>
-                <tr data-day-row="4">
-                  <th scope="row">Thursday</th>
-                  <td>5:00 AM – 9:00 PM</td>
-                </tr>
-                <tr data-day-row="5">
-                  <th scope="row">Friday</th>
-                  <td>5:00 AM – 9:00 PM</td>
-                </tr>
-                <tr data-day-row="6">
-                  <th scope="row">Saturday</th>
-                  <td>5:00 AM – 9:00 PM</td>
-                </tr>
-                <tr data-day-row="0">
-                  <th scope="row">Sunday</th>
-                  <td>6:00 AM – 10:00 AM</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="hours-summary" aria-label="Opening hours summary">
+              <div class="hours-summary-row">
+                <span>Monday – Saturday</span><span>5:00 AM – 9:00 PM</span>
+              </div>
+              <div class="hours-summary-row">
+                <span>Sunday</span><span>6:00 AM – 10:00 AM</span>
+              </div>
+            </div>
+            <details class="hours-details">
+              <summary>Full weekly hours</summary>
+              <table class="hours-table">
+                <caption>
+                  Weekly opening hours (IST)
+                </caption>
+                <tbody>
+                  <tr data-day-row="1">
+                    <th scope="row">Monday</th>
+                    <td>5:00 AM – 9:00 PM</td>
+                  </tr>
+                  <tr data-day-row="2">
+                    <th scope="row">Tuesday</th>
+                    <td>5:00 AM – 9:00 PM</td>
+                  </tr>
+                  <tr data-day-row="3">
+                    <th scope="row">Wednesday</th>
+                    <td>5:00 AM – 9:00 PM</td>
+                  </tr>
+                  <tr data-day-row="4">
+                    <th scope="row">Thursday</th>
+                    <td>5:00 AM – 9:00 PM</td>
+                  </tr>
+                  <tr data-day-row="5">
+                    <th scope="row">Friday</th>
+                    <td>5:00 AM – 9:00 PM</td>
+                  </tr>
+                  <tr data-day-row="6">
+                    <th scope="row">Saturday</th>
+                    <td>5:00 AM – 9:00 PM</td>
+                  </tr>
+                  <tr data-day-row="0">
+                    <th scope="row">Sunday</th>
+                    <td>6:00 AM – 10:00 AM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
           </div>
         </div>
       </section>
@@ -2060,14 +2090,31 @@
                 <a class="btn btn--ghost" href="tel:+919848884752">Call the Gym</a>
               </div>
             </div>
-            <div class="map-frame" data-reveal>
-              <iframe
-                title="Map showing WILDHUB Gym location in Chinnamiram, Bhimavaram"
-                src="https://www.google.com/maps?q=16.542769,81.494507&z=16&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
+            <div class="map-frame" data-map-frame data-reveal>
+              <div class="map-facade">
+                <p>
+                  <strong>WILDHUB Gym</strong><br />
+                  3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram, Andhra
+                  Pradesh 534204
+                </p>
+                <button class="btn btn--volt" type="button" data-map-load>Load Google Map</button>
+                <p>
+                  The map loads from Google only when you tap — until then no Google cookies are set
+                  by this page. Directions work without it via “Open in Google Maps”.
+                </p>
+                <noscript>
+                  <p>
+                    JavaScript is off, so the embedded map cannot load here. Use
+                    <a
+                      href="https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Open in Google Maps</a
+                    >
+                    for directions.
+                  </p>
+                </noscript>
+              </div>
             </div>
           </div>
         </div>
@@ -2152,9 +2199,10 @@
             <details class="faq-item">
               <summary>Does the website store my calculator or form data?</summary>
               <div class="faq-body">
-                No. The BMI/calorie calculator and forms run entirely on your device. Nothing is
-                stored or submitted by this website; forms only prepare a WhatsApp message for you
-                to send.
+                No. The BMI/calorie calculator (for adults 18+) and forms run entirely on your
+                device. Nothing is stored or submitted by this website; forms only prepare a
+                WhatsApp message for you to send, and calculator results are shared only if you tap
+                the WhatsApp button.
               </div>
             </details>
           </div>
@@ -2211,7 +2259,7 @@
             </ul>
           </div>
 
-          <form class="form-card" data-enquiry-form novalidate data-reveal>
+          <form class="form-card" data-enquiry-form novalidate data-reveal hidden>
             <div class="field">
               <label for="field-name">Your name <span class="text-muted">(required)</span></label>
               <input
@@ -2301,6 +2349,25 @@
               or <a href="tel:+919848884752">call the gym</a>.
             </p>
           </form>
+          <noscript>
+            <div class="form-card">
+              <h3>JavaScript is off</h3>
+              <p>
+                This form needs JavaScript so your details are never sent in the page address. You
+                can still reach the gym directly:
+              </p>
+              <p>
+                <a
+                  class="btn btn--whatsapp"
+                  href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Chat on WhatsApp</a
+                >
+                <a class="btn btn--ghost" href="tel:+919848884752">Call +91 98488 84752</a>
+              </p>
+            </div>
+          </noscript>
         </div>
       </section>
 
@@ -2435,7 +2502,14 @@
               target="_blank"
               rel="noopener noreferrer"
               >Google Maps</a
-            >. This site uses no cookies or trackers.
+            >.
+          </p>
+          <p>
+            Privacy: this site sets no first-party cookies and runs no analytics or trackers, and
+            form/calculator data never leaves your device unless you tap a WhatsApp button (which
+            opens WhatsApp with a message you can review before sending). Photos and fonts load from
+            third parties (Pexels, Google Fonts) and the map from Google when you load it — those
+            services may set their own cookies under their privacy policies.
           </p>
         </div>
       </div>
@@ -2444,6 +2518,9 @@
     <!-- Floating WhatsApp -->
     <a
       class="wa-float"
+      data-wa-float
+      tabindex="-1"
+      aria-hidden="true"
       href="https://wa.me/919848884752?text=Hi%20WILDHUB%20Gym!%20I%27d%20like%20to%20know%20more%20about%20membership%2C%20timings%20and%20fees.%20Please%20share%20the%20details."
       target="_blank"
       rel="noopener noreferrer"

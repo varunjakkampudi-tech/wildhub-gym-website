@@ -24,7 +24,7 @@ no published prices) is the biggest weakness — not technology.
 ### Technical completion — engineering-controllable
 
 Everything in this column is implemented and gated by `npm run check`
-(typecheck, lint, format, 51 unit tests, build, content validator) plus CI.
+(typecheck, lint, format, 55 unit tests, build, content validator) plus CI.
 
 | Item                                         | v2 status                       |
 | -------------------------------------------- | ------------------------------- |
@@ -82,7 +82,7 @@ claim before that would be fabrication.
 
 - [x] TypeScript strict typecheck
 - [x] ESLint + Prettier
-- [x] 51 unit tests (open-now, WhatsApp, validation, calculators, booking,
+- [x] 55 unit tests (open-now, WhatsApp, validation, calculators, booking,
       training filter, config/authenticity guards)
 - [x] Production build; JS bundle within budget
 - [x] Content validator: verified facts present, no invented prices/offers,
@@ -226,8 +226,8 @@ under the sticky header.
 ### Lighthouse CI gate (added 2026-12-17)
 
 `.github/workflows/lighthouse.yml` + `.lighthouserc.json`: desktop preset,
-3 runs, median asserted on every push/PR. Thresholds: Performance ≥0.90,
-Accessibility ≥0.95, SEO ≥0.95, CLS ≤0.1, TBT ≤300ms, plus audit-level
+3 runs, median asserted on every push/PR. Thresholds (raised v3.1): Performance ≥0.95,
+Accessibility ≥0.95, SEO 1.0, CLS ≤0.1, TBT ≤300ms, plus audit-level
 errors for console errors, deprecated APIs, doctype/charset and
 permission-on-start audits.
 
@@ -257,3 +257,20 @@ reference imagery is never covered (also removes a third-party media cookie). Sc
 Lighthouse re-measure), authenticity ~60% (owner inputs), visual pending
 Bro's independent review of the rendered v3. Full checklist:
 docs/PRODUCTION_CHECKLIST.md.
+
+### v3.1 Bro-review hardening (2026-12-17)
+
+Bro reviewed v2; v3 had already fixed header/hero/feature-strip/video/
+badges. Remaining P0/P1 claims were validated in code first: nine valid,
+one invalid (WH-10 hamburger — it exists; 320px fit re-checked in CSS).
+Fixed: calculator adults-18+ gate + share preview (never auto-sent),
+no-JS form privacy (hidden-until-JS + noscript contact), elapsed-slot
+rejection + Sunday slot filtering, membership reframed as enquiry
+questions, accurate privacy notice + click-to-load Map facade,
+aggregateRating removed from schema, all infinite motion removed
+(reveal transform-only), floating WhatsApp after-hero only, "Training
+Guidance" rename, About image dedupe, compact hours summary, asset
+inventory (docs/ASSETS.md), runbook (docs/RUNBOOK.md), CI thresholds
+raised (Perf ≥0.95, SEO 1.0; BP ≥0.75 documented). Full disposition:
+docs/PRODUCTION_CHECKLIST.md §12. Not yet live-verified at writing —
+parent deploys and re-checks; no score change claimed from this pass.

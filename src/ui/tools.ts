@@ -5,7 +5,9 @@ import {
 } from '../lib/calculators';
 import {
   formatVisitDate,
+  nowMinutesInGymTimeZone,
   slotLabel,
+  slotsForDate,
   todayIsoInGymTimeZone,
   validateVisit,
   type VisitErrors,
@@ -61,6 +63,9 @@ const CALC_FIELDS = ['sex', 'age', 'heightCm', 'weightKg', 'activity', 'goal'] a
 export function initCalculator(): void {
   const form = document.querySelector<HTMLFormElement>('[data-calculator-form]');
   if (!form) return;
+  // No-JS privacy: the form ships hidden so it can never native-GET
+  // submit personal data into the URL; JS reveals it on init.
+  form.hidden = false;
   const results = form.querySelector<HTMLElement>('[data-calculator-results]');
   const status = form.querySelector<HTMLElement>('[data-calculator-status]');
   clearErrorsOnEdit(form, status);
@@ -101,10 +106,17 @@ export function initCalculator(): void {
     if (status) {
       status.textContent = `Your results: BMI ${result.bmi.toFixed(1)}, ${result.bmiCategory}. Maintenance ${result.tdee.toLocaleString('en-IN')} kilocalories per day. Goal target ${result.targetCalories.toLocaleString('en-IN')} kilocalories per day. Protein ${result.proteinRange[0]} to ${result.proteinRange[1]} grams per day.`;
     }
+    // Results are never auto-shared: the WhatsApp handoff happens only
+    // if the visitor explicitly taps the CTA, and the exact message is
+    // previewed beside it before they do.
+    const message = `Hi WILDHUB Gym! I used your website calculator — BMI ${result.bmi.toFixed(1)} (${result.bmiCategory}), estimated maintenance ${result.tdee} kcal/day, goal target ${result.targetCalories} kcal/day. Please guide me on training and membership.`;
+    const preview = form.querySelector<HTMLElement>('[data-calculator-preview]');
+    if (preview) {
+      preview.textContent = `Nothing is sent automatically. Only if you tap the button below, WhatsApp opens with this message ready to send: “${message}”`;
+      preview.hidden = false;
+    }
     if (waCta) {
-      waCta.href = whatsappLink(
-        `Hi WILDHUB Gym! I used your website calculator — BMI ${result.bmi.toFixed(1)} (${result.bmiCategory}), estimated maintenance ${result.tdee} kcal/day, goal target ${result.targetCalories} kcal/day. Please guide me on training and membership.`,
-      );
+      waCta.href = whatsappLink(message);
       waCta.hidden = false;
     }
   });
@@ -116,10 +128,32 @@ const VISIT_FIELDS = ['visitName', 'visitDate', 'visitSlot', 'visitGoal'] as con
 export function initVisitForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-visit-form]');
   if (!form) return;
+  form.hidden = false; // ships hidden: no native-GET submit without JS
   const status = form.querySelector<HTMLElement>('[data-visit-status]');
   clearErrorsOnEdit(form, status);
   const dateInput = form.elements.namedItem('visitDate') as HTMLInputElement | null;
+  const slotSelect = form.elements.namedItem('visitSlot') as HTMLSelectElement | null;
   if (dateInput) dateInput.min = todayIsoInGymTimeZone();
+
+  // Offer only slots that exist for the chosen date: Sunday shows
+  // morning slots only, and today's elapsed slots are removed.
+  const refreshSlots = (): void => {
+    if (!dateInput || !slotSelect) return;
+    const allowed = new Set(
+      slotsForDate(dateInput.value, todayIsoInGymTimeZone(), nowMinutesInGymTimeZone()),
+    );
+    let selectedStillValid = false;
+    slotSelect.querySelectorAll<HTMLOptionElement>('option[value]').forEach((option) => {
+      if (option.value === '') return;
+      const ok = allowed.has(Number(option.value));
+      option.hidden = !ok;
+      option.disabled = !ok;
+      if (ok && option.selected) selectedStillValid = true;
+    });
+    if (!selectedStillValid) slotSelect.value = '';
+  };
+  dateInput?.addEventListener('change', refreshSlots);
+  refreshSlots();
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -130,7 +164,11 @@ export function initVisitForm(): void {
       slotMinutes: Number(data.get('visitSlot')),
       goal: String(data.get('visitGoal') ?? ''),
     };
-    const rawErrors: VisitErrors = validateVisit(input, todayIsoInGymTimeZone());
+    const rawErrors: VisitErrors = validateVisit(
+      input,
+      todayIsoInGymTimeZone(),
+      nowMinutesInGymTimeZone(),
+    );
     const errors: Record<string, string | undefined> = {
       visitName: rawErrors.name,
       visitDate: rawErrors.date,
