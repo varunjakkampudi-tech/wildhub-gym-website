@@ -146,10 +146,19 @@ if (ldMatch) {
 // Every local asset referenced by the page must exist in dist
 // (guards the relative-base GitHub Pages strategy).
 for (const [, ref] of html.matchAll(
-  /(?:src|href)="(\.\/[^"]+|assets\/[^"]+|favicon\.svg|manifest\.webmanifest)"/g,
+  /(?:src|href)="(\.\/[^"]+|assets\/[^"]+|images\/[^"]+|favicon\.svg|manifest\.webmanifest)"/g,
 )) {
   const clean = ref.replace(/^\.\//, '').split('?')[0];
   check(existsSync(join(dist, clean)), `referenced asset missing from dist: ${ref}`);
+}
+// srcset candidates too (a missing gallery variant shipped once — never again).
+for (const [, srcset] of html.matchAll(/srcset="([^"]+)"/g)) {
+  for (const candidate of srcset.split(',')) {
+    const ref = candidate.trim().split(/\s+/)[0];
+    if (!ref || /^(?:https?:|data:)/.test(ref)) continue;
+    const clean = ref.replace(/^\.\//, '').split('?')[0];
+    check(existsSync(join(dist, clean)), `srcset asset missing from dist: ${ref}`);
+  }
 }
 
 for (const file of [
