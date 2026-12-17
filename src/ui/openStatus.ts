@@ -13,7 +13,10 @@ export function initOpenStatus(): void {
   const render = (): void => {
     const status = getOpenStatus();
     pills.forEach((pill) => {
-      pill.textContent = status.label;
+      const label = pill.querySelector<HTMLElement>('[data-open-label]');
+      if (label)
+        label.textContent = pill.hasAttribute('data-open-short') ? status.shortLabel : status.label;
+      else pill.textContent = status.label;
       pill.classList.toggle('is-open', status.isOpen);
       pill.classList.toggle('is-closed', !status.isOpen);
     });

@@ -3,6 +3,35 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [3.0.0] — 2026-12-17
+
+Reference-design redesign: header, hero and feature strip rebuilt to match
+the approved premium reference composition, then elevated with live data.
+
+### Changed
+
+- Header: solid black bar, claw-W + WILDHUB/FITNESS CLUB lockup, centre nav
+  (Training dropdown with Zones/Trainers/Calculators/Book a Visit, Gallery,
+  Membership, About, Contact), live Open Now/Closed pill, Google rating
+  block (verified 5.0 from 43 reviews — the reference mockup's 4.8 is wrong
+  and validator-blocked), volt "Enquire on WhatsApp" pill.
+- Hero: letterspaced eyebrow + volt rule, italic condensed headline
+  (Anton + skew, no extra font download), battle-ropes hero photo
+  (Pexels 4164507, illustrative), Start Your Journey / Book a Visit CTAs,
+  Google rating row + "Loved by our members", live status/call/directions
+  meta line. Removed badge pills, stats row, trust bar and marquee clutter.
+- Feature strip: Strength Training / Fitness Support / Guided Training /
+  Goal Focused with volt line icons and dividers (4→2→1 responsive).
+- Buttons squared to reference radius; section headings uppercase;
+  container widened; header height aligned to reference proportions.
+- openNow gains `shortLabel` ("Open Now"/"Closed") for the header pill,
+  with unit test (52 tests total).
+
+### Added
+
+- docs/PRODUCTION_CHECKLIST.md — CareerScope-style checklist with status,
+  acceptance criteria and evidence per item; linked from README/QUALITY.
+
 ## [2.0.0] — 2026-12-17
 
 Premium v2 upgrade after an independent review rated v1 at 78/100

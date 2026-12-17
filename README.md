@@ -43,6 +43,14 @@ all text pairs computed at WCAG AA or better (see `src/styles/tokens.css`).
 Custom claw-W logo mark in nav, footer and favicon; WILDHUB / Fitness Club ·
 Chinnamiram lockup.
 
+## What's new in v3
+
+Reference-design redesign (2026-12-17): black header with Training dropdown,
+live Open Now pill, Google 5.0/43 rating block and Enquire on WhatsApp;
+italic condensed hero with battle-ropes imagery, Start Your Journey /
+Book a Visit CTAs and rating row; four-item feature strip. All v2 features
+retained. Full status tracking: [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md).
+
 ## What's new in v2
 
 Cinematic conditional-video hero with trust bar · custom brand identity ·

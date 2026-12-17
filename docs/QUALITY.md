@@ -242,3 +242,18 @@ the live site measured Best Practices 100 with its audit set. Raising this
 threshold requires self-hosting the stock media and/or a custom domain
 behind a CDN that can set security headers — tracked as future work, not
 hidden. The gate still fails on any regression below these floors.
+
+### v3 reference redesign (2026-12-17)
+
+Header/hero/feature-strip rebuilt to the approved reference composition.
+Matched: header structure, eyebrow+rule, italic headline, dual CTAs,
+rating row, 4-item strip. Exceeded: live Open Now/Closed pill (real hours),
+verified 5.0/43 rating (reference mockup showed a wrong 4.8 — validator now
+blocks it), Training dropdown keeping Calculators/Book a Visit reachable,
+live status/call/directions meta line. Deviated: Anton+skew instead of a
+new italic font (zero extra download); hero athlete is illustrative stock
+(Pexels 4164507) until real photos arrive; conditional hero video removed in v3 so the battle-ropes
+reference imagery is never covered (also removes a third-party media cookie). Scores: technical ~97% (pending v3 live
+Lighthouse re-measure), authenticity ~60% (owner inputs), visual pending
+Bro's independent review of the rendered v3. Full checklist:
+docs/PRODUCTION_CHECKLIST.md.

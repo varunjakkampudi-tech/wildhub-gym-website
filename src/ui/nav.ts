@@ -28,3 +28,32 @@ export function initNav(): void {
     }
   });
 }
+
+/** Accessible Training dropdown: click/Enter/Space toggle, Esc + outside click close. */
+export function initDropdown(): void {
+  const toggle = document.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-dropdown-menu]');
+  if (!toggle || !menu) return;
+  const setOpen = (open: boolean): void => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  };
+  const isOpen = (): boolean => toggle.getAttribute('aria-expanded') === 'true';
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  menu.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !(event.target as HTMLElement).closest('.nav-dropdown')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  toggle.closest('.nav-dropdown')?.addEventListener('focusout', (event) => {
+    const next = (event as FocusEvent).relatedTarget as HTMLElement | null;
+    if (isOpen() && next && !toggle.closest('.nav-dropdown')?.contains(next)) setOpen(false);
+  });
+}

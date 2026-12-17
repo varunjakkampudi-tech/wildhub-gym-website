@@ -80,3 +80,11 @@ describe('getOpenStatus — Sunday (6 AM–10 AM only)', () => {
     expect(s.label).toBe('Closed · opens 6:00 AM tomorrow');
   });
 });
+
+describe('shortLabel (header pill)', () => {
+  it('is "Open Now" while open and "Closed" otherwise', () => {
+    expect(getOpenStatus(ist(17, 10)).shortLabel).toBe('Open Now');
+    expect(getOpenStatus(ist(17, 22)).shortLabel).toBe('Closed');
+    expect(getOpenStatus(ist(20, 15)).shortLabel).toBe('Closed'); // Sunday afternoon
+  });
+});

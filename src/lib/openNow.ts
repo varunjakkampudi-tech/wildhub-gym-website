@@ -7,6 +7,8 @@ export interface OpenStatus {
   readonly today: DayHours;
   /** Human label, e.g. "Open now · closes 9:00 PM" / "Closed · opens 5:00 AM tomorrow". */
   readonly label: string;
+  /** Compact label for the header pill, e.g. "Open Now" / "Closed". */
+  readonly shortLabel: string;
   /** Minutes until the next open/close transition. */
   readonly minutesUntilChange: number;
 }
@@ -83,6 +85,7 @@ export function getOpenStatus(
       todayIndex: dayIndex,
       today,
       label: `Open now · closes ${formatMinutes(today.closeMinutes)}`,
+      shortLabel: 'Open Now',
       minutesUntilChange: today.closeMinutes - minutes,
     };
   }
@@ -93,6 +96,7 @@ export function getOpenStatus(
       todayIndex: dayIndex,
       today,
       label: `Closed · opens ${formatMinutes(today.openMinutes)} today`,
+      shortLabel: 'Closed',
       minutesUntilChange: today.openMinutes - minutes,
     };
   }
@@ -103,6 +107,7 @@ export function getOpenStatus(
     todayIndex: dayIndex,
     today,
     label: `Closed · opens ${formatMinutes(tomorrow.openMinutes)} tomorrow`,
+    shortLabel: 'Closed',
     minutesUntilChange: 1440 - minutes + tomorrow.openMinutes,
   };
 }

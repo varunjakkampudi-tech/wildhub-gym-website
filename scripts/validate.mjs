@@ -46,7 +46,6 @@ const REQUIRED = [
   'data-open-status',
   'data-enquiry-form',
   'og-image.png',
-  'data-hero-video',
   'data-goal-filter',
   'data-gallery-item',
   'data-lightbox',
@@ -57,6 +56,15 @@ const REQUIRED = [
   'Fees confirmed on WhatsApp',
   'not medical advice',
   'Pexels', // illustrative-image credit
+  // v3 reference-design composition
+  'Enquire on WhatsApp',
+  'Start Your Journey',
+  'Book a Visit',
+  'feature-strip',
+  'Strength Training',
+  'Guided Training',
+  'data-dropdown-toggle',
+  '4164507', // verified battle-ropes hero photo
 ];
 for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);
@@ -75,6 +83,7 @@ const FORBIDDEN = [
   /\bguaranteed\b/i,
   /before.?and.?after/i,
   /instagram\.com/i,
+  /4\.8\s*(?:★|star|Google)/i, // reference mockup rating is wrong; verified is 5.0/43
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);

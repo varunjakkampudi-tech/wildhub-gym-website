@@ -3,37 +3,6 @@ import { whatsappLink } from '../lib/whatsapp';
 
 const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Cinematic hero video: loaded only on wider screens, never for
- * reduced-motion or data-saver visitors. The poster/animated image
- * hero is the complete experience without it.
- */
-export function initHeroVideo(): void {
-  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  const source = video?.dataset.src;
-  if (!video || !source) return;
-  const connection = (
-    navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
-  ).connection;
-  const eligible =
-    window.matchMedia('(min-width: 56rem)').matches &&
-    !reducedMotion() &&
-    connection?.saveData !== true &&
-    connection?.effectiveType !== '2g' &&
-    connection?.effectiveType !== 'slow-2g';
-  if (!eligible) return;
-  video.src = source;
-  video.addEventListener(
-    'canplay',
-    () => {
-      video.classList.add('is-playing');
-      void video.play().catch(() => video.classList.remove('is-playing'));
-    },
-    { once: true },
-  );
-  video.load();
-}
-
 /** Goal filter for training cards (toggle buttons, aria-pressed). */
 export function initTrainingFilter(): void {
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-goal-filter]');
