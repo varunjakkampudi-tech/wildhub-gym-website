@@ -1861,6 +1861,14 @@
   }
   .hero-media img {
     object-position: 68% center;
+    /* v5.1: brighten desktop athlete slightly (was 0.8) */
+    filter: brightness(0.9) contrast(1.05) saturate(1.05);
+  }
+  /* v5.1: one consistent grade across the AI image set */
+  .gallery-item img,
+  .trainer-media img,
+  .membership-media img {
+    filter: brightness(0.92) saturate(1.05);
   }
   .hero-shade {
     background:
@@ -1889,7 +1897,7 @@
     margin-top: 0.9rem;
     font-size: 0.78rem;
     letter-spacing: 0.04em;
-    color: #a8a8a8;
+    color: #c9c9c9; /* v5.1 disclosure contrast */
   }
   @media (max-width: 48rem) {
     .hero-media img {
@@ -1939,6 +1947,33 @@
     .hero h1 {
       font-size: min(3.4rem, 12.7vw);
       line-height: 0.98;
+    }
+  }
+  /* Short phones (360×640, 375×667): hero must clear the sticky
+     action bar at rest — geometry gate measures this (v5.1). */
+  @media (max-width: 40rem) and (max-height: 44rem) {
+    .hero {
+      padding-block: calc(var(--header-h) + 0.25rem) calc(4.5rem + env(safe-area-inset-bottom));
+    }
+    .hero h1 {
+      font-size: min(3rem, 11.8vw);
+    }
+    .hero-sub {
+      min-height: calc(2 * 1.55em);
+      margin-top: 0.7rem;
+    }
+    .hero-ctas {
+      margin-top: 0.85rem;
+    }
+    .hero-rating {
+      margin-top: 0.7rem;
+      min-height: 1.9rem;
+    }
+    .hero-meta {
+      margin-top: 0.3rem;
+    }
+    .hero-disclosure {
+      margin-top: 0.5rem;
     }
   }
 

@@ -19,7 +19,9 @@ Call/WhatsApp **+91 98488 84752**
 
 ![WILDHUB Gym website — desktop](docs/screenshots/desktop-home.jpg)
 
-> Screenshots predate the v5 design; recapture pending after the v5 deploy.
+> Screenshots recaptured 2026-12-17 (v5.1 design, local production build).
+> CI also captures 8 viewports per run and pixel-diffs 7 committed
+> baselines in `tests/screenshots/` (Visual regression workflow).
 
 | Tablet                                      | Mobile                                      |
 | ------------------------------------------- | ------------------------------------------- |
@@ -59,9 +61,9 @@ zero-dependency headless-Chrome geometry regression test
 [owner requirements](docs/OWNER_REQUIREMENTS.md),
 [performance budget](docs/PERFORMANCE_BUDGET.md). Disposition V5-WH-01..49:
 [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md) §15.
-Verification (geometry run, screenshots, PageSpeed) pending on the merged
-v5 build — performance evidence below is dated 2026-12-17 (v3.1) until
-re-measured.
+Independently verified 2026-12-17 on commit 535558a: reviewer score
+9.4/10, CI/Deploy/Lighthouse/Visual geometry all green — see
+[docs/V5_VERIFICATION.md](docs/V5_VERIFICATION.md).
 
 ## What's new in v3.2
 
@@ -208,7 +210,7 @@ must never be guessed. The validator catches drift between the two.
 - [x] Lighthouse measured on live site (2026-12-17, v3.1: mobile 100/100/100/100,
       desktop 100/100/100/100 — see docs/QUALITY.md); CI Lighthouse gate in place;
       re-measure after v5 deploy (AI hero = new LCP element)
-- [ ] Screenshot recapture for v5 (desktop, tablet, mobile) — current shots predate v5
+- [x] Commit v5 screenshots to README (recaptured v5.1; CI pixel-diffs baselines)
 
 ## License
 

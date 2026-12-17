@@ -51,7 +51,8 @@ const REQUIRED = [
   'data-lightbox',
   'data-calculator-form',
   'See original gym photographs on Google Maps',
-  'Pexels', // illustrative-image credit
+  'images/ai-strength-600.webp', // v5.1 AI training set
+  'images/ai-trainer-600.webp',
   // v4 consolidation (external review 2026-12-17)
   'WhatsApp Us', // v5 shortened header CTA
   'Get Membership Fees', // specific primary CTA (was Start Your Journey)
@@ -78,7 +79,7 @@ const REQUIRED = [
   'Training Guidance',
   'data-membership-intent', // enquiry chips, no implied plans
   // v3.2 Bro re-review guards
-  'Battle rope conditioning (illustrative)', // WH-11 caption matches photo 4164507
+  'Battle rope conditioning (AI-generated)', // caption matches AI battle-rope image
   'rel="preload"', // hero image preload (v3.3)
   'form-slot', // reserved form height, no reveal shift (v3.3)
   'personalised or medical advice', // WH-14 calculator framing
@@ -114,6 +115,7 @@ const FORBIDDEN = [
   /Start Your Journey/, // replaced by specific Get Membership Fees CTA
   /feature-strip/, // merged into Why WILDHUB (v4)
   /Loved by every reviewer/i, // replaced by What our members say
+  /images\/(?:battle-ropes|bench-press|cable-training|dumbbell-arm-training|dumbbell-rack|dumbbells-training|trainer-guidance|weighted-conditioning|woman-weights-training)-/, // v5.1 stock fully replaced by AI set
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);

@@ -5,6 +5,8 @@
     "@types/node": "^26.6.12",
     "eslint": "^9.17.0",
     "globals": "^15.14.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "prettier": "^3.4.2",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.0",
@@ -27,8 +29,11 @@
     "test:geometry": "node scripts/check-text-fit.mjs",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "test:screenshots": "node scripts/check-screenshots.mjs",
+    "test:visual": "npm run test:geometry && npm run test:screenshots",
+    "screenshots:capture": "node scripts/capture-screenshots.mjs"
   },
   "type": "module",
-  "version": "5.0.0"
+  "version": "5.1.0"
 }

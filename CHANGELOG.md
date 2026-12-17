@@ -3,6 +3,44 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [5.1.0] — 2026-12-17
+
+v5 verification follow-up (reviewer 9.4/10, 30 closed / 6 open /
+13 owner-blocked on commit 535558a; docs/V5_VERIFICATION.md).
+All six open items closed; owner-blocked business facts remain
+owner-blocked — none fabricated.
+
+### Added
+
+- Screenshot pixel-regression gate `scripts/check-screenshots.mjs`
+  (`npm run test:screenshots`): 7 committed baselines in
+  `tests/screenshots/` (320/390/768/1440 hero, membership, gallery)
+  diffed with pixelmatch at 0.5% tolerance; fixed clock +
+  reduced-motion determinism (CSP blocks injected styles); diff
+  artifact uploaded on failure. Verified locally: 0.000% twice,
+  intentional perturbation fails.
+- Responsive screenshot capture gate `scripts/capture-screenshots.mjs`
+  (`npm run screenshots:capture`): CDP captures at
+  320/360/375/390/430/768/1024/1440px, fails on horizontal overflow,
+  missing landmarks/hero, or blank captures; Visual workflow uploads
+  the PNGs as a 30-day artifact.
+- AI training imagery set (strength/functional/muscle/conditioning/
+  beginner/trainer, 600/1200 WebP variants) replacing all stock
+  photography in training cards, trainer section and gallery, with
+  one shared CSS grade and AI disclosure throughout.
+- `docs/V5_VERIFICATION.md`: verdict, pipeline evidence, and the
+  reviewer WH-01..49 ↔ repo V5-WH-01..49 mapping.
+
+### Changed
+
+- Production checklist §15/§16 pending-verification rows closed with
+  the 2026-12-17 verification evidence; README status lines updated.
+- Docs screenshots recaptured (desktop/tablet/mobile/mobile-small).
+- Short-height hero tightening so sticky bar clears hero content at
+  360×640/375×667 (geometry gate now measures overlap, rating and
+  form labels too); desktop hero athlete brightened slightly;
+  AI disclosure contrast raised.
+
 ## [5.0.0] — 2026-12-17
 
 v4 re-review (8.8/10) — fix all issues. Full disposition V5-WH-01..49:

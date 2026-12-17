@@ -10,3 +10,5 @@ coverage
 .vscode/*
 !.vscode/extensions.json
 docs/assets-master/
+tests/screenshots/__actual__/
+artifacts/

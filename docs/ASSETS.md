@@ -1,46 +1,24 @@
 # Asset & Licence Inventory
 
 Every third-party asset the site loads, where it comes from, and under what
-terms. Updated for v5.0 (2026-12-17). Rule: no asset may be added without a
+terms. Updated for v5.1 (2026-12-17). Rule: no asset may be added without a
 row here and a verified source — never guess a stock ID or hotlink URL.
 
-## Stock photography — Pexels (illustrative, labelled on-site)
+## Stock photography — removed in v5.1
 
-Licence: [Pexels License](https://www.pexels.com/license/) — free to use,
-attribution not required (given in the footer anyway), no resale of
-unaltered copies, no implying endorsement by people/brands pictured.
-Since v4.0 the files are **self-hosted**: downloaded once, optimised to
-responsive WebP variants in `public/images/` (20 files, 731 KB total;
-hero 640/800/1200/1600w, others 600/1200w) with descriptive filenames
-(`battle-ropes-*`, `cable-training-*`, …). No request leaves the site
-for photography, so there is no Pexels/Cloudflare cookie; CSP is
-`img-src 'self' data:` and the footer privacy note says so.
-
-| Pexels photo ID | Used in                                 | Notes                                         |
-| --------------- | --------------------------------------- | --------------------------------------------- |
-| 4164507         | Hero + gallery (battle ropes)           | `battle-ropes-*.webp`; caption corrected v3.2 |
-| 29053054        | Training card, About (landscape crop)   | Deduped in v3.1: not in gallery               |
-| 5327495         | Training card (cable), gallery          |                                               |
-| 5327556         | Training card, gallery                  |                                               |
-| 14898419        | Training card, gallery                  | Held weights; caption generic v3.2            |
-| 3757943         | Training card (woman training), gallery |                                               |
-| 6455901         | Training card, gallery                  |                                               |
-| 2475878         | Training card, gallery                  | Dumbbell arm work; generic caption            |
-| 6389886         | Training card (dumbbell rack), gallery  | Removed from About in v3.1 (dedupe)           |
-
-Known repetition (honest): with only nine verified IDs, the gallery reuses
-training-card photos at larger crops. This is deliberate until the owner
-supplies real photography (config slot `OWNER_PHOTOS`); inventing further
-stock IDs is forbidden. All stock is labelled "illustrative" in alt text,
-captions and the footer, with a real-photos link to Google Maps.
-
-Binary note: image binaries are committed with the repo and deploy via
-GitHub Actions like every other file.
+Pexels stock (v1–v5.0, self-hosted since v4) was fully replaced by
+the AI-generated set in v5.1 (reviewer WH-13/14): all training
+cards, the trainer section and gallery tiles now use AI variants,
+the stock WebP files were deleted from `public/images/`, and the
+validator fails the build if a stock filename reappears. No
+third-party photography is loaded; CSP remains `img-src 'self' data:`.
 
 ## AI-generated imagery — illustrative, disclosed (v5)
 
-Generated for this site (hero desktop/mobile, interior, membership
-visuals) and **disclosed as AI-generated on-site** wherever the
+Generated for this site (hero desktop/mobile, interior, membership,
+and since v5.1 the full training set — strength, functional,
+muscle, conditioning, beginner, trainer — reused in the gallery)
+and **disclosed as AI-generated on-site** wherever the
 illustrative-imagery disclosure appears; alt text/captions label them
 illustrative. They do not show the real WILDHUB gym, its members or
 trainers, and must never be captioned as if they do

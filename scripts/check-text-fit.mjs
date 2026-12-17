@@ -1,120 +1,52 @@
 #!/usr/bin/env node
 /**
- * Hero text-fit geometry regression test (v5).
+ * Hero text-fit geometry regression test (v5, extended v5.1).
  *
  * Why: the hero headline uses nowrap lines sized in vw. A font-metric
  * or copy change can silently push a line past the viewport edge on
  * narrow phones — unit tests and the content validator cannot see
  * layout. This script measures real rendered geometry in headless
- * Chrome at common phone widths and fails if any hero line/eyebrow
- * extends beyond the viewport, or if the page scrolls horizontally.
- *
- * Zero dependencies by design (the site ships zero runtime deps and
- * devDeps stay minimal): Node >= 20 provides global fetch + WebSocket,
- * which is all the Chrome DevTools Protocol needs. No puppeteer.
+ * Chrome at common phone sizes and fails if any hero line/eyebrow/
+ * rating/form label extends beyond the viewport, if the page scrolls
+ * horizontally, or if the sticky action bar covers hero content at
+ * short viewport heights.
  *
  * Usage:  npm run build && npm run test:geometry
- * Env:    CHROME_PATH  explicit Chrome/Chromium binary (CI sets this
- *                      from browser-actions/setup-chrome output)
- *         BASE_URL     test an already-served origin instead of
- *                      spawning scripts/serve-dist.mjs on dist/
+ * Env:    CHROME_PATH  explicit Chrome/Chromium binary (CI sets this)
+ *         BASE_URL     test an already-served origin instead of dist/
  * Exit:   0 pass · 1 geometry failure · 2 Chrome not found / setup error
  */
-import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { delimiter, dirname, join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { evaluate, gotoReady, launchSite } from './lib/cdp.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const WIDTHS = [320, 360, 375, 390, 412, 430];
-const SELECTORS = ['.hero-line', '.hero-eyebrow'];
+// [width, height] — includes short legacy/compact heights so the
+// sticky-bar overlap check covers 320×568 and 360×640 (v5.1).
+const VIEWPORTS = [
+  [320, 568],
+  [360, 640],
+  [375, 667],
+  [390, 844],
+  [412, 844],
+  [430, 932],
+];
+const SELECTORS = ['.hero-line', '.hero-eyebrow', '.hero-rating'];
 // 1px tolerance both sides: sub-pixel rounding of vw-sized italic
 // display type must not flake the gate; real overflow is tens of px.
 const TOLERANCE_PX = 1;
-const SERVE_PORT = 4179;
-const DEBUG_PORT = 9229;
-
-function findChrome() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-    '/snap/bin/chromium',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  ].filter(Boolean);
-  for (const candidate of candidates) {
-    if (existsSync(candidate)) return candidate;
-  }
-  const names = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
-  for (const dir of (process.env.PATH ?? '').split(delimiter)) {
-    for (const name of names) {
-      const candidate = join(dir, name);
-      if (existsSync(candidate)) return candidate;
-    }
-  }
-  return null;
-}
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function waitForHttp(url, timeoutMs, label) {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    try {
-      const res = await fetch(url);
-      if (res.ok) return res;
-    } catch {
-      // not up yet
-    }
-    await sleep(200);
-  }
-  throw new Error(`timed out waiting for ${label} at ${url}`);
-}
-
-/** Minimal CDP client over the page target's WebSocket. */
-function connectCdp(wsUrl) {
-  return new Promise((resolve, reject) => {
-    const ws = new WebSocket(wsUrl);
-    const pending = new Map();
-    let nextId = 1;
-    ws.addEventListener('error', () => reject(new Error('CDP WebSocket error')));
-    ws.addEventListener('open', () => {
-      resolve({
-        send(method, params = {}) {
-          const id = nextId++;
-          return new Promise((res, rej) => {
-            pending.set(id, { res, rej });
-            ws.send(JSON.stringify({ id, method, params }));
-          });
-        },
-        close: () => ws.close(),
-      });
-    });
-    ws.addEventListener('message', (event) => {
-      const msg = JSON.parse(event.data);
-      if (msg.id && pending.has(msg.id)) {
-        const { res, rej } = pending.get(msg.id);
-        pending.delete(msg.id);
-        if (msg.error) rej(new Error(`${msg.error.message} (${msg.error.code})`));
-        else res(msg.result);
-      }
-    });
-  });
-}
 
 /**
  * In-page measurement. Range rects measure the actual glyphs (an
  * element box can be full-width while its text overflows, and vice
  * versa with centred/italic type), so both are reported; the glyph
- * rect is what must fit.
+ * rect is what must fit. Also reports the sticky action bar and the
+ * hero elements it must never cover, plus form label widths.
  */
 const MEASURE = `(() => {
-  const out = { innerWidth: window.innerWidth,
-    scrollWidth: document.documentElement.scrollWidth, items: [] };
+  const out = { innerWidth: window.innerWidth, innerHeight: window.innerHeight,
+    scrollWidth: document.documentElement.scrollWidth, items: [],
+    bar: null, heroBottom: null, labels: [] };
   for (const selector of ${JSON.stringify(SELECTORS)}) {
     for (const el of document.querySelectorAll(selector)) {
       const range = document.createRange();
@@ -126,96 +58,45 @@ const MEASURE = `(() => {
         boxLeft: box.left, boxRight: box.right });
     }
   }
+  const bar = document.querySelector('.action-bar');
+  if (bar) {
+    const r = bar.getBoundingClientRect();
+    const visible = getComputedStyle(bar).display !== 'none' && r.height > 0;
+    out.bar = visible ? { top: r.top, bottom: r.bottom } : null;
+  }
+  // Lowest hero element a visitor must be able to tap/read at rest.
+  let heroBottom = 0;
+  for (const sel of ['.hero-ctas', '.hero-rating', '.hero-meta']) {
+    const el = document.querySelector(sel);
+    if (el) heroBottom = Math.max(heroBottom, el.getBoundingClientRect().bottom + window.scrollY);
+  }
+  out.heroBottom = heroBottom;
+  for (const el of document.querySelectorAll('[data-combined-form] label')) {
+    const r = el.getBoundingClientRect();
+    out.labels.push({ text: (el.textContent || '').trim().slice(0, 40),
+      left: r.left, right: r.right, width: r.width });
+  }
   return out;
 })()`;
 
 async function main() {
-  const chromePath = findChrome();
-  if (!chromePath) {
-    console.error(
-      '✗ geometry: no Chrome/Chromium binary found.\n' +
-        '  Install Chrome or set CHROME_PATH=/path/to/chrome.\n' +
-        '  CI provides it via browser-actions/setup-chrome (see .github/workflows/visual.yml).',
-    );
-    process.exit(2);
-  }
-
-  let server = null;
-  let baseUrl = process.env.BASE_URL;
-  if (!baseUrl) {
-    if (!existsSync(join(root, 'dist', 'index.html'))) {
-      console.error('✗ geometry: dist/index.html missing — run npm run build first.');
-      process.exit(2);
-    }
-    server = spawn(process.execPath, [join(root, 'scripts', 'serve-dist.mjs')], {
-      cwd: root,
-      env: { ...process.env, PORT: String(SERVE_PORT) },
-      stdio: 'ignore',
-    });
-    baseUrl = `http://127.0.0.1:${SERVE_PORT}/`;
-    await waitForHttp(baseUrl, 10_000, 'dist server');
-  }
-
-  const profileDir = mkdtempSync(join(tmpdir(), 'wildhub-geometry-'));
-  const chrome = spawn(
-    chromePath,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-sandbox', // required in CI containers / root sandboxes
-      '--hide-scrollbars',
-      `--remote-debugging-port=${DEBUG_PORT}`,
-      `--user-data-dir=${profileDir}`,
-      'about:blank',
-    ],
-    { stdio: 'ignore' },
-  );
-
+  const { cdp, baseUrl, cleanup } = await launchSite({
+    root,
+    servePort: 4179,
+    debugPort: 9229,
+    label: 'geometry',
+  });
   const failures = [];
-  let cdp = null;
   try {
-    const listRes = await waitForHttp(
-      `http://127.0.0.1:${DEBUG_PORT}/json/list`,
-      15_000,
-      'Chrome DevTools endpoint',
-    );
-    const targets = await listRes.json();
-    const page = targets.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
-    if (!page) throw new Error('no debuggable page target from Chrome');
-    cdp = await connectCdp(page.webSocketDebuggerUrl);
-    await cdp.send('Page.enable');
-    await cdp.send('Runtime.enable');
-
-    for (const width of WIDTHS) {
+    for (const [width, height] of VIEWPORTS) {
       await cdp.send('Emulation.setDeviceMetricsOverride', {
         width,
-        height: 844,
+        height,
         deviceScaleFactor: 2,
         mobile: true,
       });
-      await cdp.send('Page.navigate', { url: baseUrl });
-      // Wait for load + webfonts: measuring with fallback metrics is
-      // exactly the false-pass this test exists to prevent.
-      const ready = await cdp.send('Runtime.evaluate', {
-        expression: `new Promise((resolve) => {
-          const done = () => document.fonts.ready.then(() => resolve(document.readyState));
-          if (document.readyState === 'complete') done();
-          else window.addEventListener('load', done, { once: true });
-        })`,
-        awaitPromise: true,
-        returnByValue: true,
-      });
-      if (ready.exceptionDetails) throw new Error(`page load failed at ${width}px`);
-
-      const { result, exceptionDetails } = await cdp.send('Runtime.evaluate', {
-        expression: MEASURE,
-        returnByValue: true,
-      });
-      if (exceptionDetails) {
-        failures.push(`${width}px: measurement threw in page`);
-        continue;
-      }
-      const m = result.value;
+      await gotoReady(cdp, baseUrl);
+      const m = await evaluate(cdp, MEASURE);
       const lines = m.items.filter((i) => i.selector === '.hero-line');
       if (lines.length === 0) {
         failures.push(`${width}px: no .hero-line elements found — hero markup changed?`);
@@ -234,30 +115,35 @@ async function main() {
           );
         }
       }
+      for (const label of m.labels) {
+        if (
+          label.width > 0 &&
+          (label.right > m.innerWidth + TOLERANCE_PX || label.left < -TOLERANCE_PX)
+        ) {
+          failures.push(
+            `${width}px: form label "${label.text}" spans ` +
+              `${label.left.toFixed(1)}..${label.right.toFixed(1)} outside 0..${m.innerWidth}`,
+          );
+        }
+      }
+      // Sticky bar must not cover hero CTAs/rating/meta when they are
+      // in the initial viewport (short heights are the risk).
+      if (m.bar && m.heroBottom > m.bar.top + TOLERANCE_PX && m.heroBottom <= m.innerHeight) {
+        failures.push(
+          `${width}×${height}: sticky action bar (top ${m.bar.top.toFixed(0)}) covers ` +
+            `hero content ending at ${m.heroBottom.toFixed(0)}`,
+        );
+      }
       console.log(
-        `  ${width}px: innerWidth=${m.innerWidth} scrollWidth=${m.scrollWidth} ` +
+        `  ${width}×${height}: innerWidth=${m.innerWidth} scrollWidth=${m.scrollWidth} ` +
           m.items
             .map((i) => `${i.selector} ${i.glyphLeft.toFixed(0)}..${i.glyphRight.toFixed(0)}`)
-            .join(' · '),
+            .join(' · ') +
+          (m.bar ? ` · barTop=${m.bar.top.toFixed(0)} heroBottom=${m.heroBottom.toFixed(0)}` : ''),
       );
     }
   } finally {
-    cdp?.close();
-    chrome.kill('SIGTERM');
-    server?.kill('SIGTERM');
-    // Chrome may still be flushing its profile; cleanup must never fail the
-    // geometry assertions (ENOTEMPTY race seen in CI run #1).
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    try {
-      rmSync(profileDir, {
-        recursive: true,
-        force: true,
-        maxRetries: 5,
-        retryDelay: 200,
-      });
-    } catch {
-      // Temp profile left behind in CI is harmless.
-    }
+    await cleanup();
   }
 
   if (failures.length > 0) {
@@ -265,7 +151,10 @@ async function main() {
     for (const failure of failures) console.error(`  - ${failure}`);
     process.exit(1);
   }
-  console.log(`✓ geometry: hero text fits at ${WIDTHS.join('/')}px, no horizontal overflow`);
+  console.log(
+    `✓ geometry: hero text fits at ${VIEWPORTS.map(([w]) => w).join('/')}px, ` +
+      'no horizontal overflow, sticky bar clear of hero',
+  );
 }
 
 main().catch((error) => {

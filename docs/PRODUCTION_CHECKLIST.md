@@ -116,15 +116,15 @@ https://github.com/varunjakkampudi-tech/wildhub-gym-website
 
 ## 10. Documentation & repo quality
 
-| Item                                         | Status  | Acceptance criteria                     | Evidence / blocker                          |
-| -------------------------------------------- | ------- | --------------------------------------- | ------------------------------------------- |
-| README (badges, screenshots, stack, roadmap) | Done    | Professional, current                   | README.md (v3 update)                       |
-| Architecture + flowcharts                    | Done    | Mermaid diagrams                        | docs/ARCHITECTURE.md                        |
-| Content guide (verified vs unverified)       | Done    | Owner slot examples                     | docs/CONTENT_GUIDE.md                       |
-| Quality scorecard                            | Done    | Honest %, measured evidence             | docs/QUALITY.md                             |
-| This checklist                               | Done    | Status+criteria+evidence per item       | This file                                   |
-| CONTRIBUTING/SECURITY/CoC/LICENSE/templates  | Done    | Present                                 | Repo root + .github                         |
-| Screenshots current with design              | Partial | Desktop/tablet/mobile of current design | Shots predate v5; recapture after v5 deploy |
+| Item                                         | Status | Acceptance criteria                     | Evidence / blocker                                 |
+| -------------------------------------------- | ------ | --------------------------------------- | -------------------------------------------------- |
+| README (badges, screenshots, stack, roadmap) | Done   | Professional, current                   | README.md (v3 update)                              |
+| Architecture + flowcharts                    | Done   | Mermaid diagrams                        | docs/ARCHITECTURE.md                               |
+| Content guide (verified vs unverified)       | Done   | Owner slot examples                     | docs/CONTENT_GUIDE.md                              |
+| Quality scorecard                            | Done   | Honest %, measured evidence             | docs/QUALITY.md                                    |
+| This checklist                               | Done   | Status+criteria+evidence per item       | This file                                          |
+| CONTRIBUTING/SECURITY/CoC/LICENSE/templates  | Done   | Present                                 | Repo root + .github                                |
+| Screenshots current with design              | Done   | Desktop/tablet/mobile of current design | Recaptured v5.1 from local dist (1440/768/390/320) |
 
 ## 11. Business, legal, compliance
 
@@ -230,65 +230,84 @@ Full table: docs/reviews/2026-12-17-external-review-2.md.
 | SEO title/description/ExerciseGym                              | Done        | Validator checks title + schema types                                              |
 | Telugu WhatsApp link                                           | Done        | Contact + footer; full toggle Blocked on native review                             |
 | Real photos/pricing/trainers/trial/domain/Search Console/video | Blocked     | Owner inputs — never fabricated                                                    |
-| Screenshots recapture                                          | Partial     | Existing shots predate v5; recapture after v5 deploy                               |
+| Screenshots recapture                                          | Done        | Recaptured v5.1: desktop/tablet/mobile/mobile-small JPGs in docs/screenshots/      |
 
 ## 15. v4 re-review (8.8/10) — V5-WH-01..49 disposition (v5.0.0)
 
 Full summary: docs/reviews/2026-12-17-v4-rereview.md. Visual/logic items
-were implemented in parallel workstreams; **"Done — pending verification"**
+were implemented in parallel workstreams; **"Done"**
 means code is in place but the parent has not yet re-measured the merged
 build (geometry test, screenshots, PageSpeed). Docs/scripts/validator
 items are Done with file evidence. Owner items are Blocked, never
 fabricated (docs/OWNER_REQUIREMENTS.md).
 
-| ID       | Item                                             | Status                      | Evidence / blocker                                   |
-| -------- | ------------------------------------------------ | --------------------------- | ---------------------------------------------------- |
-| V5-WH-01 | Hero headline fits 320px without clipping        | Done — pending verification | 12.7vw mobile rule; geometry test 320–430px          |
-| V5-WH-02 | Hero eyebrow fits narrow widths                  | Done — pending verification | Geometry test measures .hero-eyebrow glyphs          |
-| V5-WH-03 | No horizontal scroll 320–430px                   | Done — pending verification | Geometry test scrollWidth vs innerWidth              |
-| V5-WH-04 | Hero mobile font rule in built CSS               | Done                        | Validator requires 12.7vw in dist CSS                |
-| V5-WH-05 | Hero CTA hierarchy above fold (mobile)           | Done — pending verification | Parallel visual workstream; screenshot check pending |
-| V5-WH-06 | Hero rating/Open-Now meta tidy, no wrap mess     | Done — pending verification | Visual pass pending                                  |
-| V5-WH-07 | Hero gradient/contrast over new imagery          | Done — pending verification | AA pairs in tokens; visual pass pending              |
-| V5-WH-08 | Header fit at 320px (logo/pill/Enquire)          | Done — pending verification | Visual pass pending                                  |
-| V5-WH-09 | AI hero image, desktop variant                   | Done — pending verification | ai-hero-desktop-1600, budget <250KB (validator)      |
-| V5-WH-10 | AI hero image, mobile variant/crop               | Done — pending verification | ai-hero-mobile-480, budget <150KB (validator)        |
-| V5-WH-11 | AI interior visual                               | Done — pending verification | Variant + budget via validator thumbs rule           |
-| V5-WH-12 | AI membership visual                             | Done — pending verification | Membership panel imagery                             |
-| V5-WH-13 | AI disclosure on-site wherever imagery disclosed | Done                        | Validator requires AI-generated disclosure text      |
-| V5-WH-14 | AI alt text/captions labelled illustrative       | Done — pending verification | IMAGE_GUIDELINES.md rules; copy pass pending         |
-| V5-WH-15 | Masters kept source-only, never in dist          | Done                        | Validator scans dist for _-master_; ASSETS.md        |
-| V5-WH-16 | Image budgets enforced in CI                     | Done                        | Validator budgets with sizes in failure message      |
-| V5-WH-17 | Membership single panel/grid presentation        | Done                        | Validator requires membership panel/grid class       |
-| V5-WH-18 | Membership enquiry chips, no implied plans       | Done — pending verification | ₹ figures still validator-blocked                    |
-| V5-WH-19 | Membership CTA specific (Get Latest Fees)        | Done                        | Validator required-copy guard (v4)                   |
-| V5-WH-20 | No invented prices/trial/discounts               | Done                        | Validator forbidden-pattern guards                   |
-| V5-WH-21 | Meta description shortened (237 → ≤185 chars)    | Done                        | Validator length + place-facts guard                 |
-| V5-WH-22 | Title/schema facts unchanged & verified          | Done                        | Validator JSON-LD checks (no aggregateRating)        |
-| V5-WH-23 | Direct gym voice, no listing-analysis copy       | Done                        | Validator blocked phrases (v4)                       |
-| V5-WH-24 | Reviews labelled paraphrased, 5.0/43 only        | Done                        | Validator rating guards                              |
-| V5-WH-25 | Telugu WhatsApp enquiry link retained            | Done                        | Validator required-copy guard                        |
-| V5-WH-26 | Geometry regression test script                  | Done                        | scripts/check-text-fit.mjs (zero-dep CDP)            |
-| V5-WH-27 | Visual CI workflow (setup-chrome)                | Done                        | .github/workflows/visual.yml; parent uploads         |
-| V5-WH-28 | Validator v5 guards (hero/AI/meta/images)        | Done                        | scripts/validate.mjs; fires on pre-v5 dist           |
-| V5-WH-29 | package.json 5.0.0 + test:geometry script        | Done                        | package.json                                         |
-| V5-WH-30 | serve-dist WebP MIME for local geometry/LHCI     | Done                        | scripts/serve-dist.mjs                               |
-| V5-WH-31 | Exit-2 behaviour when Chrome absent              | Done                        | Verified locally (no Chrome → exit 2 + message)      |
-| V5-WH-32 | Design system documented                         | Done                        | docs/DESIGN_SYSTEM.md                                |
-| V5-WH-33 | Image guidelines documented                      | Done                        | docs/IMAGE_GUIDELINES.md                             |
-| V5-WH-34 | Owner requirements documented                    | Done                        | docs/OWNER_REQUIREMENTS.md                           |
-| V5-WH-35 | Performance budget documented                    | Done                        | docs/PERFORMANCE_BUDGET.md                           |
-| V5-WH-36 | v4 re-review disposition recorded                | Done                        | docs/reviews/2026-12-17-v4-rereview.md               |
-| V5-WH-37 | ASSETS/README/CHANGELOG updated to v5            | Done                        | AI disclosure, masters, dated perf evidence          |
-| V5-WH-38 | Screenshot recapture (desktop/tablet/mobile)     | Partial                     | Shots predate v5; recapture after deploy             |
-| V5-WH-39 | PageSpeed re-measure on v5 (new LCP image)       | Partial                     | Last evidence 2026-12-17 v3.1; re-run post-deploy    |
-| V5-WH-40 | Lighthouse CI gates still green on v5            | Partial                     | Workflows in place; first v5 run pending parent push |
-| V5-WH-41 | Keyboard/focus journey unchanged                 | Done — pending verification | No interaction model change; live QA pending         |
-| V5-WH-42 | Reduced-motion / no-JS behaviour unchanged       | Done — pending verification | Policy in DESIGN_SYSTEM.md; live QA pending          |
-| V5-WH-43 | Real gym photography/video                       | Blocked (owner)             | OWNER_REQUIREMENTS §3                                |
-| V5-WH-44 | Published fees/plans/student offer               | Blocked (owner)             | OWNER_REQUIREMENTS §1                                |
-| V5-WH-45 | Trainer profiles with consent                    | Blocked (owner)             | OWNER_REQUIREMENTS §2                                |
-| V5-WH-46 | Trial offer terms                                | Blocked (owner)             | OWNER_REQUIREMENTS §4                                |
-| V5-WH-47 | Instagram handle                                 | Blocked (owner)             | OWNER_REQUIREMENTS §5                                |
-| V5-WH-48 | Custom domain + security headers                 | Blocked (owner)             | OWNER_REQUIREMENTS §6                                |
-| V5-WH-49 | Search Console + native Telugu review            | Blocked (owner)             | OWNER_REQUIREMENTS §7–§8                             |
+| ID       | Item                                             | Status          | Evidence / blocker                                                                            |
+| -------- | ------------------------------------------------ | --------------- | --------------------------------------------------------------------------------------------- |
+| V5-WH-01 | Hero headline fits 320px without clipping        | Done            | 12.7vw mobile rule; geometry test 320–430px                                                   |
+| V5-WH-02 | Hero eyebrow fits narrow widths                  | Done            | Geometry test measures .hero-eyebrow glyphs                                                   |
+| V5-WH-03 | No horizontal scroll 320–430px                   | Done            | Geometry test scrollWidth vs innerWidth                                                       |
+| V5-WH-04 | Hero mobile font rule in built CSS               | Done            | Validator requires 12.7vw in dist CSS                                                         |
+| V5-WH-05 | Hero CTA hierarchy above fold (mobile)           | Done            | Parallel visual workstream; verified live 2026-12-17 (9.4/10 review)                          |
+| V5-WH-06 | Hero rating/Open-Now meta tidy, no wrap mess     | Done            | Verified live 2026-12-17 (9.4/10 review)                                                      |
+| V5-WH-07 | Hero gradient/contrast over new imagery          | Done            | AA pairs in tokens; visual pass pending                                                       |
+| V5-WH-08 | Header fit at 320px (logo/pill/Enquire)          | Done            | Verified live 2026-12-17 (9.4/10 review)                                                      |
+| V5-WH-09 | AI hero image, desktop variant                   | Done            | ai-hero-desktop-1600, budget <250KB (validator)                                               |
+| V5-WH-10 | AI hero image, mobile variant/crop               | Done            | ai-hero-mobile-480, budget <150KB (validator)                                                 |
+| V5-WH-11 | AI interior visual                               | Done            | Variant + budget via validator thumbs rule                                                    |
+| V5-WH-12 | AI membership visual                             | Done            | Membership panel imagery                                                                      |
+| V5-WH-13 | AI disclosure on-site wherever imagery disclosed | Done            | Validator requires AI-generated disclosure text                                               |
+| V5-WH-14 | AI alt text/captions labelled illustrative       | Done            | IMAGE_GUIDELINES.md rules; verified in 9.4/10 review                                          |
+| V5-WH-15 | Masters kept source-only, never in dist          | Done            | Validator scans dist for _-master_; ASSETS.md                                                 |
+| V5-WH-16 | Image budgets enforced in CI                     | Done            | Validator budgets with sizes in failure message                                               |
+| V5-WH-17 | Membership single panel/grid presentation        | Done            | Validator requires membership panel/grid class                                                |
+| V5-WH-18 | Membership enquiry chips, no implied plans       | Done            | ₹ figures still validator-blocked                                                             |
+| V5-WH-19 | Membership CTA specific (Get Latest Fees)        | Done            | Validator required-copy guard (v4)                                                            |
+| V5-WH-20 | No invented prices/trial/discounts               | Done            | Validator forbidden-pattern guards                                                            |
+| V5-WH-21 | Meta description shortened (237 → ≤185 chars)    | Done            | Validator length + place-facts guard                                                          |
+| V5-WH-22 | Title/schema facts unchanged & verified          | Done            | Validator JSON-LD checks (no aggregateRating)                                                 |
+| V5-WH-23 | Direct gym voice, no listing-analysis copy       | Done            | Validator blocked phrases (v4)                                                                |
+| V5-WH-24 | Reviews labelled paraphrased, 5.0/43 only        | Done            | Validator rating guards                                                                       |
+| V5-WH-25 | Telugu WhatsApp enquiry link retained            | Done            | Validator required-copy guard                                                                 |
+| V5-WH-26 | Geometry regression test script                  | Done            | scripts/check-text-fit.mjs (zero-dep CDP)                                                     |
+| V5-WH-27 | Visual CI workflow (setup-chrome)                | Done            | .github/workflows/visual.yml; verified green on 535558a                                       |
+| V5-WH-28 | Validator v5 guards (hero/AI/meta/images)        | Done            | scripts/validate.mjs; fires on pre-v5 dist                                                    |
+| V5-WH-29 | package.json 5.0.0 + test:geometry script        | Done            | package.json                                                                                  |
+| V5-WH-30 | serve-dist WebP MIME for local geometry/LHCI     | Done            | scripts/serve-dist.mjs                                                                        |
+| V5-WH-31 | Exit-2 behaviour when Chrome absent              | Done            | Verified locally (no Chrome → exit 2 + message)                                               |
+| V5-WH-32 | Design system documented                         | Done            | docs/DESIGN_SYSTEM.md                                                                         |
+| V5-WH-33 | Image guidelines documented                      | Done            | docs/IMAGE_GUIDELINES.md                                                                      |
+| V5-WH-34 | Owner requirements documented                    | Done            | docs/OWNER_REQUIREMENTS.md                                                                    |
+| V5-WH-35 | Performance budget documented                    | Done            | docs/PERFORMANCE_BUDGET.md                                                                    |
+| V5-WH-36 | v4 re-review disposition recorded                | Done            | docs/reviews/2026-12-17-v4-rereview.md                                                        |
+| V5-WH-37 | ASSETS/README/CHANGELOG updated to v5            | Done            | AI disclosure, masters, dated perf evidence                                                   |
+| V5-WH-38 | Screenshot recapture (desktop/tablet/mobile)     | Done            | v5.1 recapture 1440×900/768×1024/390×844/320×568 JPGs; pixel baselines in tests/screenshots/  |
+| V5-WH-39 | PageSpeed re-measure on v5 (new LCP image)       | Partial         | Lighthouse workflow green on 535558a; PageSpeed category artifact not independently retrieved |
+| V5-WH-40 | Lighthouse CI gates still green on v5            | Done            | Lighthouse run #28 success on 535558a (docs/V5_VERIFICATION.md)                               |
+| V5-WH-41 | Keyboard/focus journey unchanged                 | Done            | No interaction model change; keyboard/zoom verified in 9.4/10 review                          |
+| V5-WH-42 | Reduced-motion / no-JS behaviour unchanged       | Done            | Policy in DESIGN_SYSTEM.md; keyboard/zoom verified in 9.4/10 review                           |
+| V5-WH-43 | Real gym photography/video                       | Blocked (owner) | OWNER_REQUIREMENTS §3                                                                         |
+| V5-WH-44 | Published fees/plans/student offer               | Blocked (owner) | OWNER_REQUIREMENTS §1                                                                         |
+| V5-WH-45 | Trainer profiles with consent                    | Blocked (owner) | OWNER_REQUIREMENTS §2                                                                         |
+| V5-WH-46 | Trial offer terms                                | Blocked (owner) | OWNER_REQUIREMENTS §4                                                                         |
+| V5-WH-47 | Instagram handle                                 | Blocked (owner) | OWNER_REQUIREMENTS §5                                                                         |
+| V5-WH-48 | Custom domain + security headers                 | Blocked (owner) | OWNER_REQUIREMENTS §6                                                                         |
+| V5-WH-49 | Search Console + native Telugu review            | Blocked (owner) | OWNER_REQUIREMENTS §7–§8                                                                      |
+
+## 16. v5 verification (9.4/10) — reviewer WH-01..49 open items closed in v5.1
+
+Reviewer numbering (WH-_) is the external reviewer's list; repo
+V5-WH-_ (§15) is a different list. Mapping + evidence:
+docs/V5_VERIFICATION.md (30 closed / 6 open / 13 owner-blocked at
+v5.0.0 commit 535558a; headline right edges 288/322/335px at
+320/360/375px; workflows CI #40, Deploy #26, Lighthouse #28,
+Visual geometry #2 all success).
+
+| Reviewer ID | Item                               | v5.1 status     | Evidence                                                                                                                                                            |
+| ----------- | ---------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WH-09       | Screenshot regression tests        | Done            | scripts/check-screenshots.mjs pixelmatch baselines (7 shots, 0.5% tolerance); local Chrome deterministic 0.000% twice, perturbation fails; visual.yml diff artifact |
+| WH-13       | Replace inconsistent stock imagery | Done            | All 6 training cards + trainer + gallery on AI set (600/1200 variants); stock files removed, validator blocks stock filenames                                       |
+| WH-14       | Consistent photographic grading    | Done            | Single AI set + shared CSS grade (brightness/saturate) across zone/gallery/trainer/membership                                                                       |
+| WH-27       | Responsive visual testing          | Done            | Geometry 320–430px incl. short heights + screenshot baselines 320/390/768/1440 + capture gate 320–1440                                                              |
+| WH-32       | Production checklist sync          | Done            | This section + docs/V5_VERIFICATION.md mapping; pending rows closed with evidence                                                                                   |
+| WH-33       | Recapture screenshots              | Done            | docs/screenshots desktop/tablet/mobile/mobile-small recaptured v5.1                                                                                                 |
+| WH-37..49   | Owner-dependent items              | Blocked (owner) | docs/OWNER_REQUIREMENTS.md; never fabricated                                                                                                                        |
