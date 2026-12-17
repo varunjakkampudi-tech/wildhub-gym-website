@@ -1,7 +1,7 @@
 # Asset & Licence Inventory
 
 Every third-party asset the site loads, where it comes from, and under what
-terms. Updated for v3.2 (2026-12-17). Rule: no asset may be added without a
+terms. Updated for v4.0 (2026-12-17). Rule: no asset may be added without a
 row here and a verified source — never guess a stock ID or hotlink URL.
 
 ## Stock photography — Pexels (illustrative, labelled on-site)
@@ -9,22 +9,24 @@ row here and a verified source — never guess a stock ID or hotlink URL.
 Licence: [Pexels License](https://www.pexels.com/license/) — free to use,
 attribution not required (given in the footer anyway), no resale of
 unaltered copies, no implying endorsement by people/brands pictured.
-Photos are hotlinked from `images.pexels.com`; Pexels/Cloudflare may set a
-third-party cookie (`_cfuvid`) — disclosed in the footer privacy note.
-Self-hosting these files would remove that cookie (tracked in
-PRODUCTION_CHECKLIST.md).
+Since v4.0 the files are **self-hosted**: downloaded once, optimised to
+responsive WebP variants in `public/images/` (20 files, 731 KB total;
+hero 640/800/1200/1600w, others 600/1200w) with descriptive filenames
+(`battle-ropes-*`, `cable-training-*`, …). No request leaves the site
+for photography, so there is no Pexels/Cloudflare cookie; CSP is
+`img-src 'self' data:` and the footer privacy note says so.
 
-| Pexels photo ID | Used in                                 | Notes                                 |
-| --------------- | --------------------------------------- | ------------------------------------- |
-| 4164507         | Hero + gallery (battle ropes)           | Caption corrected v3.2 (was deadlift) |
-| 29053054        | Training card, About (landscape crop)   | Deduped in v3.1: not in gallery       |
-| 5327495         | Training card (cable), gallery          |                                       |
-| 5327556         | Training card, gallery                  |                                       |
-| 14898419        | Training card, gallery                  | Held weights; caption generic v3.2    |
-| 3757943         | Training card (woman training), gallery |                                       |
-| 6455901         | Training card, gallery                  |                                       |
-| 2475878         | Training card, gallery                  | Dumbbell arm work; generic caption    |
-| 6389886         | Training card (dumbbell rack), gallery  | Removed from About in v3.1 (dedupe)   |
+| Pexels photo ID | Used in                                 | Notes                                         |
+| --------------- | --------------------------------------- | --------------------------------------------- |
+| 4164507         | Hero + gallery (battle ropes)           | `battle-ropes-*.webp`; caption corrected v3.2 |
+| 29053054        | Training card, About (landscape crop)   | Deduped in v3.1: not in gallery               |
+| 5327495         | Training card (cable), gallery          |                                               |
+| 5327556         | Training card, gallery                  |                                               |
+| 14898419        | Training card, gallery                  | Held weights; caption generic v3.2            |
+| 3757943         | Training card (woman training), gallery |                                               |
+| 6455901         | Training card, gallery                  |                                               |
+| 2475878         | Training card, gallery                  | Dumbbell arm work; generic caption            |
+| 6389886         | Training card (dumbbell rack), gallery  | Removed from About in v3.1 (dedupe)           |
 
 Known repetition (honest): with only nine verified IDs, the gallery reuses
 training-card photos at larger crops. This is deliberate until the owner
@@ -32,15 +34,21 @@ supplies real photography (config slot `OWNER_PHOTOS`); inventing further
 stock IDs is forbidden. All stock is labelled "illustrative" in alt text,
 captions and the footer, with a real-photos link to Google Maps.
 
+Binary note: `public/images/*.webp` must be web-uploaded on deploy
+(snapshot push is text-only), like `og-image.png` and screenshots.
+
 Removed: the v2 hero video (`videos.pexels.com` 10483846) was removed in
 v3; the CSP no longer allows `media-src` for it.
 
-## Fonts — Google Fonts
+## Fonts — self-hosted (v3.3)
 
-Anton + Manrope, loaded from `fonts.googleapis.com` / `fonts.gstatic.com`
-under the SIL Open Font License. Google Fonts may log requests under its
-privacy policy; disclosed in the footer privacy note. Self-hosting subsets
-is the fix if that ever becomes unacceptable.
+Anton + Manrope latin/latin-ext woff2 subsets in `src/assets/fonts/`
+(SIL Open Font License 1.1; `LICENSE-Anton.txt` / `LICENSE-Manrope.txt`
+alongside), declared in `src/styles/fonts.css` with metric-matched
+local fallbacks. Previously loaded from Google Fonts; the late
+font swap wrapped the hero headline 3→2 lines and shifted the hero
+(LHCI mobile CLS 0.2607), so they are now same-origin. No font
+requests leave the site; footer privacy note updated accordingly.
 
 ## Map — Google Maps (click-to-load)
 

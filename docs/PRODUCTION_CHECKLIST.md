@@ -147,18 +147,18 @@ Bro re-reviewed live v3.1 (commit 728305d): **7 closed, WH-02 withdrawn,
 WH-08 + WH-10 partial.** IDs below are Bro's original numbering, unified
 across checklist, QUALITY.md and docs/reviews/ in v3.2 (WH-15).
 
-| ID    | Claim                                          | Verdict   | Resolution / evidence                                                                        |
-| ----- | ---------------------------------------------- | --------- | -------------------------------------------------------------------------------------------- |
-| WH-01 | Hero CTAs below desktop fold                   | Closed    | Both CTAs in viewport live 1363×936 + 1920×959; hero trimmed further v3.2                    |
-| WH-02 | Hamburger missing on mobile                    | Withdrawn | Bro withdrew: visible in 390×844 screenshot; 320px fit CSS-checked                           |
-| WH-03 | Calculator accepts minors (age 10)             | Closed    | Adults 18–100 gate; live age-17 rejection; minor-rejection tests                             |
-| WH-04 | No-JS forms native-GET leak personal data      | Closed    | Forms ship `hidden`, JS reveals; noscript contact fallback; validator guard                  |
-| WH-05 | Membership implies confirmed plans/benefits    | Closed    | Enquiry-question framing; comparison = questions to ask                                      |
-| WH-06 | Infinite motion / reveal hides content         | Closed    | Pulse/sweep/Ken Burns/tilt/parallax removed; reveal transform-only                           |
-| WH-07 | "No cookies" claim inaccurate                  | Closed    | Accurate privacy notice; click-to-load Map facade                                            |
-| WH-08 | Lighthouse CI thresholds weak / desktop-only   | Partial   | Perf ≥0.95, SEO 1.0 desktop; mobile gate added v3.2 (first run pending); BP ≥0.75 documented |
-| WH-09 | Visit form allows elapsed slots today          | Closed    | IST elapsed rejection + Sunday morning-only selector; live-verified                          |
-| WH-10 | Config/content duplication (not single-source) | Partial   | Validator drift gate mitigates; build-time generation not done                               |
+| ID    | Claim                                          | Verdict   | Resolution / evidence                                                                                                                                                                  |
+| ----- | ---------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WH-01 | Hero CTAs below desktop fold                   | Closed    | Both CTAs in viewport live 1363×936 + 1920×959; hero trimmed further v3.2                                                                                                              |
+| WH-02 | Hamburger missing on mobile                    | Withdrawn | Bro withdrew: visible in 390×844 screenshot; 320px fit CSS-checked                                                                                                                     |
+| WH-03 | Calculator accepts minors (age 10)             | Closed    | Adults 18–100 gate; live age-17 rejection; minor-rejection tests                                                                                                                       |
+| WH-04 | No-JS forms native-GET leak personal data      | Closed    | Forms ship `hidden`, JS reveals; noscript contact fallback; validator guard                                                                                                            |
+| WH-05 | Membership implies confirmed plans/benefits    | Closed    | Enquiry-question framing; comparison = questions to ask                                                                                                                                |
+| WH-06 | Infinite motion / reveal hides content         | Closed    | Pulse/sweep/Ken Burns/tilt/parallax removed; reveal transform-only                                                                                                                     |
+| WH-07 | "No cookies" claim inaccurate                  | Closed    | Accurate privacy notice; click-to-load Map facade                                                                                                                                      |
+| WH-08 | Lighthouse CI thresholds weak / desktop-only   | Partial   | Perf ≥0.95, SEO 1.0 desktop; mobile gate added v3.2; first run Perf 0.74/CLS 0.2607 → v3.3 font self-host fix, local LHCI CLS 0.0042/Perf 0.94, CI re-run pending; BP ≥0.75 documented |
+| WH-09 | Visit form allows elapsed slots today          | Closed    | IST elapsed rejection + Sunday morning-only selector; live-verified                                                                                                                    |
+| WH-10 | Config/content duplication (not single-source) | Partial   | Validator drift gate mitigates; build-time generation not done                                                                                                                         |
 
 Also from that review: aggregateRating schema removed, "Training
 Guidance" rename, image dedupe, compact hours, ASSETS.md, RUNBOOK.md.
@@ -198,8 +198,13 @@ Qualitative scores: technical 96, brand 88, desktop UI 88, mobile UI 83
 | WH-17 | Page length / content repetition                  | Done    | Membership text trimmed, FAQ duplicates (timings/location) removed incl. schema, rating repetition cut to header/hero/reviews, training grid balanced 4×2                  |
 
 Mobile Lighthouse CI (WH-08 remainder): `.lighthouserc.mobile.json`
-(Perf ≥0.90, A11y ≥0.95, SEO 1.0, BP ≥0.75 documented) + workflow job
-prepared locally; parent web-uploads workflow file, first run pending.
+(Perf ≥0.90, A11y ≥0.95, SEO 1.0, BP ≥0.75 documented). First CI
+run failed Perf 0.74 / CLS 0.2607 (late Google Fonts swap wrapping
+hero headline 3→2 lines). v3.3 self-hosts fonts + metric fallbacks
+
+- reserved heights; local LHCI mobile CLS 0.0042, Perf 0.94;
+  320px overflow and hero-meta stacking also fixed. CI re-run pending
+  parent push (woff2 binaries need web upload).
 
 ## Summary counts
 
@@ -207,3 +212,22 @@ prepared locally; parent web-uploads workflow file, first run pending.
 recapture. External blockers: owner content, calculator professional
 validation, real-device/screen-reader checks, Bro v3.2 re-review.
 Technical vs authenticity scored separately in docs/QUALITY.md.
+
+## 14. External review #2 (7.6/10) — v4.0.0 disposition
+
+Full table: docs/reviews/2026-12-17-external-review-2.md.
+
+| Item                                                           | Status      | Evidence / blocker                                                                 |
+| -------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------- |
+| Page length consolidation (15 → 11 sections)                   | Done (code) | HTML 117.4 → 77.7 kB, DOM ≈922 → ≈646; live pixel height re-measure pending parent |
+| Hero CTA/glow/crop/meta                                        | Done        | Get Membership Fees CTA, glow halved, mobile crop, validator guards                |
+| Navbar simplification + scrollspy                              | Done        | Rating block removed; aria-current active indicator                                |
+| Direct gym-voice copy                                          | Done        | Validator blocks listing-analysis phrases                                          |
+| Membership panel + chips                                       | Done        | No implied plans/prices                                                            |
+| Combined enquiry/visit form                                    | Done        | src/lib/combinedForm.ts + 10 tests; Sunday/elapsed preserved                       |
+| Calculators collapsed                                          | Done        | Closed-by-default Fitness Tools details; 18+ safety kept                           |
+| Self-hosted images                                             | Done (code) | 20 WebP, 731 KB, CSP img-src self; binaries need web upload                        |
+| SEO title/description/ExerciseGym                              | Done        | Validator checks title + schema types                                              |
+| Telugu WhatsApp link                                           | Done        | Contact + footer; full toggle Blocked on native review                             |
+| Real photos/pricing/trainers/trial/domain/Search Console/video | Blocked     | Owner inputs — never fabricated                                                    |
+| Screenshots recapture                                          | Partial     | Existing shots predate v4; recapture after deploy                                  |

@@ -1,15 +1,15 @@
 import './styles/main.css';
-import { initDropdown, initNav } from './ui/nav';
+import { initDropdown, initNav, initScrollspy } from './ui/nav';
 import { initReveal } from './ui/reveal';
 import { initOpenStatus } from './ui/openStatus';
-import { initEnquiryForm, initMembershipLinks } from './ui/enquiryForm';
+import { initCombinedForm, initMembershipLinks } from './ui/enquiryForm';
 import {
   initGallery,
   initMapFacade,
   initReviewCarousel,
   initTrainingFilter,
 } from './ui/interactions';
-import { initCalculator, initVisitForm } from './ui/tools';
+import { initCalculator } from './ui/tools';
 
 /**
  * Composition root. The page is complete static HTML; each module
@@ -19,6 +19,7 @@ import { initCalculator, initVisitForm } from './ui/tools';
 function boot(): void {
   initNav();
   initDropdown();
+  initScrollspy();
   initOpenStatus();
   initReveal();
   initTrainingFilter();
@@ -27,8 +28,7 @@ function boot(): void {
   initMapFacade();
   initMembershipLinks();
   initCalculator();
-  initVisitForm();
-  initEnquiryForm();
+  initCombinedForm();
 
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());

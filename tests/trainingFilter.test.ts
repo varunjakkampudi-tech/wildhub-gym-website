@@ -8,7 +8,7 @@ describe('matchesGoal', () => {
 
   it('matches declared goals only', () => {
     expect(matchesGoal('strength muscle', 'strength')).toBe(true);
-    expect(matchesGoal('strength muscle', 'fat-loss')).toBe(false);
+    expect(matchesGoal('strength muscle', 'conditioning')).toBe(false);
     expect(matchesGoal('beginner', 'beginner')).toBe(true);
     expect(matchesGoal('', 'beginner')).toBe(false);
   });
@@ -20,7 +20,7 @@ describe('matchesGoal', () => {
 
 describe('isTrainingGoal', () => {
   it('accepts known goals and rejects others', () => {
-    expect(isTrainingGoal('fat-loss')).toBe(true);
+    expect(isTrainingGoal('conditioning')).toBe(true);
     expect(isTrainingGoal('cardio')).toBe(false);
     expect(isTrainingGoal('')).toBe(false);
   });

@@ -53,7 +53,7 @@
       "settings": {
         "chromeFlags": "--no-sandbox --disable-gpu"
       },
-      "startServerCommand": "python3 -m http.server 4173 --directory dist",
+      "startServerCommand": "node scripts/serve-dist.mjs",
       "startServerReadyPattern": "Serving HTTP",
       "url": ["http://localhost:4173/index.html"]
     },

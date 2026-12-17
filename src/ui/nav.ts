@@ -57,3 +57,56 @@ export function initDropdown(): void {
     if (isOpen() && next && !toggle.closest('.nav-dropdown')?.contains(next)) setOpen(false);
   });
 }
+
+/**
+ * Scrollspy: mark the nav link for the section in view
+ * (aria-current + lime underline). Also opens the collapsed Fitness
+ * Tools <details> when a #tools link is followed, so the calculator
+ * is never hidden behind a closed disclosure after navigation.
+ */
+export function initScrollspy(): void {
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(
+      '.main-nav a[href^="#"], .mobile-menu a[href^="#"]',
+    ),
+  );
+  const byId = new Map<string, HTMLAnchorElement[]>();
+  for (const link of links) {
+    const id = link.getAttribute('href')?.slice(1) ?? '';
+    if (id) byId.set(id, [...(byId.get(id) ?? []), link]);
+  }
+  const sections = [...byId.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  if ('IntersectionObserver' in window && sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const [id, idLinks] of byId) {
+            for (const link of idLinks) {
+              const active = id === entry.target.id;
+              link.classList.toggle('is-active', active);
+              if (active) link.setAttribute('aria-current', 'true');
+              else link.removeAttribute('aria-current');
+            }
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  const tools = document.querySelector<HTMLDetailsElement>('[data-tools-details]');
+  if (tools) {
+    const openIfTargeted = (): void => {
+      if (window.location.hash === '#tools') tools.open = true;
+    };
+    openIfTargeted();
+    window.addEventListener('hashchange', openIfTargeted);
+    document
+      .querySelectorAll<HTMLAnchorElement>('a[href="#tools"]')
+      .forEach((link) => link.addEventListener('click', () => (tools.open = true)));
+  }
+}

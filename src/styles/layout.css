@@ -1,7 +1,7 @@
 @layer layout {
   .container {
     /* Fluid gutters: ~18px mobile, ~27px tablet, ~48px desktop */
-    width: min(var(--container), 100% - clamp(2.25rem, 7vw, 7rem));
+    width: min(var(--container), 100% - (2 * var(--page-padding)));
     margin-inline: auto;
   }
 
@@ -51,7 +51,15 @@
 
   .grid {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--card-gap);
+  }
+
+  /* Grid items must be allowed to shrink below their min-content,
+     otherwise a wide child (e.g. the hours table) forces the whole
+     track — and page — wider than a 320px viewport. */
+  .grid > *,
+  .split > * {
+    min-width: 0;
   }
 
   .grid--2 {
@@ -59,7 +67,17 @@
   }
 
   .grid--3 {
-    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 36rem) {
+    .grid--3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   /* Training zones: 1 / 2 / 4 balanced columns (8 cards = 4x2 desktop,
@@ -80,6 +98,7 @@
 
   .split {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
   }
@@ -109,7 +128,7 @@
   }
 
   .site-header.is-scrolled {
-    background: rgb(10 10 10 / 0.88);
+    background: rgb(8 8 8 / 0.86);
     backdrop-filter: blur(14px);
     border-bottom-color: var(--line);
   }
@@ -128,7 +147,7 @@
     text-decoration: none;
     color: var(--text);
     font-family: var(--font-display);
-    font-size: 1.45rem;
+    font-size: 1.6rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -231,7 +250,8 @@
   }
 
   .main-nav a:hover::after,
-  .main-nav a:focus-visible::after {
+  .main-nav a:focus-visible::after,
+  .main-nav a.is-active::after {
     transform: scaleX(1);
     transform-origin: left;
   }
@@ -333,7 +353,7 @@
 
   .footer-grid h3 {
     font-size: 1.15rem;
-    color: var(--volt);
+    color: var(--text);
     margin-bottom: 1rem;
   }
 

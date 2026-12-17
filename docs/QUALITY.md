@@ -291,3 +291,44 @@ repetition trimmed, mobile Lighthouse CI gate added (Perf ≥0.90).
 58 unit tests; validator guards caption/floating-button/rating-claim.
 Screenshots to recapture after v3.2 deploy. Full disposition:
 docs/PRODUCTION_CHECKLIST.md §13.
+
+### v3.3 mobile CLS / overflow fix (2026-12-17)
+
+First mobile LHCI run: Performance 0.74, CLS 0.2607 (identical all
+3 runs) while PageSpeed mobile measured CLS 0.008. Reproduced
+locally with headless Chrome + delayed webfonts: CLS 0.277, single
+shift at font swap — fallback sans wrapped the hero headline to
+3 lines, Anton to 2, hero shrank ~54px, shifting hero media +
+feature strip. Fix: self-hosted Anton/Manrope latin subsets
+(same-origin, `src/styles/fonts.css`) + metric-matched local
+fallbacks (`size-adjust`) + nowrap headline lines + reserved
+hero sub/rating/meta heights, reserved form-slot heights
+(hidden-until-JS forms), reserved review-carousel controls,
+hero image preload. Result with fonts artificially delayed 900ms:
+CLS 0.0042 at 412px, 0.0074 at 320px. Local LHCI mobile (1 run,
+headless Chrome): Performance 0.94, CLS 0.0042, LCP 1.62s
+(console-error audit fails locally only because Pexels is blocked
+in this sandbox). LHCI now serves `dist` via
+`scripts/serve-dist.mjs` (gzip + immutable hashed assets, GitHub
+Pages parity; python http.server served 116 kB HTML uncompressed
+vs 19 kB gzipped in production). Thresholds unchanged.
+
+Also fixed: 320px horizontal overflow (page 330px — timings split
+grid track forced by hours-table min-content; `minmax(0,1fr)`
+tracks, `min-width:0` grid items, fixed-layout hours table,
+wrapping summary rows; scrollWidth now 320 at 320px viewport) and
+mobile hero meta (2-row grid, separator dots hidden when stacked,
+body/hero bottom clearance for the sticky action bar + safe area).
+CI re-run pending parent push (binary woff2 files need web upload).
+
+### v4.0 external-review consolidation (2026-12-17)
+
+External review #2 scored v3.3 7.6/10 (qualitative). v4.0 fixes every
+code-fixable item; disposition in
+docs/reviews/2026-12-17-external-review-2.md. Evidence: 68/68 tests,
+validator green with new guards (no Pexels host, no listing-analysis
+copy), built HTML 77.74 kB (gzip 14.94), CSS 37.47 kB (gzip 8.55),
+JS 19.94 kB (gzip 7.06), self-hosted images 731 KB total.
+Sections 15 → 11, DOM ≈922 → ≈646 nodes. Page-height/Lighthouse
+re-measurement pending parent live verification — not claimed here.
+Screenshots predate v4 and must be recaptured after deploy.

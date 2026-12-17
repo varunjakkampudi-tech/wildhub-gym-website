@@ -3,6 +3,71 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [4.0.0] — 2026-12-17
+
+External review #2 (7.6/10) — "fix all issues". Full disposition:
+docs/reviews/2026-12-17-external-review-2.md.
+
+### Changed
+
+- Page consolidated 15 → 11 sections: feature strip + About merged
+  into one Why section; hours + location combined; booking + enquiry
+  merged into one form (visit interest reveals date/slot, same
+  Sunday/elapsed IST validation, pure logic + tests in
+  `src/lib/combinedForm.ts`); calculators collapsed into a
+  closed-by-default Fitness Tools disclosure; membership cards/table
+  replaced by one panel + enquiry chips; final-CTA duplication
+  removed; training 8 → 6 image-led cards, gallery 8 → 6.
+  Built HTML 117.4 → 77.7 kB, DOM ≈922 → ≈646 nodes.
+- Hero: "Get Membership Fees" primary CTA, shorter subcopy, glow
+  halved, stronger left gradient, separate mobile crop, tidy
+  rating/Open-Now meta. Navbar: rating block removed, scrollspy
+  active indicator, larger logo.
+- Direct gym voice copy; reviews "What our members say" with
+  paraphrase labelling. Validator blocks listing-analysis phrases.
+- Palette tokens #080808/#101010/#161616/#CCFF00/#F5F5F5/#B5B5B5/
+  #292929, lime ~5% accent discipline, spacing tokens
+  (--section-space/--card-gap/--page-padding), type scale per review.
+- SEO title/description updated; HealthClub + ExerciseGym schema.
+- Telugu WhatsApp enquiry link (contact + footer); full toggle
+  deferred pending native review.
+
+### Added
+
+- Self-hosted photography: 9 verified Pexels photos optimised to 20
+  responsive WebP variants in `public/images/` (731 KB total).
+  CSP `img-src 'self' data:`; privacy notice updated — no Pexels
+  cookie. Photos remain labelled illustrative until owner supplies
+  real photography.
+
+## [3.3.0] — 2026-12-17
+
+Mobile Lighthouse CLS fix + 320px overflow + hero meta.
+
+### Fixed
+
+- Mobile LHCI CLS 0.2607 / Performance 0.74: root cause was the late
+  Google Fonts swap — fallback sans wrapped the hero headline to
+  3 lines, Anton to 2, shrinking the hero ~54px and shifting hero
+  media + feature strip. Fonts are now self-hosted latin subsets
+  (`src/assets/fonts/`, OFL) with metric-matched local fallbacks,
+  nowrap headline lines, and reserved hero sub/rating/meta heights.
+  Verified with 900ms-delayed fonts: CLS 0.0042 (412px), 0.0074
+  (320px); local LHCI mobile Performance 0.94, CLS 0.0042.
+- Reserved heights for hidden-until-JS forms (form slots) and the
+  review-carousel controls so JS reveals cannot shift content.
+- 320px horizontal overflow (330px page): split/grid tracks now
+  `minmax(0,1fr)` with `min-width:0` items; hours table fixed
+  layout with wrapping cells; summary rows wrap.
+- Mobile hero meta: 2-row grid (status, then call + directions),
+  separator dots hidden when stacked, sticky-bar + safe-area
+  clearance for hero/body bottom.
+- Hero image preloaded (`imagesrcset` matching the `<img>`),
+  reserved media layer keeps a tonal placeholder while loading.
+- LHCI serves dist via `scripts/serve-dist.mjs` (gzip, GitHub Pages
+  parity) instead of uncompressed python http.server. Thresholds
+  unchanged. CSP tightened: `font-src 'self'`, no Google Fonts.
+
 ## [3.2.0] — 2026-12-17
 
 Bro re-review of v3.1 (8.7/10, conditional approval): WH-11..WH-17

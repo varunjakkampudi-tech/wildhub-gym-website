@@ -1,5 +1,4 @@
 import { isTrainingGoal, matchesGoal, type TrainingGoal } from '../lib/trainingFilter';
-import { whatsappLink } from '../lib/whatsapp';
 
 const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -34,16 +33,6 @@ export function initTrainingFilter(): void {
       const goal = button.dataset.goalFilter ?? 'all';
       if (isTrainingGoal(goal)) apply(goal);
     });
-  });
-
-  // Per-card "Ask trainer" WhatsApp CTAs with intent-specific text.
-  document.querySelectorAll<HTMLAnchorElement>('[data-training-intent]').forEach((link) => {
-    const intent = link.dataset.trainingIntent;
-    if (intent) {
-      link.href = whatsappLink(
-        `Hi WILDHUB Gym! I'm interested in ${intent}. Please guide me on how to start and share membership details.`,
-      );
-    }
   });
 }
 

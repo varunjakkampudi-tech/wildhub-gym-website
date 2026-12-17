@@ -6,15 +6,6 @@ import {
   type CalculatorErrors,
   type CalculatorInput,
 } from '../lib/calculators';
-import {
-  formatVisitDate,
-  nowMinutesInGymTimeZone,
-  slotLabel,
-  slotsForDate,
-  todayIsoInGymTimeZone,
-  validateVisit,
-  type VisitErrors,
-} from '../lib/booking';
 import { whatsappLink } from '../lib/whatsapp';
 
 function renderErrors(
@@ -146,77 +137,5 @@ export function initCalculator(): void {
       waCta.href = whatsappLink(message);
       waCta.hidden = false;
     }
-  });
-}
-
-const VISIT_FIELDS = ['visitName', 'visitDate', 'visitSlot', 'visitGoal'] as const;
-
-/** Book-a-visit request → WhatsApp message for gym confirmation. */
-export function initVisitForm(): void {
-  const form = document.querySelector<HTMLFormElement>('[data-visit-form]');
-  if (!form) return;
-  form.hidden = false; // ships hidden: no native-GET submit without JS
-  const status = form.querySelector<HTMLElement>('[data-visit-status]');
-  clearErrorsOnEdit(form, status);
-  const dateInput = form.elements.namedItem('visitDate') as HTMLInputElement | null;
-  const slotSelect = form.elements.namedItem('visitSlot') as HTMLSelectElement | null;
-  if (dateInput) dateInput.min = todayIsoInGymTimeZone();
-
-  // Offer only slots that exist for the chosen date: Sunday shows
-  // morning slots only, and today's elapsed slots are removed.
-  const refreshSlots = (): void => {
-    if (!dateInput || !slotSelect) return;
-    const allowed = new Set(
-      slotsForDate(dateInput.value, todayIsoInGymTimeZone(), nowMinutesInGymTimeZone()),
-    );
-    let selectedStillValid = false;
-    slotSelect.querySelectorAll<HTMLOptionElement>('option[value]').forEach((option) => {
-      if (option.value === '') return;
-      const ok = allowed.has(Number(option.value));
-      option.hidden = !ok;
-      option.disabled = !ok;
-      if (ok && option.selected) selectedStillValid = true;
-    });
-    if (!selectedStillValid) slotSelect.value = '';
-  };
-  dateInput?.addEventListener('change', refreshSlots);
-  refreshSlots();
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const input = {
-      name: String(data.get('visitName') ?? ''),
-      date: String(data.get('visitDate') ?? ''),
-      slotMinutes: Number(data.get('visitSlot')),
-      goal: String(data.get('visitGoal') ?? ''),
-    };
-    const rawErrors: VisitErrors = validateVisit(
-      input,
-      todayIsoInGymTimeZone(),
-      nowMinutesInGymTimeZone(),
-    );
-    const errors: Record<string, string | undefined> = {
-      visitName: rawErrors.name,
-      visitDate: rawErrors.date,
-      visitSlot: rawErrors.slot,
-      visitGoal: rawErrors.goal,
-    };
-    renderErrors(form, errors, VISIT_FIELDS);
-    if (Object.keys(rawErrors).length > 0) {
-      if (status) status.textContent = 'Please fix the highlighted fields and try again.';
-      focusFirstInvalid(form, errors, VISIT_FIELDS);
-      return;
-    }
-    if (status) {
-      status.textContent = 'Opening WhatsApp — the gym will confirm your visit there.';
-    }
-    const message = [
-      `Hi WILDHUB Gym! I'm ${input.name.trim()}.`,
-      `I would like to visit the gym on ${formatVisitDate(input.date)} at ${slotLabel(input.slotMinutes)}.`,
-      `My goal: ${input.goal.trim()}.`,
-      'Please confirm if this time works. Thank you!',
-    ].join('\n');
-    window.open(whatsappLink(message), '_blank', 'noopener');
   });
 }

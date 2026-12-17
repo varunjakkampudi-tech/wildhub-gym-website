@@ -19,6 +19,8 @@ Call/WhatsApp **+91 98488 84752**
 
 ![WILDHUB Gym website — desktop](docs/screenshots/desktop-home.jpg)
 
+> Screenshots show the v3 design; recapture after the v4.0 deploy.
+
 | Tablet                                      | Mobile                                      |
 | ------------------------------------------- | ------------------------------------------- |
 | ![Tablet](docs/screenshots/tablet-home.jpg) | ![Mobile](docs/screenshots/mobile-home.jpg) |

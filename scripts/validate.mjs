@@ -44,32 +44,41 @@ const REQUIRED = [
   'application/ld+json',
   'Content-Security-Policy',
   'data-open-status',
-  'data-enquiry-form',
+  'data-combined-form',
   'og-image.png',
   'data-goal-filter',
   'data-gallery-item',
   'data-lightbox',
   'data-calculator-form',
-  'data-visit-form',
   'See Real Gym Photos on Google Maps',
   'Pexels', // illustrative-image credit
-  // v3 reference-design composition
+  // v4 consolidation (external review 2026-12-17)
   'Enquire on WhatsApp',
-  'Start Your Journey',
+  'Get Membership Fees', // specific primary CTA (was Start Your Journey)
+  'Get Latest Fees on WhatsApp',
   'Book a Visit',
-  'feature-strip',
+  'Why train at',
+  'What our',
+  'members say',
+  'Find your',
+  'Fitness Tools',
+  'data-tools-details', // calculators collapsed by default
+  'data-interest="Book a visit"', // visit preselect links
+  'images/battle-ropes-1200.webp', // self-hosted hero (was Pexels CDN)
+  'WILDHUB Gym Bhimavaram | Near SRKR College, Chinnamiram', // v4 title
+  'తెలుగులో అడగండి', // Telugu WhatsApp enquiry option
   'Strength Training',
-  'Guided Training',
   'data-dropdown-toggle',
-  '4164507', // verified battle-ropes hero photo
   // v3.1 hardening guards
   'For adults 18+',
   'data-map-load', // click-to-load map facade (no iframe until tapped)
   'no first-party cookies', // accurate privacy notice
   'Training Guidance',
-  'Ask about monthly membership',
+  'data-membership-intent', // enquiry chips, no implied plans
   // v3.2 Bro re-review guards
   'Battle rope conditioning (illustrative)', // WH-11 caption matches photo 4164507
+  'rel="preload"', // hero image preload (v3.3)
+  'form-slot', // reserved form height, no reveal shift (v3.3)
   'personalised or medical advice', // WH-14 calculator framing
 ];
 for (const needle of REQUIRED) {
@@ -97,6 +106,12 @@ const FORBIDDEN = [
   /wa-float|data-wa-float/, // WH-12: floating WhatsApp removed (overlap)
   /every review five stars/i, // rating claim kept only in Reviews, substantiated
   /e\.g\.\s*Varun|placeholder="[^"]*Varun/i, // owner name must not appear in the app UI
+  /fonts\.googleapis\.com|fonts\.gstatic\.com/, // fonts self-hosted (v3.3 CLS fix); late swap shifted hero
+  /images\.pexels\.com/, // photos self-hosted (v4): no Pexels CDN/cookie
+  /most-mentioned|Listing photos show|members praise|most-praised/i, // direct gym voice only
+  /Start Your Journey/, // replaced by specific Get Membership Fees CTA
+  /feature-strip/, // merged into Why WILDHUB (v4)
+  /Loved by every reviewer/i, // replaced by What our members say
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
@@ -109,8 +124,9 @@ if (ldMatch) {
   try {
     const ld = JSON.parse(ldMatch[1]);
     const graph = Array.isArray(ld['@graph']) ? ld['@graph'] : [ld];
-    const club = graph.find((n) => n['@type'] === 'HealthClub');
+    const club = graph.find((n) => [n['@type']].flat().includes('HealthClub'));
     check(Boolean(club), 'JSON-LD HealthClub node missing');
+    check([club?.['@type']].flat().includes('ExerciseGym'), 'JSON-LD ExerciseGym type missing');
     check(club?.telephone === '+919848884752', 'JSON-LD telephone mismatch');
     check(!('aggregateRating' in club), 'JSON-LD must not carry aggregateRating');
     check(club?.geo?.latitude === 16.542769, 'JSON-LD geo latitude mismatch');
@@ -150,7 +166,7 @@ for (const file of [
 // No-JS form privacy: every form ships hidden (JS reveals it) so it can
 // never native-GET submit personal data into the URL, and each is
 // followed by a <noscript> direct-contact fallback.
-for (const attr of ['data-calculator-form', 'data-visit-form', 'data-enquiry-form']) {
+for (const attr of ['data-calculator-form', 'data-combined-form']) {
   const formTag = html.match(new RegExp(`<form[^>]*${attr}[^>]*>`))?.[0] ?? '';
   check(formTag.includes('hidden'), `${attr} must ship hidden (no-JS GET-submit guard)`);
 }

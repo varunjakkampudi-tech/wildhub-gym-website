@@ -1,6 +1,7 @@
 /* Cascade layer order — later layers win at equal specificity. */
 @layer tokens, base, layout, components, animations, utilities;
 
+@import './fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './layout.css';

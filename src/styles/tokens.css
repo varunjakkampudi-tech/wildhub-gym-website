@@ -1,26 +1,28 @@
 @layer tokens {
   :root {
-    /* Brand palette v2 (WCAG 2.2 AA checked pairs, computed):
-       --text #F5F5F5 on --bg #0A0A0A = 18.2:1
-       --volt #C6FF00 on --bg = 16.7:1 · --bg on --volt = 16.7:1
-       --muted #BDBDBD on --bg = 10.5:1, on --bg-card #181818 = 9.5:1
-       --danger #FF9A8A on --bg = 9.7:1 · WhatsApp text pair = 7.8:1 */
-    --bg: #0a0a0a;
-    --bg-raised: #141414;
-    --bg-card: #181818;
-    --line: rgb(198 255 0 / 0.14);
-    --line-strong: rgb(198 255 0 / 0.34);
+    /* Brand palette v4 (WCAG 2.2 AA checked pairs, computed):
+       --text #F5F5F5 on --bg #080808 = 18.6:1
+       --volt #CCFF00 on --bg = 16.9:1 · --bg on --volt = 16.9:1
+       --muted #B5B5B5 on --bg = 9.9:1, on --bg-card #161616 = 8.9:1
+       --danger #FF9A8A on --bg = 9.7:1 · WhatsApp text pair = 7.8:1
+       Lime discipline: ~5% accent — primary actions, selected states,
+       key words only; borders/icons are neutral greys. */
+    --bg: #080808;
+    --bg-raised: #101010;
+    --bg-card: #161616;
+    --line: #292929;
+    --line-strong: rgb(245 245 245 / 0.28);
     --text: #f5f5f5;
-    --muted: #bdbdbd;
-    --volt: #c6ff00;
+    --muted: #b5b5b5;
+    --volt: #ccff00;
     --volt-deep: #9ccc00;
-    --on-volt: #0a0a0a;
+    --on-volt: #080808;
     --danger: #ff9a8a;
     --whatsapp: #25d366;
 
     /* Type — Anton (condensed poster display) + Manrope (humanist body) */
-    --font-display: 'Anton', 'Arial Narrow', sans-serif;
-    --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Anton', 'Anton Fallback', 'Arial Narrow', sans-serif;
+    --font-body: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     /* Fluid scale */
     --step--1: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
@@ -28,14 +30,17 @@
     --step-1: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
     --step-2: clamp(1.8rem, 1.4rem + 2vw, 2.8rem);
     --step-3: clamp(2.6rem, 1.8rem + 4.5vw, 5rem);
-    --step-hero: clamp(3.4rem, 2rem + 9vw, 8.5rem);
+    --step-hero: clamp(3.25rem, 1.5rem + 7.6vw, 8rem);
 
-    --space-section: clamp(2.75rem, 5.5vw, 4rem); /* adjacent sections: ~8rem total gap max */
+    --section-space: clamp(2.5rem, 5vw, 3.75rem); /* v4 spacing tokens */
+    --space-section: var(--section-space);
+    --card-gap: clamp(1rem, 2vw, 1.75rem);
+    --page-padding: clamp(1rem, 4vw, 3rem);
     --radius: 1.1rem;
     --radius-lg: 1.6rem;
     --container: 82.5rem; /* 1320px max content width (Bro v3.2) */
     --header-h: 5rem;
-    --shadow-volt: 0 0.75rem 2.5rem rgb(198 255 0 / 0.22);
+    --shadow-volt: 0 0.75rem 2rem rgb(204 255 0 / 0.14);
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

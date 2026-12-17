@@ -9,3 +9,5 @@ Recapture after v3.2 deploy (hero/gutter refinement) — maintainer task.
 
 Hero photos are illustrative Pexels stock (labelled on the site); replace
 these captures when real gym photography is added. Keep each file < 500 KB.
+
+Note: captures predate v4.0.0 — recapture desktop/tablet/mobile after deploy.
