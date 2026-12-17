@@ -91,6 +91,45 @@ claim before that would be fabrication.
 - [x] Sunday booking restricted to morning slots (unit-tested)
 - [x] Calculator boundaries + BMR floor for fat-loss targets (unit-tested)
 
+### Measured Lighthouse (live v2, PageSpeed Insights, 2026-12-17)
+
+- Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 100
+  (CLS 0.023, improved from 0.109 in v1; FCP/LCP 1.7s; TBT 0)
+- Desktop: 100 / 100 / 100 / 100
+- Analysis: https://pagespeed.web.dev/analysis/https-varunjakkampudi-tech-github-io-wildhub-gym-website/svlzxfdti9j5bl2xh39sf2?form_factor=mobile
+- Follow-ups applied after measurement: duplicate hero download removed
+  (video poster dropped; hero img already present), training/gallery/about
+  images server-cropped to display aspect with smaller srcset candidates,
+  pulse/eyebrow animations converted to transform/opacity only.
+  Google Fonts CSS remains render-blocking by design: the async pattern
+  needs an inline handler the strict CSP blocks, and self-hosting would
+  add binary font files; preload + preconnect are in place and the
+  measured mobile score is already 99. Re-measure after these fixes deploy.
+
+### Live-QA fixes (2026-12-17, evidence: live desktop QA screenshots + local `npm run check`)
+
+- [x] Training-card text contrast: stronger scrim gradient + image
+      darkening + text shadow on every zone card (bright-window photo was
+      washing out white text); gallery captions similarly strengthened
+- [x] Membership comparison moved inside the section container (was flush
+      to viewport edges); table scrolls horizontally inside its container
+      on mobile, keyboard-focusable scroll region
+- [x] Section spacing rhythm tightened (`--space-section` max 8rem →
+      4rem per side; adjacent-section gaps no longer disconnected)
+- [x] Untouched form fields no longer present as invalid: `required`
+      replaced with `aria-required` + "(required)" labels, `novalidate`
+      kept, `aria-invalid` set only after a submit attempt and cleared
+      on edit (enquiry, calculator and visit forms)
+- [x] Trust stats (5.0★, 43 reviews) render final values immediately —
+      numeric count-up removed so no misleading intermediate figures;
+      subtle entrance animation only, reduced-motion safe
+- [x] Hero media CLS hardening: reserved absolute media layer with
+      background + containment, aspect-ratio on hero/card images
+- [x] Google Fonts CSS preloaded (async stylesheet pattern avoided: it
+      needs an inline handler, which the strict CSP blocks)
+- [x] Image `sizes` capped to actual card widths; 640w hero candidate
+      added so mobile does not download the desktop hero
+
 ### To verify on the live site after deploy (maintainer)
 
 - [ ] Lighthouse (mobile + desktop): performance / accessibility /

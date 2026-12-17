@@ -25,7 +25,8 @@ function renderErrors(
       errorEl.textContent = message ?? '';
       errorEl.hidden = !message;
     }
-    input?.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (message) input?.setAttribute('aria-invalid', 'true');
+    else input?.removeAttribute('aria-invalid');
   }
 }
 

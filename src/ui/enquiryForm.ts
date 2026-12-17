@@ -31,7 +31,10 @@ export function initEnquiryForm(): void {
         errorEl.hidden = !message;
       }
       if (input) {
-        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+        // Only present an error state after a submit attempt; never mark
+        // untouched fields invalid.
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
       }
     }
   };
@@ -63,7 +66,18 @@ export function initEnquiryForm(): void {
     window.open(whatsappLink(buildEnquiryMessage(enquiry)), '_blank', 'noopener');
   });
 
-  form.addEventListener('input', () => {
+  form.addEventListener('input', (event) => {
     if (status) status.textContent = '';
+    // Clear a field's error as soon as the user edits it.
+    const target = event.target as HTMLElement;
+    const field = target.getAttribute('name');
+    if (field) {
+      target.removeAttribute('aria-invalid');
+      const errorEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+    }
   });
 }

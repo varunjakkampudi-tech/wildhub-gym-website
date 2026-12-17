@@ -11,7 +11,7 @@
 
   .section-head {
     max-width: 44rem;
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
   }
 
   .section-head h2 {

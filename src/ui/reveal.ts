@@ -1,5 +1,6 @@
 /**
- * Scroll-reveal + animated counters + hero parallax.
+ * Scroll-reveal + hero parallax. Trust stats render final values
+ * immediately (no numeric count-up that could mislead).
  * Progressive enhancement only: markup is fully visible without JS,
  * and everything here is disabled under prefers-reduced-motion.
  */
@@ -23,38 +24,6 @@ export function initReveal(): void {
     { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
   );
   items.forEach((item) => observer.observe(item));
-}
-
-export function initCounters(): void {
-  const counters = document.querySelectorAll<HTMLElement>('[data-count-to]');
-  if (counters.length === 0 || reducedMotion() || !('IntersectionObserver' in window)) return;
-
-  const animate = (el: HTMLElement): void => {
-    const target = Number(el.dataset.countTo ?? '0');
-    const decimals = Number(el.dataset.countDecimals ?? '0');
-    const duration = 1400;
-    const start = performance.now();
-    const tick = (now: number): void => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = (target * eased).toFixed(decimals);
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          animate(entry.target as HTMLElement);
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.4 },
-  );
-  counters.forEach((c) => observer.observe(c));
 }
 
 /** Subtle layered parallax on the hero (transform-only, rAF-throttled). */

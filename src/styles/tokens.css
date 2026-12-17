@@ -30,7 +30,7 @@
     --step-3: clamp(2.6rem, 1.8rem + 4.5vw, 5rem);
     --step-hero: clamp(3.4rem, 2rem + 9vw, 8.5rem);
 
-    --space-section: clamp(4.5rem, 10vw, 8rem);
+    --space-section: clamp(2.75rem, 5.5vw, 4rem); /* adjacent sections: ~8rem total gap max */
     --radius: 1.1rem;
     --radius-lg: 1.6rem;
     --container: 76rem;

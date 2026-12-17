@@ -1,6 +1,6 @@
 import './styles/main.css';
 import { initNav } from './ui/nav';
-import { initCounters, initParallax, initReveal } from './ui/reveal';
+import { initParallax, initReveal } from './ui/reveal';
 import { initOpenStatus } from './ui/openStatus';
 import { initEnquiryForm, initMembershipLinks } from './ui/enquiryForm';
 import {
@@ -22,7 +22,6 @@ function boot(): void {
   initOpenStatus();
   initHeroVideo();
   initReveal();
-  initCounters();
   initParallax();
   initTrainingFilter();
   initGallery();
