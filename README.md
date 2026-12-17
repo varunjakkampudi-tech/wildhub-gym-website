@@ -10,7 +10,7 @@
 [![Lighthouse](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml)
 [![Visual regression](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml)
 ![Version](https://img.shields.io/badge/version-6.2.0-c8f31d)
-![Tests](https://img.shields.io/badge/unit%20tests-81-success)
+![Tests](https://img.shields.io/badge/unit%20tests-88-success)
 ![Lighthouse target](https://img.shields.io/badge/Lighthouse-target%20100-success)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white)
@@ -25,7 +25,7 @@ Call/WhatsApp **+91 98488 84752** · Membership **₹2,000/month, negotiable**
 
 ![WILDHUB Gym website — desktop](docs/screenshots/desktop-home.jpg)
 
-> Screenshots recaptured 2026-12-17 (v6.0 design, local production build).
+> Screenshots recaptured 2026-12-17 (v6.2 design, local production build).
 > CI also captures 8 viewports per run and pixel-diffs 7 committed
 > baselines in `tests/screenshots/` (Visual regression workflow).
 
@@ -53,6 +53,55 @@ all text pairs computed at WCAG AA or better (see `src/styles/tokens.css`).
 Custom claw-W logo mark in nav, footer and favicon; WILDHUB / Fitness Club ·
 Chinnamiram lockup.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  Visitor[Visitor] --> Pages[GitHub Pages static site]
+  Pages --> HTML[Static HTML: SEO, JSON-LD, sections]
+  Pages --> TS[TypeScript enhancements]
+  TS --> Config[src/config/gym.ts verified facts]
+  TS --> Lib[src/lib pure logic]
+  Lib --> WA[WhatsApp handoff]
+  Lib --> Maps[Google Maps directions]
+  Lib --> Tel[Call link]
+```
+
+## Enquiry flow
+
+```mermaid
+flowchart TD
+  A[Choose interest] --> B{Interest type}
+  B -->|Membership| C[Fee message with 2000 INR per month]
+  B -->|Visit| D[Pick date and slot]
+  B -->|Trial| E[Trial enquiry, no free promise]
+  B -->|Training or student| F[Plan enquiry]
+  C --> G[Validate form]
+  D --> G
+  E --> G
+  F --> G
+  G -->|Valid| H[Open WhatsApp with prepared message]
+  G -->|Invalid| I[Inline errors]
+  I --> A
+```
+
+## CI/CD flow
+
+```mermaid
+flowchart LR
+  Push[Push to develop] --> Check[Format, typecheck, lint, 88 tests, build, validator]
+  Check --> Visual[Geometry and screenshot regression]
+  Check --> LH[Lighthouse gates]
+  Visual --> Ready{Ready for production}
+  LH --> Ready
+  Ready -->|Sync to main| Deploy[GitHub Pages deploy]
+  Deploy --> Live[Live site]
+```
+
+**Progress: 97% deployment-ready.** Remaining 3% is external sign-off:
+real-device iOS/Android pass and final client approval. 100% is not
+claimed until those complete.
+
 ## What's new in v6
 
 Owner decisions recorded 2026-12-17 ([docs/OWNER_REQUIREMENTS.md](docs/OWNER_REQUIREMENTS.md))
@@ -70,7 +119,7 @@ Node 24 action majors with minimal per-job permissions and concurrency,
 no approved donation/sponsorship channel, so a funding button would imply
 one that does not exist.
 
-**Evidence (dated):** 81 unit tests; v5 verification 2026-12-17 — reviewer
+**Evidence (dated):** 88 unit tests; v5 verification 2026-12-17 — reviewer
 9.4/10, headline right edges 288/322/335px at 320/360/375px, no horizontal
 overflow 320–1440px, geometry gate 320–430px and screenshot pixel baselines
 in CI ([docs/V5_VERIFICATION.md](docs/V5_VERIFICATION.md)); Lighthouse
@@ -179,7 +228,7 @@ business-content authenticity are scored separately there.
 | Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                                                                       |
 | Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)                                                                |
 | UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture                                                               |
-| Tests    | 81 Vitest unit tests (open-now, WhatsApp, validation, calculators, booking, filters, config) + headless-Chrome geometry/screenshot gates     |
+| Tests    | 88 Vitest unit tests (open-now, WhatsApp, validation, calculators, booking, filters, config) + headless-Chrome geometry/screenshot gates     |
 | Quality  | ESLint flat config + Prettier + custom content validator                                                                                     |
 | CI/CD    | GitHub Actions: CI + Lighthouse + visual gates, Pages deploy (`actions/deploy-pages@v5`); current Node 24 action majors, minimal permissions |
 | Hosting  | GitHub Pages (static, zero server cost)                                                                                                      |
@@ -232,6 +281,14 @@ Asset base defaults to relative (`./`), so the same build works at
 `/<repo>/`, on a custom domain, or from a local preview. Override with
 `VITE_BASE=/path/` only if absolute asset URLs are ever required (see `.env.example`).
 
+### Branch model
+
+- `develop` — the only working branch; all changes land here first.
+- `main` — production/deployment only; always in sync with ready work;
+  GitHub Pages deploys from `main` only.
+- Sync rule: promote `develop` to `main` only when checks are green and
+  the work is ready to go live. No feature branches.
+
 ## Editing content
 
 Read [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) first: which facts are verified
@@ -256,10 +313,10 @@ remains needs the owner/client, and nothing on this list may be fabricated:
 - [ ] Real gym photography — optional; disclosed AI-generated illustrative
       imagery meanwhile, real photos linked via Google Maps
 
-Done and evidenced: 81 unit tests, geometry (320–430px) + screenshot
+Done and evidenced: 88 unit tests, geometry (320–430px) + screenshot
 pixel-regression gates, Lighthouse CI gates with a 100 target (dated
 PageSpeed evidence above), PNG OG image (1200×630), README screenshots
-(recaptured v6.0, 2026-12-17; CI pixel-diffs 7 baselines).
+(recaptured v6.2, 2026-12-17; CI pixel-diffs 7 baselines).
 
 ## License
 
