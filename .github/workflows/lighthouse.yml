@@ -27,3 +27,16 @@ jobs:
       - run: npm run build
       - name: Run Lighthouse CI (desktop preset, 3 runs, median asserted)
         run: npx --yes @lhci/cli@0.15.x autorun
+  lighthouse-mobile:
+    name: Lighthouse quality gate (mobile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Run Lighthouse CI (mobile preset, 3 runs, median asserted)
+        run: npx --yes @lhci/cli@0.15.x autorun --config=.lighthouserc.mobile.json
