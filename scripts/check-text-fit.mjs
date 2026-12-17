@@ -245,7 +245,19 @@ async function main() {
     cdp?.close();
     chrome.kill('SIGTERM');
     server?.kill('SIGTERM');
-    rmSync(profileDir, { recursive: true, force: true });
+    // Chrome may still be flushing its profile; cleanup must never fail the
+    // geometry assertions (ENOTEMPTY race seen in CI run #1).
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    try {
+      rmSync(profileDir, {
+        recursive: true,
+        force: true,
+        maxRetries: 5,
+        retryDelay: 200,
+      });
+    } catch {
+      // Temp profile left behind in CI is harmless.
+    }
   }
 
   if (failures.length > 0) {
