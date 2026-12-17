@@ -4,7 +4,7 @@ Honest scoring, split into what engineering controls vs what only the gym
 owner can supply. Nothing here is marked verified without evidence; targets
 stay labelled as targets until measured on the deployed site.
 
-## Current status — v6.1.0 (2026-12-17)
+## Current status — v6.2.0 (2026-12-17)
 
 Owner decisions recorded 2026-12-17 (docs/OWNER_REQUIREMENTS.md) close the
 authenticity gaps that were publishable: membership **₹2,000/month,
@@ -17,6 +17,11 @@ final client approval and a real-device pass. Search Console VERIFIED
 2026-12-17 via owner Gmail; sitemap submitted (initial “Couldn't
 fetch” pending Google read). Google rating 5.0/43 re-verified on Maps
 2026-12-17. V6 re-review: 9.6/10, all six v5-open items closed.
+V6.1 deep review: **9.7/10**, no release-blocking defect; pricing
+correction verified (₹2,000/month the only advertised numerical price).
+v6.2.0: hero + membership CTAs read "Ask About Plans on WhatsApp".
+Remaining: real-device pass, sitemap processing confirmation, final
+client approval/social, custom domain deferred.
 
 Evidence: **81 unit tests**; geometry gate 320–430px (headline right
 edges 288/322/335px at 320/360/375px, no overflow 320–1440px) and

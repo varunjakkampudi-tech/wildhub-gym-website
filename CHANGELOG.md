@@ -3,6 +3,34 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [6.2.0] — 2026-12-17
+
+V6.1 deep review (independent review of live v6.1.0 commit `189cc67`,
+all four workflows green): **9.7/10**, up from 9.6/10; all three v6
+visual issues closed, **no release-blocking defect** in tested flows.
+
+### Changed
+
+- Hero CTA "Get Membership Fees" and membership-panel CTA "Get
+  Latest Fees" both now read **"Ask About Plans on WhatsApp"** — the
+  ₹2,000/month fee is already displayed, so the next action is asking
+  about plans. WhatsApp messages and pricing unchanged.
+
+### Docs
+
+- Pricing correction verified by reviewer: **₹2,000/month is the only
+  advertised numerical membership price** (visible copy, URL-decoded
+  WhatsApp links and structured data `2000`/`INR`); quarterly, annual,
+  student and personal training are enquiry options only.
+- Search Console verification file, `robots.txt` and `sitemap.xml`
+  independently confirmed HTTP 200; sitemap **processing** follow-up
+  remains (initial "Couldn't fetch" — submission and successful
+  processing are separate milestones).
+- Remaining before sign-off: real-device pass (iOS Safari + Android
+  Chrome WhatsApp handoff, sticky bar, gallery swipe), sitemap
+  processing confirmation, final client approval + social links,
+  custom domain deferred.
+
 ## [6.1.0] — 2026-12-17
 
 V6 re-review polish (independent review of live v6.0.0 commit `292e77d`:

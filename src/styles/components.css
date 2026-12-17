@@ -1435,6 +1435,11 @@
     .hero-ctas .btn--hero {
       flex: 1 1 100%;
     }
+    /* v6.2 longer CTA label stays on one line at 320px. */
+    .btn--hero {
+      padding-inline: 1.2rem;
+      font-size: 1rem;
+    }
     .hero-eyebrow {
       letter-spacing: 0.3em;
     }

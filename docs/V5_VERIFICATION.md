@@ -74,3 +74,37 @@ athlete brightened (right side only), gallery single disclosure + one
 Maps link, membership chips shortened. Remaining: custom domain later,
 client social, final client approval, real-device pass (iOS Safari +
 Android Chrome).
+
+## V6.1 deep review follow-up (2026-12-17)
+
+Independent deep review of live v6.1.0 (commit `189cc67`, CI / Deploy /
+Lighthouse / Visual regression all green): **9.7/10**, up from 9.6/10.
+All three v6 visual issues closed (desktop athlete visibility, single
+gallery disclosure, shorter membership chips); **no release-blocking
+defect** in tested flows. Headline re-measured fitting 320/360/375px
+(longer line right edges 288/322/335px), document width matched the
+viewport 320–1440px, trial entry point exercised at 320×568, no
+missing internal anchors.
+
+Pricing correction verified: **₹2,000/month is the only advertised
+numerical membership price** across visible copy, URL-decoded WhatsApp
+links and structured data (`2000` / `INR`); quarterly, annual, student
+and personal training are enquiry options. The earlier QA claim of
+published quarterly/annual prices was unsupported by the deployment.
+
+Search Console verification file, `robots.txt` and `sitemap.xml`
+independently confirmed HTTP 200. Sitemap **processing** remains a
+follow-up: initial "Couldn't fetch" recorded; submission and
+successful processing are separate milestones — recheck after Google's
+next read and update docs with the resulting status.
+
+v6.2.0 polish from the review's optional conversion suggestion: hero
+and membership-panel CTAs now read "Ask About Plans on WhatsApp"
+(monthly fee already displayed); WhatsApp messages/pricing unchanged.
+
+Remaining before sign-off: physical iOS Safari + Android Chrome pass
+(sticky Call/Chat/Directions, gallery swipe/close, visit + trial
+WhatsApp handoff message inspection), sitemap processing confirmation,
+final client approval and official social URLs, custom domain deferred.
+Release recommendation: keep live, proceed to real-device pass and
+client approval; no visual redesign reopened.

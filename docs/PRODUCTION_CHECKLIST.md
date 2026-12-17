@@ -1,7 +1,7 @@
 # WILDHUB Gym — Production Checklist
 
 Structured production-readiness checklist (CareerScope-style), created for v3
-(2026-12-17) and maintained through **v6.1.0** — §15 tracks the v4 re-review
+(2026-12-17) and maintained through **v6.2.0** — §15 tracks the v4 re-review
 (8.8/10) items V5-WH-01..49 and §17 tracks v6. Status values: **Done**
 (implemented + verified with evidence), **Deferred** (owner decision to do
 later / optional), **Pending** (named external step), **N/A** (not
@@ -365,3 +365,22 @@ docs/V5_VERIFICATION.md (V6 follow-up) and §16–§17 above.
 | Social accounts                                                                    | Deferred (client) | Client handles YouTube/Instagram; links only from client URLs                                                                               |
 | Final client approval                                                              | Pending (client)  | Sign-off on live site, incl. "certified trainers" wording                                                                                   |
 | Real-device pass                                                                   | Pending           | iOS Safari + Android Chrome: sticky bar, gallery swipe, trial/date, WhatsApp handoff                                                        |
+
+## 19. v6.1 deep review (9.7/10) + v6.2.0 polish (2026-12-17)
+
+Independent deep review of live v6.1.0 (commit `189cc67`, all four
+workflows green): **9.7/10** (up from 9.6/10). All three v6 visual
+issues closed; no release-blocking defect in tested flows. Pricing
+correction verified: ₹2,000/month is the only advertised numerical
+membership price (copy, decoded WhatsApp links, structured data);
+quarterly/annual/student/PT are enquiry options. Evidence:
+docs/V5_VERIFICATION.md (V6.1 deep review follow-up).
+
+| Item                                                              | Status           | Evidence / blocker                                                                                               |
+| ----------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| v6.2 polish: hero + membership CTAs "Ask About Plans on WhatsApp" | Done             | Fee already displayed; WhatsApp messages/pricing unchanged; validator count guard ≥2 + Get Latest Fees forbidden |
+| Search Console verification file / robots.txt / sitemap.xml       | Done             | Independently confirmed HTTP 200 by reviewer 2026-12-17                                                          |
+| Sitemap processing                                                | Pending (Google) | Submitted; initial "Couldn't fetch" — confirm successful read after Google's next fetch, then update docs        |
+| Real-device pass                                                  | Pending          | iOS Safari + Android Chrome: sticky Call/Chat/Directions, gallery swipe/close, visit + trial WhatsApp handoff    |
+| Final client approval + social links                              | Pending (client) | Approve live business copy (incl. "certified trainers"); official social URLs only if supplied                   |
+| Custom domain                                                     | Deferred (later) | Owner decision; GitHub Pages URL meanwhile                                                                       |

@@ -57,8 +57,7 @@ const REQUIRED = [
   'images/ai-trainer-600.webp',
   // v4 consolidation (external review 2026-12-17)
   'WhatsApp Us', // v5 shortened header CTA
-  'Get Membership Fees', // specific primary CTA (was Start Your Journey)
-  'Get Latest Fees',
+  'Ask About Plans on WhatsApp', // v6.2 hero + membership CTA (fee already published)
   'Book a Visit',
   'Why train at',
   'What our',
@@ -125,6 +124,13 @@ for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);
 }
 
+// v6.2: hero CTA and membership-panel CTA both read
+// 'Ask About Plans on WhatsApp' (monthly fee already displayed).
+check(
+  (html.match(/Ask About Plans on WhatsApp/g) || []).length >= 2,
+  'built HTML must carry Ask About Plans on WhatsApp in hero and membership panel',
+);
+
 const FORBIDDEN = [
   /lorem ipsum/i,
   /\bTODO\b/,
@@ -148,7 +154,8 @@ const FORBIDDEN = [
   /fonts\.googleapis\.com|fonts\.gstatic\.com/, // fonts self-hosted (v3.3 CLS fix); late swap shifted hero
   /images\.pexels\.com/, // photos self-hosted (v4): no Pexels CDN/cookie
   /most-mentioned|Listing photos show|members praise|most-praised/i, // direct gym voice only
-  /Start Your Journey/, // replaced by specific Get Membership Fees CTA
+  /Start Your Journey/, // replaced by specific CTA (now Ask About Plans on WhatsApp)
+  /Get Latest Fees/, // v6.2: monthly fee already published; CTA asks about plans
   /Fees aren't published|fees aren't published|aren't published online/, // v6 publishes monthly price
   /feature-strip/, // merged into Why WILDHUB (v4)
   /Loved by every reviewer/i, // replaced by What our members say
