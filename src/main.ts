@@ -10,6 +10,7 @@ import {
   initTrainingFilter,
 } from './ui/interactions';
 import { initCalculator } from './ui/tools';
+import { initImageFade } from './ui/images';
 
 /**
  * Composition root. The page is complete static HTML; each module
@@ -22,6 +23,7 @@ function boot(): void {
   initScrollspy();
   initOpenStatus();
   initReveal();
+  initImageFade();
   initTrainingFilter();
   initGallery();
   initReviewCarousel();

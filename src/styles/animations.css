@@ -119,3 +119,29 @@
     }
   }
 }
+
+@layer animations {
+  /* Lazy-image fade-in: only when JS booted (no-JS keeps images
+     fully visible), transform-free so layout never moves. */
+  .js-images img[loading='lazy'] {
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out);
+  }
+  .js-images img[loading='lazy'].is-loaded {
+    opacity: 1;
+  }
+  /* Static lime-tinted hero backdrop while the hero photo
+     downloads; the image covers it the moment it paints.
+     No loader, no artificial delay. */
+  .hero-media {
+    background:
+      radial-gradient(34rem 22rem at 88% 6%, rgb(204 255 0 / 0.1), transparent 62%),
+      linear-gradient(160deg, #1c1c1c, var(--bg) 70%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js-images img[loading='lazy'] {
+      opacity: 1;
+      transition: none;
+    }
+  }
+}

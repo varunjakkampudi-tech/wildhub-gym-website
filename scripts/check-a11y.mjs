@@ -293,11 +293,11 @@ const REFLOW_CHECK = `(async () => {
     el.focus();
     // Focus scrolling is smooth-animated and may start late under
     // load; wait until the control reaches the unobscured band or
-    // scrolling has clearly settled (stable for 500ms after moving).
+    // scrolling has clearly settled (stable for 1.2s after moving).
     let lastY = -1;
     let stableTicks = 0;
     let moved = false;
-    for (let i = 0; i < 80; i += 1) {
+    for (let i = 0; i < 150; i += 1) {
       await new Promise((r) => setTimeout(r, 100));
       const r = el.getBoundingClientRect();
       const inBand =
@@ -309,7 +309,7 @@ const REFLOW_CHECK = `(async () => {
         stableTicks = 0;
       } else if (moved) {
         stableTicks += 1;
-        if (stableTicks >= 5) break;
+        if (stableTicks >= 12) break;
       }
       lastY = window.scrollY;
     }

@@ -5,6 +5,16 @@ All notable changes to the WILDHUB Gym website. Format follows
 
 ## [Unreleased]
 
+## [6.7.0] — 2026-12-19
+
+- Mobile/tablet hero restyled to the selected dark, energetic
+  direction: athlete clearly visible, lime diagonal accent, glowing
+  primary CTA and glass rating strip, with headline contrast kept.
+  Desktop keeps the same theme, icons and fonts. Responsive
+  breakpoint audit (320–1440px, tablet evidence in
+  docs/screenshots/audit/): zero horizontal overflow, no clipped
+  text, navigation and sticky action bar correct at every width.
+
 ## [6.6.0] — 2026-12-19
 
 - Full UI audit across desktop and mobile viewports (evidence in
