@@ -5,6 +5,15 @@ All notable changes to the WILDHUB Gym website. Format follows
 
 ## [Unreleased]
 
+## [6.5.0] — 2026-12-18
+
+- Client sign-off pack (docs/CLIENT_SIGNOFF.md), domain migration
+  plan for wildhubgym.in (docs/DOMAIN_MIGRATION.md, purchase only
+  after approval), and physical-device verification protocol
+  (docs/DEVICE_VERIFICATION.md). Internal preparation complete;
+  remaining gates are external (client approval, real hardware,
+  sitemap processing) and stay named as pending.
+
 - Automated accessibility gate (`npm run test:a11y`): axe-core WCAG
   A/AA tags, manual label/alt/target/contrast checks, keyboard walk
   with visible-focus verification, 200%/400% zoom-equivalent reflow.
