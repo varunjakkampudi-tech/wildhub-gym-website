@@ -12,38 +12,53 @@
         min-height: 100svh;
         display: grid;
         place-items: center;
-        background: #0a0b08;
-        color: #f2f4ea;
-        font-family: system-ui, sans-serif;
+        background: #080808;
+        color: #f5f5f5;
+        font-family: 'Manrope', system-ui, sans-serif;
         text-align: center;
         padding: 2rem;
       }
       h1 {
-        font-size: clamp(4rem, 16vw, 9rem);
+        font-family: 'Anton', 'Arial Narrow', system-ui, sans-serif;
+        transform: skewX(-7deg);
+        font-size: clamp(5rem, 20vw, 10rem);
         margin: 0;
         letter-spacing: 0.02em;
       }
       h1 span {
-        color: #c8f31d;
+        color: #ccff00;
       }
       p {
-        color: #b7bda6;
+        color: #d8d8d8;
         font-size: 1.15rem;
+      }
+      body::after {
+        content: '';
+        position: fixed;
+        right: -4rem;
+        bottom: 14%;
+        width: 13rem;
+        height: 0.55rem;
+        background: #ccff00;
+        transform: rotate(-38deg);
+        box-shadow: 0 0 2rem rgb(204 255 0 / 0.45);
+        opacity: 0.9;
+        pointer-events: none;
       }
       a.btn {
         display: inline-block;
         margin: 0.5rem;
         padding: 0.9rem 1.8rem;
         border-radius: 999px;
-        background: #c8f31d;
+        background: #ccff00;
         color: #141a02;
         font-weight: 800;
         text-decoration: none;
       }
       a.ghost {
         background: transparent;
-        color: #f2f4ea;
-        border: 1px solid #c8f31d;
+        color: #f5f5f5;
+        border: 1px solid #ccff00;
       }
     </style>
   </head>
@@ -52,7 +67,7 @@
       <h1>4<span>0</span>4</h1>
       <p>
         That page skipped leg day — it doesn't exist.<br />WILDHUB Gym is open Mon–Sat 5 AM–9 PM,
-        Sun 6–10 AM.
+        Sun 6–10 AM. Membership ₹2,000/month, negotiable.
       </p>
       <p>
         <a class="btn" href="/wildhub-gym-website/">Back to Home</a>
