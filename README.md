@@ -9,7 +9,7 @@
 [![Deploy](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml)
 [![Lighthouse](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml)
 [![Visual regression](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml)
-![Version](https://img.shields.io/badge/version-6.2.0-c8f31d)
+![Version](https://img.shields.io/badge/version-6.3.0-c8f31d)
 ![Tests](https://img.shields.io/badge/unit%20tests-88-success)
 ![Lighthouse target](https://img.shields.io/badge/Lighthouse-target%20100-success)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
@@ -130,7 +130,7 @@ every category, CI gates are floors ([docs/PERFORMANCE_BUDGET.md](docs/PERFORMAN
 **Search Console:** VERIFIED 2026-12-17 via the owner Gmail account;
 sitemap submitted (initial “Couldn't fetch” pending Google's first
 read). V6 re-review: **9.6/10**, all six v5-open items closed.
-V6.1 deep review: **9.7/10**, no release-blocking defect; v6.2.0 CTA
+V6.1 deep review: **9.7/10**, no release-blocking defect; v6.3.0 CTA
 wording "Ask About Plans on WhatsApp".
 
 ## What's new in v5

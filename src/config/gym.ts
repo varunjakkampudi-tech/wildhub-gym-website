@@ -118,7 +118,7 @@ export interface OwnerPhoto {
   readonly caption?: string;
 }
 
-/** Real gym photography. Empty = illustrative stock stays labelled. */
+/** Real gym photography slots. */
 export const OWNER_PHOTOS: readonly OwnerPhoto[] = [];
 
 export interface PricingPlan {
