@@ -9,7 +9,9 @@ name: Visual regression
 #    (pixelmatch, 0.5% tolerance) against tests/screenshots/
 #    baselines via scripts/check-screenshots.mjs. On failure the
 #    actual/diff PNGs are uploaded as the visual-diff artifact.
-# Both drive headless Chrome over CDP (Node built-in WebSocket);
+# Accessibility (scripts/check-a11y.mjs) and end-to-end scenario
+# (scripts/check-e2e.mjs) gates run here too, where Chrome exists.
+# All drive headless Chrome over CDP (Node built-in WebSocket);
 # the only added devDeps are pngjs + pixelmatch for the diff.
 
 on:
@@ -61,6 +63,14 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run test:screenshots
+      - name: Check accessibility (axe, keyboard, zoom reflow)
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run test:a11y
+      - name: Check end-to-end scenarios
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run test:e2e
       - name: Upload visual diffs
         if: failure()
         uses: actions/upload-artifact@v7
