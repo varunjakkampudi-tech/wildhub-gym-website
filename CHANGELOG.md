@@ -5,6 +5,14 @@ All notable changes to the WILDHUB Gym website. Format follows
 
 ## [Unreleased]
 
+## [6.6.0] — 2026-12-19
+
+- Full UI audit across desktop and mobile viewports (evidence in
+  docs/screenshots/audit/): membership price block alignment fixed
+  (label, price and negotiable badge stack cleanly) and mobile hero
+  reserved height tightened so price, rating and status clear the
+  sticky action bar in the first viewport.
+
 ## [6.5.0] — 2026-12-18
 
 - Client sign-off pack (docs/CLIENT_SIGNOFF.md), domain migration

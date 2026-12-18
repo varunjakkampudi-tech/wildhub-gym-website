@@ -1571,7 +1571,7 @@
       width: 2.5rem;
     }
     .hero-sub {
-      min-height: calc(4 * 1.55em);
+      min-height: calc(3 * 1.55em);
     }
     .hero-rating {
       min-height: 4.9rem;
@@ -1946,6 +1946,9 @@
     .hero h1 {
       font-size: min(3.4rem, 12.7vw);
       line-height: 0.98;
+    }
+    .hero-sub {
+      min-height: calc(4 * 1.55em);
     }
   }
   /* Short phones (360×640, 375×667): hero must clear the sticky
@@ -2322,9 +2325,17 @@
   .membership-price {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.4rem 0.9rem;
+    align-items: center;
+    gap: 0.35rem 0.9rem;
     color: var(--text) !important;
+  }
+  .membership-price > span:first-child {
+    flex-basis: 100%;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: var(--step--1);
+    color: var(--muted);
   }
   .membership-price strong {
     font-family: var(--font-display);
