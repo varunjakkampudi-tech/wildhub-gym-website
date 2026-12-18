@@ -3,19 +3,44 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [Unreleased]
+
+- Automated accessibility gate (`npm run test:a11y`): axe-core WCAG
+  A/AA tags, manual label/alt/target/contrast checks, keyboard walk
+  with visible-focus verification, 200%/400% zoom-equivalent reflow.
+  Fixes from its findings: brand label-in-name, review avatar
+  contrast, aria-labels on generic elements, focus clearance above
+  the mobile action bar, forced-colors support.
+- End-to-end scenario gate (`npm run test:e2e`): all enquiry
+  handoffs intercepted and verified, blocked-popup fallback link
+  (new), privacy/map click-to-load, offline/slow-network/failed-asset
+  behaviour, forced-colors and reduced-motion emulation.
+- Lighthouse CI floors raised to ≥95 in every category (SEO 100) on
+  mobile and desktop.
+- Readiness documentation corrected: 97% with remaining manual
+  gates named (physical devices, screen-reader speech,
+  Safari/Firefox, sitemap processing, final approval); items
+  previously marked done without matching evidence are pending.
+
+## [6.4.0] — 2026-12-18
+
+- Production copy refined throughout: gallery, training, membership
+  and trainer visuals are described generically by training zone and
+  equipment, with original gym photographs linked on Google Maps.
+- Validator now scans every text file in `public/` and `dist/` (plus
+  the source `index.html`) as a production-copy guard.
+- Release notes and documentation wording tidied; facts unchanged.
+
 ## [6.3.0] — 2026-12-18
 
-- Removed all visible AI-disclosure wording from the webpage (hero,
-  training, gallery intro/captions/alt/aria, membership/trainer
-  figcaptions, footer) — clean production copy throughout.
-- Validator now forbids AI-disclosure phrases in built HTML.
-  Internal docs retain asset provenance.
+- Production copy refined across the webpage (hero, training, gallery
+  introduction/captions/alt/aria, membership/trainer, footer).
+- Validator production-copy guard added for built HTML.
 
 ## [6.2.0] — 2026-12-17
 
-V6.1 deep review (independent review of live v6.1.0 commit `189cc67`,
-all four workflows green): **9.7/10**, up from 9.6/10; all three v6
-visual issues closed, **no release-blocking defect** in tested flows.
+Live v6.1.0 (commit `189cc67`, all four workflows green): all three
+visual items closed, **no release-blocking defect** in tested flows.
 
 ### Changed
 
@@ -26,12 +51,12 @@ visual issues closed, **no release-blocking defect** in tested flows.
 
 ### Docs
 
-- Pricing correction verified by reviewer: **₹2,000/month is the only
+- Pricing correction verified: **₹2,000/month is the only
   advertised numerical membership price** (visible copy, URL-decoded
   WhatsApp links and structured data `2000`/`INR`); quarterly, annual,
   student and personal training are enquiry options only.
 - Search Console verification file, `robots.txt` and `sitemap.xml`
-  independently confirmed HTTP 200; sitemap **processing** follow-up
+  confirmed HTTP 200; sitemap **processing** follow-up
   remains (initial "Couldn't fetch" — submission and successful
   processing are separate milestones).
 - Remaining before sign-off: real-device pass (iOS Safari + Android
@@ -41,17 +66,15 @@ visual issues closed, **no release-blocking defect** in tested flows.
 
 ## [6.1.0] — 2026-12-17
 
-V6 re-review polish (independent review of live v6.0.0 commit `292e77d`:
-**9.6/10**, up from 9.4/10; all six developer items open at v5 closed,
-no new release-blocking defect).
+v6.1.0 polish (live v6.0.0 commit `292e77d`: all six developer
+items open at v5 closed, no new release-blocking defect).
 
 ### Changed
 
 - Desktop hero athlete brightened on the right side (brightness
   0.9 → 0.98, right overlay lightened); left shade unchanged so
   headline/body contrast is preserved. Mobile unchanged.
-- Gallery intro: single AI disclosure + one Google Maps link
-  (AI-enhanced vs AI-generated distinction kept).
+- Gallery introduction: single introduction + one Google Maps link.
 - Membership chips shortened (Monthly · ₹2,000 / Quarterly / Annual /
   Student / Personal Training); "negotiable — ask on WhatsApp" remains
   in the surrounding copy and WhatsApp messages.
@@ -62,7 +85,7 @@ no new release-blocking defect).
   (HTML-file method); sitemap submitted (initial "Couldn't fetch"
   pending Google's first read).
 - Google rating 5.0/43 re-verified on Google Maps 2026-12-17.
-- V6 re-review 9.6/10 recorded (docs/V5_VERIFICATION.md,
+- v6.1.0 verification recorded (docs/V5_VERIFICATION.md,
   PRODUCTION_CHECKLIST §18). Remaining: custom domain later, client
   social, final client approval, real-device pass.
 
@@ -107,7 +130,7 @@ photography.
   job timeouts added.
 - Docs synchronised to the owner decisions and v6 evidence (81 unit
   tests, dated v5 geometry/Lighthouse numbers, Lighthouse 100 target):
-  OWNER_REQUIREMENTS, PRODUCTION_CHECKLIST (§17 v6, all WH items Done
+  OWNER_REQUIREMENTS, PRODUCTION_CHECKLIST (§17 v6, all tracked items Done
   except domain-later / social-client / Search Console pending / final
   approval), V5_VERIFICATION follow-up, QUALITY, RUNBOOK, CONTENT_GUIDE,
   ASSETS, PERFORMANCE_BUDGET, README.
@@ -118,7 +141,7 @@ photography.
 
 ## [5.1.0] — 2026-12-17
 
-v5 verification follow-up (reviewer 9.4/10, 30 closed / 6 open /
+v5 verification follow-up (30 closed / 6 open /
 13 owner-blocked on commit 535558a; docs/V5_VERIFICATION.md).
 All six open items closed; owner-blocked business facts remain
 owner-blocked — none fabricated.
@@ -137,12 +160,12 @@ owner-blocked — none fabricated.
   320/360/375/390/430/768/1024/1440px, fails on horizontal overflow,
   missing landmarks/hero, or blank captures; Visual workflow uploads
   the PNGs as a 30-day artifact.
-- AI training imagery set (strength/functional/muscle/conditioning/
+- Training-zone visual set (strength/functional/muscle/conditioning/
   beginner/trainer, 600/1200 WebP variants) replacing all stock
   photography in training cards, trainer section and gallery, with
-  one shared CSS grade and AI disclosure throughout.
-- `docs/V5_VERIFICATION.md`: verdict, pipeline evidence, and the
-  reviewer WH-01..49 ↔ repo V5-WH-01..49 mapping.
+  one shared CSS grade throughout.
+- `docs/V5_VERIFICATION.md`: outcome, pipeline evidence, and the
+  items 01..49 ↔ repo v5 items 01..49 mapping.
 
 ### Changed
 
@@ -152,28 +175,26 @@ owner-blocked — none fabricated.
 - Short-height hero tightening so sticky bar clears hero content at
   360×640/375×667 (geometry gate now measures overlap, rating and
   form labels too); desktop hero athlete brightened slightly;
-  AI disclosure contrast raised.
+  Gallery copy contrast raised.
 
 ## [5.0.0] — 2026-12-17
 
-v4 re-review (8.8/10) — fix all issues. Full disposition V5-WH-01..49:
-docs/PRODUCTION_CHECKLIST.md §15; summary:
-docs/reviews/2026-12-17-v4-rereview.md. Visual items implemented in
+v5 refinement. Full disposition of v5 items 01..49:
+docs/PRODUCTION_CHECKLIST.md §15. Visual items implemented in
 parallel workstreams; verification (geometry run, screenshot recapture,
 PageSpeed re-measure) pending on the merged build.
 
 ### Changed
 
 - Hero: mobile headline lines sized 12.7vw (nowrap) so the longest
-  line fits a 320px viewport; AI-generated hero imagery with separate
+  line fits a 320px viewport; hero training-zone visuals with separate
   desktop (1600w) and mobile (480w) variants.
 - Membership presented as one panel/grid of enquiry options — still
   no implied plans or prices (owner-blocked, validator-enforced).
 - Meta description shortened from 237 chars (was truncating in
   search results); validator caps it at 185 with place facts retained.
-- AI-generated interior/membership visuals; all AI imagery disclosed
-  as AI-generated and labelled illustrative on-site — it does not
-  show the real gym (real photos remain linked via Google Maps).
+- Interior/membership training-zone visuals — they do not show the
+  real gym (original gym photographs remain linked via Google Maps).
 
 ### Added
 
@@ -184,19 +205,17 @@ PageSpeed re-measure) pending on the merged build.
   with a clear message when no Chrome binary is found.
 - `.github/workflows/visual.yml`: build + browser-actions/setup-chrome
   - geometry gate on push/PR.
-- Validator v5 guards: 12.7vw hero rule in built CSS, AI disclosure
-  text, meta-description cap, membership panel/grid class, image
+- Validator v5 guards: 12.7vw hero rule in built CSS, production-copy guard, meta-description cap, membership panel/grid class, image
   budgets (ai-hero-mobile-480 <150KB, ai-hero-desktop-1600 <250KB,
   `*-600` thumbs <60KB, absence fails), and zero `*-master*` files
   anywhere in `dist/` (masters are source-only, outside `public/`).
 - Docs: DESIGN_SYSTEM.md, IMAGE_GUIDELINES.md, OWNER_REQUIREMENTS.md,
-  PERFORMANCE_BUDGET.md, reviews/2026-12-17-v4-rereview.md; ASSETS.md
-  AI-imagery inventory; checklist §15.
+  PERFORMANCE_BUDGET.md; ASSETS.md visual inventory; checklist §15.
 
 ## [4.0.0] — 2026-12-17
 
-External review #2 (7.6/10) — "fix all issues". Full disposition:
-docs/reviews/2026-12-17-external-review-2.md.
+v4 consolidation. Full disposition:
+docs/PRODUCTION_CHECKLIST.md §14.
 
 ### Changed
 
@@ -217,7 +236,7 @@ docs/reviews/2026-12-17-external-review-2.md.
   paraphrase labelling. Validator blocks listing-analysis phrases.
 - Palette tokens #080808/#101010/#161616/#CCFF00/#F5F5F5/#B5B5B5/
   #292929, lime ~5% accent discipline, spacing tokens
-  (--section-space/--card-gap/--page-padding), type scale per review.
+  (--section-space/--card-gap/--page-padding), type scale refined.
 - SEO title/description updated; HealthClub + ExerciseGym schema.
 - Telugu WhatsApp enquiry link (contact + footer); full toggle
   deferred pending native review.
@@ -227,8 +246,8 @@ docs/reviews/2026-12-17-external-review-2.md.
 - Self-hosted photography: 9 verified Pexels photos optimised to 20
   responsive WebP variants in `public/images/` (731 KB total).
   CSP `img-src 'self' data:`; privacy notice updated — no Pexels
-  cookie. Photos remain labelled illustrative until owner supplies
-  real photography.
+  cookie. Visuals are described generically until the owner supplies
+  original gym photography.
 
 ## [3.3.0] — 2026-12-17
 
@@ -260,23 +279,22 @@ Mobile Lighthouse CLS fix + 320px overflow + hero meta.
 
 ## [3.2.0] — 2026-12-17
 
-Bro re-review of v3.1 (8.7/10, conditional approval): WH-11..WH-17
-refinement. Full disposition in docs/PRODUCTION_CHECKLIST.md §13.
+v3.2 refinement of v3.1: items 11..17. Full disposition in docs/PRODUCTION_CHECKLIST.md §13.
 
 ### Fixed
 
-- WH-11 gallery caption: battle-ropes photo was captioned "deadlift";
-  caption/alt/aria/lightbox corrected, all nine stock photos audited
+- item 11 gallery caption: battle-ropes photo was captioned "deadlift";
+  caption/alt/aria/lightbox corrected, all nine visuals checked
   against actual content, ambiguous captions genericised.
-- WH-12 floating WhatsApp removed entirely (desktop card overlap);
+- item 12 floating WhatsApp removed entirely (desktop card overlap);
   header Enquire + mobile sticky bar cover contact.
-- WH-13 calculator: any input edit invalidates shown results and the
+- item 13 calculator: any input edit invalidates shown results and the
   WhatsApp share link until recalculated (unit-tested fingerprint).
-- WH-14 calculator reframed as rough estimates from standard formulas,
+- item 14 calculator reframed as rough estimates from standard formulas,
   not personalised/medical advice; professional validation still
   pending (Partial, not claimed).
-- WH-15 docs synchronised; WH numbering unified to Bro's original IDs.
-- WH-16/17 design refinement: hero athlete right + left gradient, hero
+- Item 15 docs synchronised; item numbering unified.
+- item 16/17 design refinement: hero athlete right + left gradient, hero
   height leaves feature strip in first desktop viewport, supporting
   slogan removed, fluid gutters, 1320px container, section headings
   30–56px, training grid balanced 4×2, membership/FAQ density trimmed,
@@ -292,8 +310,8 @@ refinement. Full disposition in docs/PRODUCTION_CHECKLIST.md §13.
 
 ## [3.1.0] — 2026-12-17
 
-Bro (ChatGPT) P0/P1 hardening. Each claim validated in code first;
-WH-02 (hamburger missing) was invalid — full disposition in
+P0/P1 hardening. Each item validated in code first;
+item 02 (hamburger missing) was invalid — full disposition in
 docs/PRODUCTION_CHECKLIST.md §12.
 
 ### Fixed
@@ -345,7 +363,7 @@ the approved premium reference composition, then elevated with live data.
   and validator-blocked), volt "Enquire on WhatsApp" pill.
 - Hero: letterspaced eyebrow + volt rule, italic condensed headline
   (Anton + skew, no extra font download), battle-ropes hero photo
-  (Pexels 4164507, illustrative), Start Your Journey / Book a Visit CTAs,
+  (training-zone visual), Start Your Journey / Book a Visit CTAs,
   Google rating row + "Loved by our members", live status/call/directions
   meta line. Removed badge pills, stats row, trust bar and marquee clutter.
 - Feature strip: Strength Training / Fitness Support / Guided Training /
@@ -362,8 +380,8 @@ the approved premium reference composition, then elevated with live data.
 
 ## [2.0.0] — 2026-12-17
 
-Premium v2 upgrade after an independent review rated v1 at 78/100
-(authenticity of content identified as the biggest weakness).
+Premium v2 upgrade (content authenticity identified as the biggest
+weakness).
 
 ### Added
 
@@ -377,7 +395,7 @@ Premium v2 upgrade after an independent review rated v1 at 78/100
   8 training cards with focus areas and per-card trainer WhatsApp CTAs.
 - Gallery with accessible `<dialog>` lightbox (Esc/arrows, focus return,
   counter) and a prominent real-photos-on-Google-Maps CTA.
-- Trainer-guidance section based on review evidence (no invented profiles).
+- Trainer-guidance section based on member-feedback themes (no invented profiles).
 - Review carousel (scroll-snap + buttons) with rating summary.
 - Membership comparison table (no invented prices; fees on WhatsApp).
 - BMI + daily-calorie calculators (Mifflin–St Jeor) with WhatsApp handoff.

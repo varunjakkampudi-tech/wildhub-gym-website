@@ -11,7 +11,7 @@
  * (part of `npm run check` and CI).
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,7 +55,7 @@ const REQUIRED = [
   'See original gym photographs on Google Maps',
   'images/ai-strength-600.webp', // v5.1 training set
   'images/ai-trainer-600.webp',
-  // v4 consolidation (external review 2026-12-17)
+  // v4 consolidation
   'WhatsApp Us', // v5 shortened header CTA
   'Ask About Plans on WhatsApp', // v6.2 hero + membership CTA (fee already published)
   'Book a Visit',
@@ -68,7 +68,7 @@ const REQUIRED = [
   'data-interest="Book a visit"', // visit preselect links
   'images/ai-hero-desktop-1600.webp', // v5 hero (art-directed)
   'images/ai-hero-mobile-768.webp',
-  'A look inside WILDHUB', // v6.3 clean gallery intro
+  'Training zones and equipment', // gallery intro
   'WILDHUB Gym Bhimavaram | Near SRKR College, Chinnamiram', // v4 title
   'తెలుగులో అడగండి', // Telugu WhatsApp enquiry option
   'Strength Training',
@@ -79,11 +79,11 @@ const REQUIRED = [
   'no first-party cookies', // accurate privacy notice
   'Training Guidance',
   'data-membership-intent', // enquiry chips, no implied plans
-  // v3.2 Bro re-review guards
+  // v3.2 guards
   'Battle rope conditioning', // caption matches battle-rope image
   'rel="preload"', // hero image preload (v3.3)
   'form-slot', // reserved form height, no reveal shift (v3.3)
-  'personalised or medical advice', // WH-14 calculator framing
+  'personalised or medical advice', // calculator framing
   // v6 owner decisions (2026-12-17): published monthly price,
   // amenities, certified trainers, trial-visit enquiry, local SEO.
   '₹2,000/month',
@@ -115,10 +115,10 @@ const REQUIRED = [
   'property="og:locale" content="en_IN"',
   'property="og:image:alt"',
   'name="twitter:image:alt"',
-  // Gallery tiles from gym photographs.
+  // Gallery tiles: training zones and equipment.
   'images/ai-gym-interior-600.webp',
   'images/ai-gym-cable-600.webp',
-  'WILDHUB training floor with benches and dumbbells',
+  'Training floor with benches and dumbbells',
 ];
 for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);
@@ -144,23 +144,23 @@ const FORBIDDEN = [
   /before.?and.?after/i,
   /instagram\.com/i,
   /4\.8\s*(?:★|star|Google)/i, // reference mockup rating is wrong; verified is 5.0/43
-  /aggregateRating/, // self-serving review markup removed (visible rating stays)
+  /aggregateRating/, // self-serving rating markup removed (visible rating stays)
   /uses no cookies|no cookies or trackers/i, // inaccurate: Pexels sets a cookie
   /<iframe[^>]+google\.com\/maps/i, // map must stay click-to-load, never auto-embedded
-  /deadlift/i, // WH-11: no deadlift photo exists; battle-ropes was miscaptioned
-  /wa-float|data-wa-float/, // WH-12: floating WhatsApp removed (overlap)
+  /deadlift/i, // no deadlift image exists; battle-ropes was miscaptioned
+  /wa-float|data-wa-float/, // floating WhatsApp removed (overlap)
   /every review five stars/i, // rating claim kept only in Reviews, substantiated
   /e\.g\.\s*Varun|placeholder="[^"]*Varun/i, // owner name must not appear in the app UI
   /fonts\.googleapis\.com|fonts\.gstatic\.com/, // fonts self-hosted (v3.3 CLS fix); late swap shifted hero
-  /images\.pexels\.com/, // photos self-hosted (v4): no Pexels CDN/cookie
+  /images\.pexels\.com/, // images self-hosted (v4): no third-party image CDN/cookie
   /most-mentioned|Listing photos show|members praise|most-praised/i, // direct gym voice only
   /Start Your Journey/, // replaced by specific CTA (now Ask About Plans on WhatsApp)
   /Get Latest Fees/, // v6.2: monthly fee already published; CTA asks about plans
   /Fees aren't published|fees aren't published|aren't published online/, // v6 publishes monthly price
   /feature-strip/, // merged into Why WILDHUB (v4)
   /Loved by every reviewer/i, // replaced by What our members say
-  /images\/(?:battle-ropes|bench-press|cable-training|dumbbell-arm-training|dumbbell-rack|dumbbells-training|trainer-guidance|weighted-conditioning|woman-weights-training)-/, // v5.1 stock fully replaced
-  /AI[- ]generated|AI[- ]enhanced|illustrative imagery/i, // v6.3: no visible AI-disclosure wording on webpage
+  /images\/(?:battle-ropes|bench-press|cable-training|dumbbell-arm-training|dumbbell-rack|dumbbells-training|trainer-guidance|weighted-conditioning|woman-weights-training)-/, // v5.1 retired filenames fully replaced
+  /AI[- ]generated|AI[- ]enhanced|illustrative|AI imagery/i, // production-copy guard
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
@@ -293,14 +293,34 @@ check(
 );
 check(html.includes('min="18"'), 'calculator age input must enforce adults 18+');
 
-// --- v6.3 guard ------------------------------------------------------
-// Production copy only: no visible AI-disclosure wording anywhere in
-// built HTML (also covered by FORBIDDEN above; asset provenance stays
-// in internal docs, not on the webpage).
-check(
-  !/AI[- ]generated|AI[- ]enhanced|illustrative/i.test(html),
-  'built HTML contains AI-disclosure wording (v6.3 production copy)',
-);
+// --- Production-copy guard -------------------------------------------
+// Scan every text file under public/ and dist/ (plus the source
+// index.html) so wording cannot slip in through humans.txt, the
+// manifest, robots/sitemap, OG/404 files or a built bundle. Scripts
+// are not scanned, so this pattern itself cannot false-positive.
+{
+  const forbiddenWording = /AI[- ]generated|AI[- ]enhanced|illustrative|AI imagery/i;
+  const textFile = /\.(?:html|txt|json|xml|webmanifest|js|css|svg)$/i;
+  const scanTextFiles = (dir) => {
+    if (!existsSync(dir)) return;
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) scanTextFiles(path);
+      else if (textFile.test(entry.name)) {
+        check(
+          !forbiddenWording.test(readFileSync(path, 'utf8')),
+          `${path.replace(`${root}/`, '')} contains forbidden production wording`,
+        );
+      }
+    }
+  };
+  scanTextFiles(join(root, 'public'));
+  scanTextFiles(dist);
+  check(
+    !forbiddenWording.test(readFileSync(join(root, 'index.html'), 'utf8')),
+    'index.html contains forbidden production wording',
+  );
+}
 // Membership stays one panel/grid: the published monthly price plus
 // negotiable enquiry chips — never an invented priced plan table.
 check(
@@ -377,7 +397,8 @@ function scanForMasters(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (/-master/i.test(entry.name)) {
       failures.push(
-        `master asset must not deploy: ${join(dir, entry.name).replace(`${dist}/`, 'dist/')}`,
+        // relative()+sep keeps this message correct on Windows too.
+        `master asset must not deploy: dist/${relative(dist, join(dir, entry.name)).split(sep).join('/')}`,
       );
     }
     if (entry.isDirectory()) scanForMasters(join(dir, entry.name));

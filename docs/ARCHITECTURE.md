@@ -44,21 +44,23 @@ flowchart TD
 
 ## Key decisions
 
-| Decision          | Choice                                                              | Why                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework         | None (vanilla TS)                                                   | One marketing page; a framework adds payload + churn, not capability. Logic layer is framework-portable if that changes.                                             |
-| Content rendering | Static HTML, JS enhances                                            | SEO, instant first paint, full no-JS function. Reveal animations only hide content _after_ JS boots.                                                                 |
-| Fact storage      | `src/config/gym.ts` + mirrored copy in HTML                         | Logic needs typed facts; crawlers/no-JS need HTML. `scripts/validate.mjs` fails the build if they drift.                                                             |
-| Timezone handling | `Intl.DateTimeFormat` with `Asia/Kolkata`                           | Open-now must reflect gym-local time for any visitor, with zero date-library weight. Boundary semantics unit-tested (open inclusive, close exclusive, Sunday 10 AM). |
-| Asset base        | Relative `./` (env-overridable)                                     | Same artifact works on Pages project sub-path, custom domain and local preview.                                                                                      |
-| Images            | Self-hosted AI-generated WebP, responsive `srcset`, lazy below fold | Disclosed illustrative imagery (v5/v5.1); real photos optional, linked via Google Maps. Masters source-only.                                                         |
-| Forms             | Client validation → WhatsApp deep link                              | No backend, no stored PII, no spam surface; the gym's existing channel is the CRM.                                                                                   |
-| CSP               | Meta policy: self only (+ Maps after tap)                           | GitHub Pages can't set headers; meta CSP still blocks injected scripts/styles. Fonts/images self-hosted; no `unsafe-inline`.                                         |
+| Decision          | Choice                                                                       | Why                                                                                                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework         | None (vanilla TS)                                                            | One marketing page; a framework adds payload + churn, not capability. Logic layer is framework-portable if that changes.                                             |
+| Content rendering | Static HTML, JS enhances                                                     | SEO, instant first paint, full no-JS function. Reveal animations only hide content _after_ JS boots.                                                                 |
+| Fact storage      | `src/config/gym.ts` + mirrored copy in HTML                                  | Logic needs typed facts; crawlers/no-JS need HTML. `scripts/validate.mjs` fails the build if they drift.                                                             |
+| Timezone handling | `Intl.DateTimeFormat` with `Asia/Kolkata`                                    | Open-now must reflect gym-local time for any visitor, with zero date-library weight. Boundary semantics unit-tested (open inclusive, close exclusive, Sunday 10 AM). |
+| Asset base        | Relative `./` (env-overridable)                                              | Same artifact works on Pages project sub-path, custom domain and local preview.                                                                                      |
+| Images            | Self-hosted training-zone WebP visuals, responsive `srcset`, lazy below fold | Training-zone visuals (v5/v5.1); original gym photographs linked via Google Maps. Masters source-only.                                                               |
+| Forms             | Client validation → WhatsApp deep link                                       | No backend, no stored PII, no spam surface; the gym's existing channel is the CRM.                                                                                   |
+| CSP               | Meta policy: self only (+ Maps after tap)                                    | GitHub Pages can't set headers; meta CSP still blocks injected scripts/styles. Fonts/images self-hosted; no `unsafe-inline`.                                         |
 
 ## Module boundaries
 
 - `src/config/` — facts only, no behaviour.
-- `src/lib/` — pure functions, no DOM. 100% of business rules live here and are unit-tested.
+- `src/lib/` — pure functions, no DOM. Business rules (hours, booking,
+  validation, calculators, message composition) live here and are
+  unit-tested; `src/ui/` only wires them to the page.
 - `src/ui/` — DOM enhancement; each `init*` no-ops if its markup is absent, so modules
   fail independently and never blank the page.
 - `src/styles/` — cascade layers in dependency order:

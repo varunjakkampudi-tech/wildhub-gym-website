@@ -1,7 +1,7 @@
 # Screenshots
 
 Captured 2026-12-17 from the local production build (v6.2 design,
-AI-generated illustrative imagery disclosed on-site) with headless
+training-zone visuals; original gym photographs on Google Maps) with headless
 Chrome, fixed clock for deterministic open-status copy.
 
 - `desktop-home.jpg` — 1440×900 desktop header + hero

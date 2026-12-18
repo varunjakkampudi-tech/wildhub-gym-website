@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Screenshot regression test (v5.1, WH-09/27).
+ * Screenshot regression test (v5.1, items 09/27).
  *
  * Captures deterministic viewport screenshots of dist/ in headless
  * Chrome and pixel-diffs them (pixelmatch) against committed

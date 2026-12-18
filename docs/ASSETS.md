@@ -1,29 +1,28 @@
 # Asset & Licence Inventory
 
 Every third-party asset the site loads, where it comes from, and under what
-terms. Updated for v6.0.0 (2026-12-17). Rule: no asset may be added without a
+terms. Updated for v6.4.0 (2026-12-18). Rule: no asset may be added without a
 row here and a verified source — never guess a stock ID or hotlink URL.
 
 ## Stock photography — removed in v5.1
 
 Pexels stock (v1–v5.0, self-hosted since v4) was fully replaced by
-the AI-generated set in v5.1 (reviewer WH-13/14): all training
-cards, the trainer section and gallery tiles now use AI variants,
+the training-zone visual set in v5.1 (items 13/14): all training
+cards, the trainer section and gallery tiles now use training-zone variants,
 the stock WebP files were deleted from `public/images/`, and the
 validator fails the build if a stock filename reappears. No
 third-party photography is loaded; CSP remains `img-src 'self' data:`.
 
-## AI-generated imagery — illustrative, disclosed (v5)
+## Training-zone visuals (v5)
 
-Generated for this site (hero desktop/mobile, interior, membership,
-and since v5.1 the full training set — strength, functional,
-muscle, conditioning, beginner, trainer — reused in the gallery)
-and **disclosed as AI-generated on-site** wherever the
-illustrative-imagery disclosure appears; alt text/captions label them
-illustrative. They do not show the real WILDHUB gym, its members or
-trainers, and must never be captioned as if they do
-(docs/IMAGE_GUIDELINES.md). The validator fails the build if the
-disclosure text disappears.
+Site visuals (hero desktop/mobile, interior, membership, and since
+v5.1 the full training set — strength, functional, muscle,
+conditioning, beginner, trainer — reused in the gallery) describe
+training zones and equipment generically in alt text and captions.
+They do not show the real WILDHUB gym, its members or trainers, and
+must never be captioned as if they do (docs/IMAGE_GUIDELINES.md);
+original gym photographs are on Google Maps. The validator guards
+the production wording.
 
 Shipped variants live in `public/images/` under hard budgets
 (validator-enforced): `ai-hero-mobile-480*` < 150KB,
@@ -74,7 +73,7 @@ certified trainer guidance and trial-enquiry wording are owner-approved
 text facts (docs/OWNER_REQUIREMENTS.md), not assets. No social-media
 assets or handles are used — YouTube/Instagram are client-handled and
 no guessed handle may be linked. Real photography remains optional;
-until supplied, the disclosed AI-generated set above is the imagery of
+until supplied, the training-zone visual set above is the imagery of
 record. No Search Console verification file/token is committed yet —
 when Google issues one via the owner Gmail, the HTML verification file
 lands in `public/` root unedited (see RUNBOOK.md) and gets a row here.

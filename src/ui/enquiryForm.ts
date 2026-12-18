@@ -148,7 +148,21 @@ export function initCombinedForm(): void {
           ? 'Opening WhatsApp — the gym will confirm trial visit availability and terms there.'
           : 'Opening WhatsApp with your enquiry — just press send there.';
     }
-    window.open(whatsappLink(buildCombinedMessage(input)), '_blank', 'noopener');
+    const handoffUrl = whatsappLink(buildCombinedMessage(input));
+    const popup = window.open(handoffUrl, '_blank', 'noopener');
+    if (!popup && status) {
+      // Popup blocked: never leave the visitor with a dead end —
+      // offer the same handoff as a plain link they can tap, and
+      // move focus to it so keyboard users find it immediately.
+      status.textContent = 'Your browser blocked the WhatsApp window. ';
+      const fallback = document.createElement('a');
+      fallback.href = handoffUrl;
+      fallback.target = '_blank';
+      fallback.rel = 'noopener noreferrer';
+      fallback.textContent = 'Open your WhatsApp enquiry';
+      status.append(fallback);
+      fallback.focus();
+    }
   });
 
   form.addEventListener('input', (event) => {

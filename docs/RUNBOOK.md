@@ -10,19 +10,20 @@ Repo: https://github.com/varunjakkampudi-tech/wildhub-gym-website
    unit tests, build, content validator). All must pass.
 2. Push to `main`. GitHub Actions runs four workflows (current Node 24
    action majors, minimal per-job permissions, concurrency groups):
-   - **CI** — typecheck · lint · test (81 unit tests) · build · validate.
+   - **CI** — typecheck · lint · test (90 unit tests) · build · validate.
    - **Deploy to GitHub Pages** — publishes `dist/` (relative base `./`);
      build job is read-only, deploy job holds only `pages: write` +
      `id-token: write`.
    - **Lighthouse** — two jobs, 3 runs each, median asserted: desktop
-     (`.lighthouserc.json`, Perf ≥0.95, A11y ≥0.95, SEO 1.0) and mobile
-     (`.lighthouserc.mobile.json`, Perf ≥0.90, A11y ≥0.95, SEO 1.0);
-     Best Practices ≥0.75 in both (documented platform limits — see
-     docs/QUALITY.md). The target is **100 in every category**; CI
-     thresholds are regression floors. Live scores are also measured
-     manually via PageSpeed Insights after significant changes.
+     (`.lighthouserc.json`) and mobile (`.lighthouserc.mobile.json`),
+     both with floors ≥0.95 in every category and SEO 1.0. The target
+     is **100 in every category**; CI thresholds are regression
+     floors. Live scores are also measured manually via PageSpeed
+     Insights after significant changes.
    - **Visual regression** — hero geometry 320–430px, responsive
-     screenshot capture 320–1440px, pixel-diff vs committed baselines.
+     screenshot capture 320–1440px, pixel-diff vs committed baselines,
+     accessibility gate (`npm run test:a11y`: axe, keyboard, zoom
+     reflow) and end-to-end scenarios (`npm run test:e2e`).
 3. Verify live: open the site (cache-bust with `?v=<commit>`), check hero
    CTAs, open-now pill, one WhatsApp link, and the changed section.
 
@@ -61,8 +62,8 @@ client-supplied Instagram/YouTube URLs (client handles the accounts),
 or future plan terms — fill the typed slots in `src/config/gym.ts` and
 mirror the copy in `index.html` in the same change, only from
 owner/client-supplied values. Record new asset sources/licences in
-docs/ASSETS.md. If real photos replace the AI illustrative set, update
-alt text/captions and remove "illustrative" labelling only for the
+docs/ASSETS.md. If real photos replace the training-zone visual set, update
+alt text/captions and remove "generic" labelling only for the
 replaced images. A custom domain is later/skipped: when approved, add
 DNS + HTTPS, update canonical/sitemap/robots/OG URLs and add CDN
 security headers in the same change.

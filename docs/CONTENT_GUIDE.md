@@ -42,8 +42,8 @@ Govardhan) as Google reviews — never long verbatim quotes.
   (parking, lockers, showers, Wi-Fi…) unless individually confirmed
 - Social media handles (client supplies official URLs when ready)
 
-Training-zone copy is phrased from listing photos + review themes ("listing photos
-show…", "reviewers call it beginner-friendly"), not as guaranteed services.
+Training-zone copy describes zones and equipment generically, not as
+guaranteed services.
 
 ## Where facts live (keep in sync)
 
@@ -58,7 +58,7 @@ and note the source in the commit/PR (use the _Content update_ issue template).
 
 ## Images
 
-Page imagery is AI-generated illustrative imagery, disclosed on-site —
+Page imagery shows training zones and equipment generically —
 never caption it as the actual gym. Real photos live on the Google Maps
 listing, linked from the site. Real photography is optional (owner,
 2026-12-17); if supplied, replace with owner-approved photos (keep
@@ -77,7 +77,7 @@ Example shapes below are **examples only — not live data**. Never copy an
 example value into production.
 
 ```ts
-// Real photos (replace illustrative stock; keep alt text honest)
+// Original gym photographs (keep alt text accurate)
 OWNER_PHOTOS = [
   { src: 'photos/floor-1.webp', alt: 'WILDHUB free-weight area', caption: 'Free weights' },
 ];

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Responsive screenshot capture + sanity gate (v5.1, Bro WH-09/WH-27).
+ * Responsive screenshot capture + sanity gate (v5.1, items 09/27).
  *
  * Captures the built site in headless Chrome at the eight viewports
  * from the v5 verification report and fails on horizontal overflow,
@@ -37,8 +37,19 @@ const OUT_DIR = process.env.SCREENSHOT_DIR ?? join(root, 'artifacts', 'screensho
 const MIN_PNG_BYTES = 10_000;
 
 function findChrome() {
+  // Windows installs live under Program Files / LocalAppData; elsewhere
+  // the usual Unix/macOS locations apply. CHROME_PATH always wins.
+  const windowsRoots = [
+    process.env.ProgramFiles,
+    process.env['ProgramFiles(x86)'],
+    process.env.LOCALAPPDATA,
+  ].filter(Boolean);
   const candidates = [
     process.env.CHROME_PATH,
+    ...windowsRoots.flatMap((dir) => [
+      join(dir, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      join(dir, 'Chromium', 'Application', 'chrome.exe'),
+    ]),
     '/usr/bin/google-chrome',
     '/usr/bin/google-chrome-stable',
     '/usr/bin/chromium',
@@ -50,8 +61,12 @@ function findChrome() {
   for (const candidate of candidates) {
     if (existsSync(candidate)) return candidate;
   }
+  const names =
+    process.platform === 'win32'
+      ? ['chrome.exe', 'chromium.exe', 'google-chrome.exe']
+      : ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
   for (const dir of (process.env.PATH ?? '').split(delimiter)) {
-    for (const name of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']) {
+    for (const name of names) {
       const candidate = join(dir, name);
       if (existsSync(candidate)) return candidate;
     }

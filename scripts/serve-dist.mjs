@@ -10,10 +10,13 @@
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize } from 'node:path';
+import { dirname, extname, join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createGzip } from 'node:zlib';
 
-const root = join(process.cwd(), 'dist');
+// Resolve relative to this script, not the caller's cwd, so the server
+// works the same on every OS and from any working directory.
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.env.PORT ?? 4173);
 
 const TYPES = {
@@ -41,14 +44,21 @@ const COMPRESSIBLE = new Set([
 ]);
 
 createServer((req, res) => {
-  let pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
-  if (pathname.endsWith('/')) pathname += 'index.html';
-  const file = normalize(join(root, pathname));
-  if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) {
+  const pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+  // URL paths always use '/'; split into segments and re-join with the
+  // OS separator so this resolves correctly on Windows too.
+  const segments = pathname.split('/').filter(Boolean);
+  if (pathname.endsWith('/')) segments.push('index.html');
+  const file = join(root, ...segments);
+  if (
+    (file !== root && !file.startsWith(root + sep)) ||
+    !existsSync(file) ||
+    !statSync(file).isFile()
+  ) {
     res.writeHead(404).end('Not found');
     return;
   }
-  const ext = extname(file);
+  const ext = extname(file).toLowerCase();
   const headers = {
     'content-type': TYPES[ext] ?? 'application/octet-stream',
     'cache-control': pathname.startsWith('/assets/')
