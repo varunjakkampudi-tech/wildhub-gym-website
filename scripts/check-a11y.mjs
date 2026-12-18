@@ -291,13 +291,28 @@ const REFLOW_CHECK = `(async () => {
     const style = getComputedStyle(el);
     if (style.display === 'none' || el.getBoundingClientRect().height === 0) continue;
     el.focus();
-    // Focus scrolling is smooth-animated; wait for it to settle.
+    // Focus scrolling is smooth-animated and may start late under
+    // load; wait until the control reaches the unobscured band or
+    // scrolling has clearly settled (stable for 500ms after moving).
     let lastY = -1;
-    for (let i = 0; i < 40 && window.scrollY !== lastY; i += 1) {
-      lastY = window.scrollY;
+    let stableTicks = 0;
+    let moved = false;
+    for (let i = 0; i < 80; i += 1) {
       await new Promise((r) => setTimeout(r, 100));
+      const r = el.getBoundingClientRect();
+      const inBand =
+        Math.min(r.bottom, bandBottom) - Math.max(r.top, bandTop) >=
+        Math.min(24, r.height);
+      if (inBand) break;
+      if (window.scrollY !== lastY) {
+        moved = true;
+        stableTicks = 0;
+      } else if (moved) {
+        stableTicks += 1;
+        if (stableTicks >= 5) break;
+      }
+      lastY = window.scrollY;
     }
-    await new Promise((r) => setTimeout(r, 100));
     const rect = el.getBoundingClientRect();
     // Controls inside the header/action bar are the overlay itself,
     // not obscured by it.

@@ -409,3 +409,20 @@ automation.
 | Sitemap processing               | Pending (Google) | Confirm successful read in Search Console                                                                                                                                                                                                                    |
 | Final client approval            | Pending (client) | Sign-off on live site                                                                                                                                                                                                                                        |
 | Uptime monitoring                | Pending          | No monitor configured (see §9)                                                                                                                                                                                                                               |
+
+## 21. Sign-off pack, domain plan, device protocol (2026-12-18)
+
+Internal preparation for every remaining external gate is done.
+Readiness stays **97%** until the external gates themselves
+close; nothing below is marked done without evidence.
+
+| Item                         | Status           | Evidence / blocker                                                                                                                                                      |
+| ---------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Client sign-off pack         | Done             | docs/CLIENT_SIGNOFF.md: live link, price/amenities/trainer wording, social links needed, domain terms, approval checklist, WhatsApp-ready summary                       |
+| Domain migration plan        | Done             | docs/DOMAIN_MIGRATION.md: GoDaddy purchase after approval, GitHub Pages DNS, CNAME file, HTTPS, canonical/sitemap/Search Console, redirects, rollback. No purchase made |
+| Device verification protocol | Done             | docs/DEVICE_VERIFICATION.md: iOS Safari + Android Chrome steps, pass criteria, evidence capture; automated emulation results recorded                                   |
+| Physical-device pass         | Pending          | Real hardware required; protocol ready                                                                                                                                  |
+| Final client approval        | Pending (client) | Sign-off pack ready to send                                                                                                                                             |
+| Custom domain                | Deferred         | Purchase only after client approval; client renews from year 2                                                                                                          |
+| Sitemap processing           | Pending (Google) | Confirm successful read in Search Console                                                                                                                               |
+| Uptime monitoring            | Pending          | Needs owner-approved monitor or explicit decision to skip                                                                                                               |
