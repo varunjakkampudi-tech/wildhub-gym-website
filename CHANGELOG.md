@@ -3,6 +3,14 @@
 All notable changes to the WILDHUB Gym website. Format follows
 [Keep a Changelog](https://keepachangelog.com); versions follow SemVer.
 
+## [6.3.0] — 2026-12-18
+
+- Removed all visible AI-disclosure wording from the webpage (hero,
+  training, gallery intro/captions/alt/aria, membership/trainer
+  figcaptions, footer) — clean production copy throughout.
+- Validator now forbids AI-disclosure phrases in built HTML.
+  Internal docs retain asset provenance.
+
 ## [6.2.0] — 2026-12-17
 
 V6.1 deep review (independent review of live v6.1.0 commit `189cc67`,

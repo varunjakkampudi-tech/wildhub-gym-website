@@ -53,7 +53,7 @@ const REQUIRED = [
   'data-lightbox',
   'data-calculator-form',
   'See original gym photographs on Google Maps',
-  'images/ai-strength-600.webp', // v5.1 AI training set
+  'images/ai-strength-600.webp', // v5.1 training set
   'images/ai-trainer-600.webp',
   // v4 consolidation (external review 2026-12-17)
   'WhatsApp Us', // v5 shortened header CTA
@@ -66,9 +66,9 @@ const REQUIRED = [
   'Fitness Tools',
   'data-tools-details', // calculators collapsed by default
   'data-interest="Book a visit"', // visit preselect links
-  'images/ai-hero-desktop-1600.webp', // v5 AI hero (art-directed)
+  'images/ai-hero-desktop-1600.webp', // v5 hero (art-directed)
   'images/ai-hero-mobile-768.webp',
-  'AI-generated illustrative imagery',
+  'A look inside WILDHUB', // v6.3 clean gallery intro
   'WILDHUB Gym Bhimavaram | Near SRKR College, Chinnamiram', // v4 title
   'తెలుగులో అడగండి', // Telugu WhatsApp enquiry option
   'Strength Training',
@@ -80,7 +80,7 @@ const REQUIRED = [
   'Training Guidance',
   'data-membership-intent', // enquiry chips, no implied plans
   // v3.2 Bro re-review guards
-  'Battle rope conditioning (AI-generated)', // caption matches AI battle-rope image
+  'Battle rope conditioning', // caption matches battle-rope image
   'rel="preload"', // hero image preload (v3.3)
   'form-slot', // reserved form height, no reveal shift (v3.3)
   'personalised or medical advice', // WH-14 calculator framing
@@ -115,10 +115,10 @@ const REQUIRED = [
   'property="og:locale" content="en_IN"',
   'property="og:image:alt"',
   'name="twitter:image:alt"',
-  // AI-enhanced gallery tiles from actual gym photographs.
+  // Gallery tiles from gym photographs.
   'images/ai-gym-interior-600.webp',
   'images/ai-gym-cable-600.webp',
-  'AI-enhanced illustrations based on gym',
+  'WILDHUB training floor with benches and dumbbells',
 ];
 for (const needle of REQUIRED) {
   check(html.includes(needle), `built HTML is missing required content: ${needle}`);
@@ -159,7 +159,8 @@ const FORBIDDEN = [
   /Fees aren't published|fees aren't published|aren't published online/, // v6 publishes monthly price
   /feature-strip/, // merged into Why WILDHUB (v4)
   /Loved by every reviewer/i, // replaced by What our members say
-  /images\/(?:battle-ropes|bench-press|cable-training|dumbbell-arm-training|dumbbell-rack|dumbbells-training|trainer-guidance|weighted-conditioning|woman-weights-training)-/, // v5.1 stock fully replaced by AI set
+  /images\/(?:battle-ropes|bench-press|cable-training|dumbbell-arm-training|dumbbell-rack|dumbbells-training|trainer-guidance|weighted-conditioning|woman-weights-training)-/, // v5.1 stock fully replaced
+  /AI[- ]generated|AI[- ]enhanced|illustrative imagery/i, // v6.3: no visible AI-disclosure wording on webpage
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
@@ -292,13 +293,13 @@ check(
 );
 check(html.includes('min="18"'), 'calculator age input must enforce adults 18+');
 
-// --- v5 guards -------------------------------------------------------
-// AI imagery ships in v5, so disclosure is a hard requirement, not
-// copy polish: any AI-generated visual must be labelled as such
-// wherever the illustrative-imagery disclosure appears.
+// --- v6.3 guard ------------------------------------------------------
+// Production copy only: no visible AI-disclosure wording anywhere in
+// built HTML (also covered by FORBIDDEN above; asset provenance stays
+// in internal docs, not on the webpage).
 check(
-  /AI[- ]generated/i.test(html),
-  'built HTML is missing the AI-generated imagery disclosure (v5)',
+  !/AI[- ]generated|AI[- ]enhanced|illustrative/i.test(html),
+  'built HTML contains AI-disclosure wording (v6.3 production copy)',
 );
 // Membership stays one panel/grid: the published monthly price plus
 // negotiable enquiry chips — never an invented priced plan table.
@@ -358,10 +359,10 @@ function budget(prefix, maxKb, label) {
     );
   }
 }
-budget('ai-hero-mobile-480', 150, 'AI hero mobile 480w');
-budget('ai-gym-interior-600', 60, 'AI-enhanced interior 600w');
-budget('ai-gym-cable-600', 60, 'AI-enhanced cable 600w');
-budget('ai-hero-desktop-1600', 250, 'AI hero desktop 1600w');
+budget('ai-hero-mobile-480', 150, 'hero mobile 480w');
+budget('ai-gym-interior-600', 60, 'gym interior 600w');
+budget('ai-gym-cable-600', 60, 'gym cable 600w');
+budget('ai-hero-desktop-1600', 250, 'hero desktop 1600w');
 for (const file of imageFiles.filter((f) => /-600\.[a-z0-9]+$/i.test(f))) {
   const size = statSync(join(imagesDir, file)).size;
   check(

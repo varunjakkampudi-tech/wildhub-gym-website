@@ -1869,7 +1869,7 @@
     /* v5.1: brighten desktop athlete slightly (was 0.8) */
     filter: brightness(0.9) contrast(1.05) saturate(1.05);
   }
-  /* v5.1: one consistent grade across the AI image set */
+  /* v5.1: one consistent grade across the image set */
   .gallery-item img,
   .trainer-media img,
   .membership-media img {
@@ -1897,12 +1897,6 @@
   }
   .hero-rating strong {
     font-size: 1.15rem;
-  }
-  .hero-disclosure {
-    margin-top: 0.9rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    color: #c9c9c9; /* v5.1 disclosure contrast */
   }
   @media (max-width: 48rem) {
     .hero-media img {
@@ -1977,9 +1971,6 @@
     .hero-meta {
       margin-top: 0.3rem;
     }
-    .hero-disclosure {
-      margin-top: 0.5rem;
-    }
   }
 
   /* Why: numbered editorial cards */
@@ -2041,7 +2032,7 @@
   }
 
   /* Gallery: editorial mosaic */
-  .gallery-disclosure {
+  .gallery-intro {
     color: var(--muted);
   }
   .gallery-grid {
@@ -2111,12 +2102,6 @@
   }
   .membership-media img {
     aspect-ratio: 3 / 2;
-  }
-  .membership-media figcaption,
-  .trainer-media figcaption {
-    margin-top: 0.6rem;
-    font-size: 0.78rem;
-    color: var(--muted);
   }
   @media (min-width: 56rem) {
     .membership-panel {
