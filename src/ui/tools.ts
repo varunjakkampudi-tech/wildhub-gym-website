@@ -76,7 +76,7 @@ export function initCalculator(): void {
       goal: String(data.get('goal') ?? ''),
     };
   };
-  // WH-13: editing any input after calculating invalidates the shown
+  // item 13: editing any input after calculating invalidates the shown
   // results and the WhatsApp share link until recalculated, so stale
   // numbers can never be read or sent as if current.
   let computedFor: string | null = null;

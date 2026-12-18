@@ -12,3 +12,4 @@ coverage
 docs/assets-master/
 tests/screenshots/__actual__/
 artifacts/
+.lighthouseci/

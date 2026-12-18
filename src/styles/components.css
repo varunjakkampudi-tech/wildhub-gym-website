@@ -85,7 +85,7 @@
       160deg,
       #1c1c1c,
       var(--bg) 70%
-    ); /* reserved space + tone while the photo loads */
+    ); /* reserved space + tone while the image loads */
     contain: strict;
   }
 
@@ -247,7 +247,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    /* Strong scrim on every card so white text stays AA over bright photos */
+    /* Strong scrim on every card so white text stays AA over bright images */
     background: linear-gradient(
       180deg,
       rgb(10 10 10 / 0.22) 0%,
@@ -284,7 +284,7 @@
     margin-bottom: 0.8rem;
   }
 
-  /* Framed photo with offset volt border */
+  /* Framed image with offset volt border */
   .photo-frame {
     position: relative;
     border-radius: var(--radius-lg);
@@ -411,7 +411,7 @@
     line-height: 1.25;
   }
 
-  .review-meta span {
+  .review-meta span:not(.avatar) {
     color: var(--muted);
     font-size: var(--step--1);
   }
@@ -1317,7 +1317,7 @@
   .hero {
     align-items: center;
     /* Leave room for the feature strip in the first desktop viewport
-       (1363x936: hero + strip visible, Bro WH-16); content can still
+       (1363x936: hero + strip visible, item 16); content can still
        grow the hero on short/mobile screens. */
     min-height: calc(100svh - 7rem);
     padding-block: calc(var(--header-h) + 1.25rem) clamp(2rem, 5vw, 3.25rem);
@@ -1637,7 +1637,7 @@
   /* ---------- v4: consolidation + lime discipline ---------- */
   /* Hero: glow halved, stronger left shade, mobile crop keeps the
      athlete clear of the headline; reserved dark backdrop means no
-     empty-black flash while the self-hosted photo loads. */
+     empty-black flash while the self-hosted image loads. */
   .hero h1 .accent {
     text-shadow: 0 0 1.25rem rgb(204 255 0 / 0.18);
   }
@@ -1858,7 +1858,7 @@
       transform 0.25s var(--ease-out);
   }
 
-  /* Hero: art-directed picture, shade, disclosure */
+  /* Hero: art-directed picture and shade */
   .hero-media picture {
     display: block;
     width: 100%;

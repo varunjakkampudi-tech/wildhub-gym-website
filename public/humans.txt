@@ -6,8 +6,7 @@ Membership: ₹2,000/month, negotiable (owner-provided, 2026-12-17)
 /* SITE */
 Stack: Vite + TypeScript + modern CSS, zero runtime dependencies
 Hosting: GitHub Pages
-Images: AI-generated illustrative imagery, disclosed on-site —
-        real gym photos are on Google Maps
+Images: training-zone visuals; original gym photographs are on Google Maps
 Standards: HTML, CSS, WCAG 2.2 AA-minded, Lighthouse target 100
 Privacy: no trackers, no stored personal data; enquiries go to WhatsApp
-Last update: 2026-12-17 (v6.0.0)
+Last update: 2026-12-18 (v6.4.0)

@@ -48,12 +48,37 @@ describe('validateCalculatorInput', () => {
 
 describe('bmiCategory boundaries (WHO)', () => {
   it('classifies edges correctly', () => {
-    expect(bmiCategory(18.4)).toBe('Underweight');
+    expect(bmiCategory(18.49)).toBe('Underweight');
     expect(bmiCategory(18.5)).toBe('Healthy');
     expect(bmiCategory(24.9)).toBe('Healthy');
+    expect(bmiCategory(24.96)).toBe('Healthy');
     expect(bmiCategory(25)).toBe('Overweight');
     expect(bmiCategory(29.9)).toBe('Overweight');
+    expect(bmiCategory(29.97)).toBe('Overweight');
     expect(bmiCategory(30)).toBe('Obese');
+  });
+
+  it('categories use the unrounded BMI while the display value rounds to 1dp', () => {
+    // Height 170 cm → BMI = weight / 2.89, so weight = target BMI × 2.89.
+    const at = (rawBmi: number) =>
+      calculateFitness({ ...base, heightCm: 170, weightKg: rawBmi * 2.89 });
+
+    // Raw 18.49 displays as 18.5 but is still Underweight.
+    expect(at(18.49)).toMatchObject({ bmi: 18.5, bmiCategory: 'Underweight' });
+    expect(at(18.5)).toMatchObject({ bmi: 18.5, bmiCategory: 'Healthy' });
+    // Raw 24.96 displays as 25.0 but is still Healthy, not Overweight.
+    expect(at(24.96)).toMatchObject({ bmi: 25, bmiCategory: 'Healthy' });
+    // Raw 29.97 displays as 30.0 but is still Overweight, not Obese.
+    expect(at(29.97)).toMatchObject({ bmi: 30, bmiCategory: 'Overweight' });
+    expect(at(30)).toMatchObject({ bmi: 30, bmiCategory: 'Obese' });
+  });
+
+  it('170 cm / 72.2 kg is Healthy even though it displays as 25.0', () => {
+    // Raw BMI = 72.2 / 1.7² = 24.982… → displays 25.0, category Healthy.
+    const r = calculateFitness({ ...base, heightCm: 170, weightKg: 72.2 });
+    expect(r.bmi).toBe(25);
+    expect(r.bmi.toFixed(1)).toBe('25.0');
+    expect(r.bmiCategory).toBe('Healthy');
   });
 });
 
@@ -106,7 +131,7 @@ describe('calculateFitness', () => {
   });
 });
 
-describe('stale-result invalidation (WH-13)', () => {
+describe('stale-result invalidation (item 13)', () => {
   it('no result computed yet is never stale', () => {
     expect(resultsAreStale(null, base)).toBe(false);
   });

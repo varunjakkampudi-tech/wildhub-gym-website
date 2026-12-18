@@ -4,7 +4,7 @@ Honest scoring, split into what engineering controls vs what only the gym
 owner can supply. Nothing here is marked verified without evidence; targets
 stay labelled as targets until measured on the deployed site.
 
-## Current status — v6.2.0 (2026-12-17)
+## Current status — v6.4.0 (2026-12-18)
 
 Owner decisions recorded 2026-12-17 (docs/OWNER_REQUIREMENTS.md) close the
 authenticity gaps that were publishable: membership **₹2,000/month,
@@ -12,29 +12,49 @@ negotiable** (owner-provided), standard amenities and certified trainer
 guidance approved, trial enquiry approved with **no free-trial promise**.
 Full Telugu interface not required (Telugu WhatsApp link retained);
 YouTube/Instagram client-handled; custom domain later/skipped; real
-photos optional (AI illustrative imagery disclosed). Remaining only:
-final client approval and a real-device pass. Search Console VERIFIED
+photos optional (training-zone visuals; original gym photographs on Google Maps). Remaining
+gates are named under "Readiness" below — automated checks passing
+does not close them. Search Console VERIFIED
 2026-12-17 via owner Gmail; sitemap submitted (initial “Couldn't
 fetch” pending Google read). Google rating 5.0/43 re-verified on Maps
-2026-12-17. V6 re-review: 9.6/10, all six v5-open items closed.
-V6.1 deep review: **9.7/10**, no release-blocking defect; pricing
+2026-12-17. v6.1.0 polish: all six v5-open items closed.
+v6.2.0 polish: no release-blocking defect; pricing
 correction verified (₹2,000/month the only advertised numerical price).
 v6.2.0: hero + membership CTAs read "Ask About Plans on WhatsApp".
-Remaining: real-device pass, sitemap processing confirmation, final
-client approval/social, custom domain deferred.
+Remaining: physical-device pass (iOS Safari + Android Chrome),
+screen-reader speech pass (NVDA/VoiceOver/TalkBack), Safari/Firefox
+verification, sitemap processing confirmation, final client
+approval/social, custom domain deferred.
 
-Evidence: **81 unit tests**; geometry gate 320–430px (headline right
-edges 288/322/335px at 320/360/375px, no overflow 320–1440px) and
-screenshot pixel baselines in CI; v5 independent review 9.4/10 with
-CI/Deploy/Lighthouse/Visual green on commit 535558a
-(docs/V5_VERIFICATION.md). Lighthouse **target is 100 in every
-category** (mobile + desktop); dated measurement: PageSpeed 2026-12-17
-on the v3.1 build, mobile + desktop 100/100/100/100, mobile LCP 1.1s,
-CLS 0.008, TBT 0. CI thresholds are regression floors, not the target
-(docs/PERFORMANCE_BUDGET.md). Historical sections below are dated
-records and are superseded by this section where they conflict.
+### Readiness: 97%, with the remaining 3% named
 
-## Baseline (independent review of v1, 2026-12-17)
+100% would mean every gate below is closed. It is not claimed.
+Automated evidence (2026-12-18, local headless Chrome against the
+production build; the same gates run in CI):
+
+| Check                  | Command               | Result 2026-12-18                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests             | `npm test`            | 90 passed                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Accessibility          | `npm run test:a11y`   | axe-core 4.14.1, WCAG 2.0/2.1/2.2 A+AA tags: 0 violations at 1440×900 and 390×844 (details expanded). Incomplete (axe cannot decide): color-contrast ×133 desktop / ×123 mobile, mostly text over photography; manual contrast check covered 185/182 solid-background text elements, skipped 77 over image/gradient — those are not claimed as passes                                                                             |
+| Keyboard               | `npm run test:a11y`   | 68 Tab stops desktop and mobile; skip link first; nav/menu, hero CTA, filters, gallery, form fields/submit, FAQ, footer and mobile action bar reached; every stop `:focus-visible` with outline; lightbox Enter/Escape with focus return                                                                                                                                                                                          |
+| Zoom reflow            | `npm run test:a11y`   | No horizontal overflow at 720×450 (200% of 1440×900), 360×225 (400%) and 320×256; focused controls not obscured by header/action bar; footer clears the bar. Viewport emulation approximates zoom in CSS pixels — it is not the browser zoom UI                                                                                                                                                                                   |
+| End-to-end scenarios   | `npm run test:e2e`    | All six enquiry interests construct correct WhatsApp URLs (intercepted, nothing sent); empty submit errors + focus; blocked-popup fallback link; privacy (12 same-origin requests, no cookies/storage/iframes before map tap, embed only after tap); offline-after-load handoff; slow-network headline/CTA in DOM ~210ms; blocked images/fonts keep layout; forced-colors borders/outlines; reduced-motion disables smooth scroll |
+| Geometry + screenshots | `npm run test:visual` | Hero fit 320–430px (headline right edges 288/322/335px at 320/360/375px), screenshot pixel baselines                                                                                                                                                                                                                                                                                                                              |
+| Lighthouse CI floors   | `.lighthouserc*.json` | ≥0.95 every category, SEO 1.0, mobile + desktop (raised 2026-12-18). Local LHCI 2026-12-18 assertions passed; Accessibility/Best Practices/SEO 100 every run; Performance varied with local CPU (desktop 62/98/100, mobile 89/94/98) — the floor is a gate, not a guarantee per run                                                                                                                                               |
+
+Dated live measurement: PageSpeed 2026-12-17 on the v3.1 build,
+mobile + desktop 100/100/100/100, mobile LCP 1.1s, CLS 0.008, TBT 0.
+That is a dated result on an older build, not a current claim;
+Lighthouse **target** remains 100 in every category
+(docs/PERFORMANCE_BUDGET.md).
+
+Not covered by any automated gate above: physical iOS/Android
+devices (touch, date picker, WhatsApp app handoff, social preview),
+Safari/Firefox engines, and screen-reader speech output. Historical
+sections below are dated records and are superseded by this section
+where they conflict.
+
+## Baseline (v1, 2026-12-17)
 
 | Area                       | v1 score |
 | -------------------------- | -------- |
@@ -46,7 +66,7 @@ records and are superseded by this section where they conflict.
 | Content authenticity       | 60/100   |
 | Feature completeness       | 78/100   |
 
-The review's core finding: authenticity (stock photos, paraphrased reviews,
+Core finding: authenticity (generic visuals, paraphrased reviews,
 no published prices) is the biggest weakness — not technology.
 
 ## Two different percentages
@@ -54,58 +74,58 @@ no published prices) is the biggest weakness — not technology.
 ### Technical completion — engineering-controllable
 
 Everything in this column is implemented and gated by `npm run check`
-(typecheck, lint, format, 81 unit tests, build, content validator) plus CI.
+(typecheck, lint, format, 90 unit tests, build, content validator) plus the
+browser gates in CI (geometry, screenshots, accessibility, end-to-end).
 
-| Item                                          | Status (v3.2)                   |
-| --------------------------------------------- | ------------------------------- |
-| Brand identity (logo, palette, typography)    | Done                            |
-| Reference hero (battle-ropes photo, no video) | Done                            |
-| Interactive training filters                  | Done                            |
-| Gallery + accessible lightbox                 | Done                            |
-| Certified trainer guidance (owner-approved)   | Done (v6)                       |
-| Review carousel + rating summary              | Done                            |
-| Membership ₹2,000/month negotiable + enquiry  | Done (v6, owner-provided)       |
-| BMI + calorie calculators                     | Done, unit-tested               |
-| Book-a-visit (hours-aware validation)         | Done, unit-tested               |
-| Live open/closed indicator (IST)              | Done (v1)                       |
-| Mobile sticky Call/WhatsApp/Directions bar    | Done (v1)                       |
-| Reduced-motion support                        | Done                            |
-| SEO: meta/OG/Twitter PNG, canonical, sitemap  | Done                            |
-| Schema: HealthClub + FAQPage JSON-LD          | Done, validator-checked         |
-| Accessibility (WCAG 2.2 AA minded)            | Keyboard QA live; SR pending    |
-| Performance budget (JS < 15 kB gzip, WebP)    | Met; live PageSpeed 100s (v3.1) |
-| Security: CSP, no trackers, no stored PII     | Done                            |
-| CI/CD: quality gate + Pages deploy            | Done (v1)                       |
+| Item                                          | Status (v3.2)                                              |
+| --------------------------------------------- | ---------------------------------------------------------- |
+| Brand identity (logo, palette, typography)    | Done                                                       |
+| Reference hero (battle-ropes photo, no video) | Done                                                       |
+| Interactive training filters                  | Done                                                       |
+| Gallery + accessible lightbox                 | Done                                                       |
+| Certified trainer guidance (owner-approved)   | Done (v6)                                                  |
+| Review carousel + rating summary              | Done                                                       |
+| Membership ₹2,000/month negotiable + enquiry  | Done (v6, owner-provided)                                  |
+| BMI + calorie calculators                     | Done, unit-tested                                          |
+| Book-a-visit (hours-aware validation)         | Done, unit-tested                                          |
+| Live open/closed indicator (IST)              | Done (v1)                                                  |
+| Mobile sticky Call/WhatsApp/Directions bar    | Done (v1)                                                  |
+| Reduced-motion support                        | Done                                                       |
+| SEO: meta/OG/Twitter PNG, canonical, sitemap  | Done                                                       |
+| Schema: HealthClub + FAQPage JSON-LD          | Done, validator-checked                                    |
+| Accessibility (WCAG 2.2 AA minded)            | axe/keyboard/zoom gates pass 2026-12-18; SR speech pending |
+| Performance budget (JS < 15 kB gzip, WebP)    | Met; live PageSpeed 100s (v3.1)                            |
+| Security: CSP, no trackers, no stored PII     | Done                                                       |
+| CI/CD: quality gate + Pages deploy            | Done (v1)                                                  |
 
-**Technical completion: ~97%** (Bro v3.1 re-review: technical foundation
-96/100, visual 88/100, authenticity 60/100 — qualitative, not measured).
-Remaining: real-device/screen-reader checks, v3.2 screenshot recapture,
-calculator professional validation, owner content. Live PageSpeed v3.1:
-100/100/100/100 mobile + desktop (CLS 0.008 mobile); pipeline green on
-commit 728305d (CI/Deploy/Lighthouse).
+**Technical completion: ~97%** — the percentage is a judgement
+against the named remaining gates (physical-device pass,
+screen-reader speech, Safari/Firefox verification, sitemap
+processing, final client approval), not a measured score. It stays
+below 100 until those close, however green the automated gates are.
 
 ### Business-content authenticity — owner-dependent
 
 These cannot be engineered. The site is deliberately honest about each gap
-(labelled stock, "fees on WhatsApp", no invented profiles) and the config
+(generic zone/equipment copy, "fees on WhatsApp", no invented profiles) and the config
 slots in `src/config/gym.ts` render the real sections the moment content is
 supplied (see CONTENT_GUIDE.md).
 
-| Item                       | Status at v6 (2026-12-17)                   |
-| -------------------------- | ------------------------------------------- |
-| Membership price           | Published: ₹2,000/month, negotiable         |
-| Standard amenities         | Approved and described                      |
-| Certified trainer guidance | Approved; no invented named profiles        |
-| Trial                      | Enquiry approved; no free-trial promise     |
-| Real gym photos            | Optional; AI illustrative, clearly labelled |
-| Instagram / YouTube        | Client-handled; no guessed links            |
-| Custom domain              | Later/skipped; GitHub Pages URL             |
-| Search Console             | VERIFIED 2026-12-17; sitemap submitted      |
-| Final client approval      | Pending client sign-off                     |
+| Item                       | Status at v6 (2026-12-17)                                 |
+| -------------------------- | --------------------------------------------------------- |
+| Membership price           | Published: ₹2,000/month, negotiable                       |
+| Standard amenities         | Approved and described                                    |
+| Certified trainer guidance | Approved; no invented named profiles                      |
+| Trial                      | Enquiry approved; no free-trial promise                   |
+| Real gym photos            | Optional; training-zone visuals; originals on Google Maps |
+| Instagram / YouTube        | Client-handled; no guessed links                          |
+| Custom domain              | Later/skipped; GitHub Pages URL                           |
+| Search Console             | VERIFIED 2026-12-17; sitemap submitted                    |
+| Final client approval      | Pending client sign-off                                   |
 
 **Authenticity at v6:** verified facts, rating, hours, location and the
 owner-provided price/amenities/trainer-guidance/trial-enquiry wording are
-real; imagery remains disclosed AI-generated illustrative (real photos
+real; imagery remains training-zone visuals (original gym photographs
 optional, linked via Google Maps). Historical ~60% figure below is the
 pre-v6 record.
 
@@ -115,7 +135,7 @@ pre-v6 record.
 
 - [x] TypeScript strict typecheck
 - [x] ESLint + Prettier
-- [x] 81 unit tests (open-now, WhatsApp, validation, calculators, booking,
+- [x] 90 unit tests (open-now, WhatsApp, validation, calculators, booking,
       training filter, config/authenticity guards)
 - [x] Production build; JS bundle within budget
 - [x] Content validator: verified facts present, no invented prices/offers,
@@ -202,12 +222,13 @@ deploy + live re-verification):
 - [x] Hero photo/video confirmed decorative (`alt=""`, `aria-hidden`,
       documented in markup) — headline carries the content
 
-Still unverified: screen-reader speech output (NVDA/VoiceOver/TalkBack),
-200% zoom reflow, real iOS Safari + Android Chrome device pass, WhatsApp
-deep-link + social-preview behaviour on a phone. CI Lighthouse gate
-(`.github/workflows/lighthouse.yml` + `.lighthouserc.json`, desktop preset,
-perf >=0.90, a11y/best-practices/SEO >=0.95, CLS <=0.1, TBT <=300ms)
-added and green in CI (see Lighthouse CI gate below).
+Still unverified at that date: screen-reader speech output
+(NVDA/VoiceOver/TalkBack), real iOS Safari + Android Chrome device
+pass, WhatsApp deep-link + social-preview behaviour on a phone.
+Zoom reflow is covered since 2026-12-18 by `npm run test:a11y`
+(200%/400% CSS-pixel equivalents; see Current status). CI Lighthouse
+floors are ≥0.95 in every category (SEO 1.0) mobile + desktop since
+2026-12-18 (see Lighthouse CI gate below).
 
 ### To verify on the live site after deploy (maintainer)
 
@@ -257,23 +278,23 @@ under the sticky header.
 
 ### Lighthouse CI gate (added 2026-12-17)
 
-`.github/workflows/lighthouse.yml` + `.lighthouserc.json`: desktop preset,
-3 runs, median asserted on every push/PR. Thresholds (raised v3.1): Performance ≥0.95,
-Accessibility ≥0.95, SEO 1.0, CLS ≤0.1, TBT ≤300ms, plus audit-level
-errors for console errors, deprecated APIs, doctype/charset and
-permission-on-start audits.
-
-Best Practices category threshold is ≥0.75, deliberately: the first CI run
-scored 0.78 (Performance 98, Accessibility 100, SEO 100) with exactly six
-failed audits, none in our code — a Pexels/Cloudflare third-party cookie
-(`_cfuvid`) + related Issues-panel entries from hotlinked stock media, and
-four response-header audits (CSP-as-header, HSTS, COOP, clickjacking) that
-GitHub Pages cannot satisfy because it does not allow custom headers (the
-CI audit also runs against a local static server). PageSpeed Insights on
-the live site measured Best Practices 100 with its audit set. Raising this
-threshold requires self-hosting the stock media and/or a custom domain
-behind a CDN that can set security headers — tracked as future work, not
-hidden. The gate still fails on any regression below these floors.
+`.github/workflows/lighthouse.yml` + `.lighthouserc.json` /
+`.lighthouserc.mobile.json`: desktop and mobile jobs, 3 runs each,
+median asserted on every push/PR. Thresholds since 2026-12-18:
+**≥0.95 in every category (Performance, Accessibility, Best
+Practices), SEO 1.0**, CLS ≤0.1, TBT ≤300ms, plus audit-level errors
+for console errors, deprecated APIs, doctype/charset and
+permission-on-start audits. Earlier lower floors (mobile Performance
+≥0.90, Best Practices ≥0.75) are retired: media and fonts are
+self-hosted, so the third-party-cookie failures that once capped
+Best Practices no longer occur. Local LHCI verification 2026-12-18:
+assertions passed on both configs; Accessibility, Best Practices
+and SEO scored 100 in all six runs; Performance varied with local
+CPU load (desktop 62/98/100, mobile 89/94/98), so a Performance
+floor failure on a loaded runner is possible and must be
+investigated, not assumed away. GitHub Pages still cannot set
+custom security headers — a platform limit for header-based
+audits, tracked with the deferred custom domain.
 
 ### v3 reference redesign (2026-12-17)
 
@@ -283,17 +304,17 @@ rating row, 4-item strip. Exceeded: live Open Now/Closed pill (real hours),
 verified 5.0/43 rating (reference mockup showed a wrong 4.8 — validator now
 blocks it), Training dropdown keeping Calculators/Book a Visit reachable,
 live status/call/directions meta line. Deviated: Anton+skew instead of a
-new italic font (zero extra download); hero athlete is illustrative stock
-(Pexels 4164507) until real photos arrive; conditional hero video removed in v3 so the battle-ropes
-reference imagery is never covered (also removes a third-party media cookie). Bro re-reviewed the rendered
-v3.1: 8.7/10 conditional approval (see v3.2 below). Full checklist:
+new italic font (zero extra download); hero athlete is a training-zone visual
+until original gym photographs arrive; conditional hero video removed in v3 so the battle-ropes
+reference imagery is never covered (also removes a third-party media cookie).
+Full checklist:
 docs/PRODUCTION_CHECKLIST.md.
 
-### v3.1 Bro-review hardening (2026-12-17)
+### v3.1 hardening (2026-12-17)
 
-Bro reviewed v2; v3 had already fixed header/hero/feature-strip/video/
-badges. Remaining P0/P1 claims were validated in code first: nine valid,
-one invalid (WH-02 hamburger — it exists; 320px fit re-checked in CSS).
+v3 had already fixed header/hero/feature-strip/video/
+badges. Remaining P0/P1 items were validated in code first: nine valid,
+one invalid (item 02 hamburger — it exists; 320px fit re-checked in CSS).
 Fixed: calculator adults-18+ gate + share preview (never auto-sent),
 no-JS form privacy (hidden-until-JS + noscript contact), elapsed-slot
 rejection + Sunday slot filtering, membership reframed as enquiry
@@ -307,17 +328,17 @@ docs/PRODUCTION_CHECKLIST.md §12. Deployed as 728305d: pipeline green,
 live QA passed (age-17 rejection, Sunday/elapsed slots, map facade, hero
 CTAs in viewport), PageSpeed 100/100/100/100 mobile + desktop, CLS 0.008.
 
-### v3.2 Bro re-review refinement (2026-12-17)
+### v3.2 refinement (2026-12-17)
 
-Bro re-reviewed live v3.1: **8.7/10, conditional approval**; WH-01..WH-10
-= 7 closed, WH-02 withdrawn (hamburger was visible), WH-08/WH-10 partial
+Live v3.1 assessment: items 01..10
+= 7 closed, item 02 withdrawn (hamburger was visible), item 08/item 10 partial
 (mobile CI, single-source config). Qualitative scores v3.1: technical 96,
 brand 88, desktop UI 88, mobile UI 83 (provisional), consistency 85,
-conversion 90, repo 94, authenticity 60. New findings WH-11..WH-17 fixed
+conversion 90, repo 94, authenticity 60. Items 11..17 fixed
 in v3.2: gallery caption (battle ropes), floating WhatsApp removed,
 calculator stale-result invalidation + rough-estimate framing
 (professional validation still pending — Partial, not claimed), docs
-synchronised (WH numbering unified to Bro's original IDs), hero/gutter/
+synchronised (item numbering unified), hero/gutter/
 heading/training-grid refinement, membership/FAQ density + rating
 repetition trimmed, mobile Lighthouse CI gate added (Perf ≥0.90).
 58 unit tests; validator guards caption/floating-button/rating-claim.
@@ -353,11 +374,10 @@ mobile hero meta (2-row grid, separator dots hidden when stacked,
 body/hero bottom clearance for the sticky action bar + safe area).
 CI re-run pending parent push (binary woff2 files need web upload).
 
-### v4.0 external-review consolidation (2026-12-17)
+### v4.0 consolidation (2026-12-17)
 
-External review #2 scored v3.3 7.6/10 (qualitative). v4.0 fixes every
-code-fixable item; disposition in
-docs/reviews/2026-12-17-external-review-2.md. Evidence: 68/68 tests,
+v4.0 fixes every code-fixable item; disposition in
+§14 of docs/PRODUCTION_CHECKLIST.md. Evidence: 68/68 tests,
 validator green with new guards (no Pexels host, no listing-analysis
 copy), built HTML 77.74 kB (gzip 14.94), CSS 37.47 kB (gzip 8.55),
 JS 19.94 kB (gzip 7.06), self-hosted images 731 KB total.

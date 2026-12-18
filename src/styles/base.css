@@ -69,6 +69,24 @@
     scroll-margin-top: calc(var(--header-h) + 1rem);
   }
 
+  /* Below 56rem the fixed mobile action bar sits at the viewport
+     bottom; reserve scroll space so keyboard focus / anchor jumps
+     never land underneath it (matters most at short, zoomed
+     viewport heights). */
+  @media (max-width: 55.99rem) {
+    html {
+      scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary {
+      scroll-margin-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+  }
+
   /* Inline text links: >=24px target height (WCAG 2.2 AA 2.5.8)
      without changing line layout. */
   p a,

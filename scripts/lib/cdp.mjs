@@ -11,8 +11,19 @@ import { delimiter, join } from 'node:path';
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function findChrome() {
+  // Windows installs live under Program Files / LocalAppData; elsewhere
+  // the usual Unix/macOS locations apply. CHROME_PATH always wins.
+  const windowsRoots = [
+    process.env.ProgramFiles,
+    process.env['ProgramFiles(x86)'],
+    process.env.LOCALAPPDATA,
+  ].filter(Boolean);
   const candidates = [
     process.env.CHROME_PATH,
+    ...windowsRoots.flatMap((dir) => [
+      join(dir, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      join(dir, 'Chromium', 'Application', 'chrome.exe'),
+    ]),
     '/usr/bin/google-chrome',
     '/usr/bin/google-chrome-stable',
     '/usr/bin/chromium',
@@ -24,7 +35,10 @@ export function findChrome() {
   for (const candidate of candidates) {
     if (existsSync(candidate)) return candidate;
   }
-  const names = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
+  const names =
+    process.platform === 'win32'
+      ? ['chrome.exe', 'chromium.exe', 'google-chrome.exe']
+      : ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
   for (const dir of (process.env.PATH ?? '').split(delimiter)) {
     for (const name of names) {
       const candidate = join(dir, name);
@@ -53,6 +67,7 @@ export function connectCdp(wsUrl) {
   return new Promise((resolve, reject) => {
     const ws = new WebSocket(wsUrl);
     const pending = new Map();
+    const eventHandlers = new Map();
     let nextId = 1;
     ws.addEventListener('error', () => reject(new Error('CDP WebSocket error')));
     ws.addEventListener('open', () => {
@@ -65,10 +80,18 @@ export function connectCdp(wsUrl) {
           });
         },
         close: () => ws.close(),
+        /** Subscribe to CDP events (e.g. Network.requestWillBeSent). */
+        on(method, handler) {
+          if (!eventHandlers.has(method)) eventHandlers.set(method, []);
+          eventHandlers.get(method).push(handler);
+        },
       });
     });
     ws.addEventListener('message', (event) => {
       const msg = JSON.parse(event.data);
+      if (msg.method && eventHandlers.has(msg.method)) {
+        for (const handler of eventHandlers.get(msg.method)) handler(msg.params);
+      }
       if (msg.id && pending.has(msg.id)) {
         const { res, rej } = pending.get(msg.id);
         pending.delete(msg.id);

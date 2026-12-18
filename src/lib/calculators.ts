@@ -76,6 +76,7 @@ export function validateCalculatorInput(input: CalculatorInput): CalculatorError
   return errors;
 }
 
+/** Pass the unrounded BMI; the 1-decimal display value can cross a boundary. */
 export function bmiCategory(bmi: number): CalculatorResult['bmiCategory'] {
   if (bmi < 18.5) return 'Underweight';
   if (bmi < 25) return 'Healthy';
@@ -102,7 +103,9 @@ export function calculateFitness(input: CalculatorInput): CalculatorResult {
 
   return {
     bmi,
-    bmiCategory: bmiCategory(bmi),
+    // Category from the unrounded value: e.g. raw 24.96 displays as
+    // 25.0 but is still Healthy; rounding first would misclassify it.
+    bmiCategory: bmiCategory(bmiRaw),
     bmr,
     tdee,
     targetCalories,
@@ -114,7 +117,7 @@ export function calculateFitness(input: CalculatorInput): CalculatorResult {
  * Fingerprint of the inputs a result was computed from. The UI stores
  * it on submit and compares on every edit: any change makes the shown
  * result (and its WhatsApp share link) stale, so both are hidden until
- * the visitor recalculates (Bro WH-13).
+ * the visitor recalculates (item 13).
  */
 export function calculatorFingerprint(input: CalculatorInput): string {
   return [input.sex, input.age, input.heightCm, input.weightKg, input.activity, input.goal].join(

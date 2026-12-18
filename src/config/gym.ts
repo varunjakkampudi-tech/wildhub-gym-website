@@ -104,8 +104,8 @@ export const TRAINER_GUIDANCE: readonly string[] = [
  * Owner-content slots (v2, updated v6 2026-12-17).
  *
  * Owner-provided: monthly pricing, amenities, certified-trainer
- * guidance and trial-visit enquiries. Still not provided: real
- * photos, trainer profiles, transformations or an Instagram handle
+ * guidance and trial-visit enquiries. Still not provided: original gym
+ * photographs, trainer profiles, transformations or an Instagram handle
  * — those slots stay empty rather than invented, and no social
  * account is to be created. Static HTML copy must be updated in
  * the same change; scripts/validate.mjs guards drift.
@@ -118,7 +118,7 @@ export interface OwnerPhoto {
   readonly caption?: string;
 }
 
-/** Real gym photography slots. */
+/** Original gym photography slots. */
 export const OWNER_PHOTOS: readonly OwnerPhoto[] = [];
 
 export interface PricingPlan {
@@ -153,7 +153,7 @@ export interface TrainerProfile {
   readonly bio?: string;
 }
 
-/** Real trainer profiles. Empty = review-evidenced guidance section. */
+/** Trainer profiles. Empty = guidance section only. */
 export const TRAINER_PROFILES: readonly TrainerProfile[] = [];
 
 export interface Transformation {

@@ -32,4 +32,33 @@
   .mt-2 {
     margin-top: 2rem;
   }
+
+  /* Windows forced-colors / high-contrast mode: backgrounds are
+     stripped by the OS, so controls and selected states must stay
+     identifiable from borders/outlines alone. */
+  @media (forced-colors: active) {
+    .btn,
+    .filter-btn,
+    .enquiry-chip,
+    .icon-btn,
+    .menu-toggle,
+    .nav-dropdown-toggle {
+      border: 1px solid ButtonText;
+    }
+    .filter-btn[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+    .card,
+    .plan-card,
+    .review-card,
+    .form-card,
+    .avatar,
+    .open-pill {
+      border: 1px solid CanvasText;
+    }
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
 }

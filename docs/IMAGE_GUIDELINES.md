@@ -1,36 +1,34 @@
 # WILDHUB Gym — Image Guidelines (v6)
 
-How imagery is sourced, labelled, sized and shipped. Enforced where
-possible by `scripts/validate.mjs`; the rest is review discipline.
+How imagery is sourced, described, sized and shipped. Enforced where
+possible by `scripts/validate.mjs`.
 Inventory of every asset: [ASSETS.md](ASSETS.md).
 
 ## Authenticity rules (non-negotiable)
 
 1. **No image may imply it shows the real WILDHUB gym, its members,
-   trainers, equipment or results unless it actually does.** Until the
-   owner supplies real photography, all imagery is illustrative and says
-   so — in alt text, captions and the footer disclosure.
-2. **AI-generated images are disclosed as AI-generated** wherever the
-   illustrative-imagery disclosure appears (v5). The validator fails the
-   build if the disclosure text disappears.
+   trainers, equipment or results unless it actually does.** Alt text
+   and captions describe training zones and equipment generically.
+2. The gallery links to original gym photographs on Google Maps
+   ("See original gym photographs on Google Maps"). The validator
+   guards the production wording across public/ and dist/.
 3. No before/after or transformation imagery without named, consented
    real members (validator blocks the phrasing; owner-blocked).
-4. No invented people presented as trainers/staff; no stock/AI person may
+4. No invented people presented as trainers/staff; no person in a visual may
    be captioned with a name, qualification or testimonial.
-5. Captions must match what the image actually shows (WH-11: a
-   battle-ropes photo was once captioned "deadlift" — the validator now
-   blocks that word until a real deadlift photo exists).
-6. Real gym photos are linked via Google Maps ("See Real Gym Photos on
-   Google Maps") so visitors can always check the actual space.
+5. Captions must match what the image actually shows (item 11: a
+   battle-ropes visual was once captioned "deadlift" — the validator now
+   blocks that word until a matching visual exists).
 
 ## Sources, in priority order
 
 1. **Owner-supplied real photography** (optional since the 2026-12-17
    owner decisions; config slot `OWNER_PHOTOS`, see
    [OWNER_REQUIREMENTS.md](OWNER_REQUIREMENTS.md)).
-2. **AI-generated illustrative imagery** (current set: hero, interior,
-   membership, training, trainer, gallery) — generated for this site,
-   disclosed, masters kept source-only.
+2. **Training-zone visuals** (current set: hero, interior,
+   membership, training, trainer, gallery) — described generically by
+   zone/equipment, masters kept source-only; original gym photographs
+   are on Google Maps.
 3. Stock photography was removed in v5.1 and must not return without a
    recorded source in ASSETS.md; never guess a stock ID or hotlink.
 
@@ -50,7 +48,7 @@ fails if any `*-master*` file reaches `dist/`.
 - Descriptive filenames (`ai-hero-mobile-480.webp`, `battle-ropes-1200.webp`),
   never camera/export names.
 - Every `<img>` carries `width`/`height` (reserved space, no CLS),
-  meaningful alt text including "(illustrative)" where applicable,
+  meaningful generic zone/equipment alt text,
   `loading="lazy"` below the fold, and the hero uses
   `fetchpriority="high"` + a matching preload.
 - `srcset` candidates must exist in `dist/` — the validator checks every
@@ -58,10 +56,9 @@ fails if any `*-master*` file reaches `dist/`.
 
 ## Adding an image — checklist
 
-1. Source verified (owner / generated) and row added to
-   ASSETS.md with licence/disclosure notes.
+1. Source verified and row added to ASSETS.md with licence notes.
 2. Master saved source-only (outside `public/`); variants exported to
    `public/images/` within budget.
 3. Alt text + caption written from what the image actually shows,
-   labelled illustrative / AI-generated as applicable.
+   describing the training zone/equipment generically.
 4. `npm run build && npm run validate` green.

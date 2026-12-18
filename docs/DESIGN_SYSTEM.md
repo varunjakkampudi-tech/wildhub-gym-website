@@ -71,7 +71,7 @@ Rules:
 ## Motion
 
 - **No infinite animation.** No pulse, sweep, Ken Burns, tilt or parallax
-  (removed v3.1, WH-06).
+  (removed v3.1, item 06).
 - Allowed: one-shot hero entrance and transform-only scroll reveal.
   Content is never hidden waiting for JS — reveal enhances, it does not
   gate (no-JS and slow-network visitors see everything).
@@ -80,8 +80,8 @@ Rules:
 
 ## Imagery in the system
 
-AI-generated imagery follows [IMAGE_GUIDELINES.md](IMAGE_GUIDELINES.md):
-always labelled illustrative, never presented as the real gym, size
+Training-zone visuals follow [IMAGE_GUIDELINES.md](IMAGE_GUIDELINES.md):
+described generically by zone/equipment, never presented as the real gym, size
 budgets enforced by the validator. Real photography is optional (owner,
 2026-12-17).
 
