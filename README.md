@@ -13,7 +13,7 @@
 ![Tests](https://img.shields.io/badge/unit%20tests-90-success)
 ![Lighthouse target](https://img.shields.io/badge/Lighthouse-target%20100-success)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-c8f31d)
 ![No trackers](https://img.shields.io/badge/trackers-none-success)
 
@@ -242,7 +242,7 @@ business-content authenticity are scored separately there.
 
 | Layer    | Choice                                                                                                                                       |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Build    | Vite 6 (relative base — works on Pages sub-path, custom domain, local)                                                                       |
+| Build    | Vite 8 (relative base — works on Pages sub-path, custom domain, local)                                                                       |
 | Language | TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`)                                                                |
 | UI       | Static HTML + vanilla TS enhancement modules, modern CSS `@layer` architecture                                                               |
 | Tests    | 90 Vitest unit tests + headless-Chrome geometry, screenshot, accessibility (axe) and end-to-end scenario gates                               |
