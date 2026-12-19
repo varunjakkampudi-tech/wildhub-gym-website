@@ -5,6 +5,13 @@ All notable changes to the WILDHUB Gym website. Format follows
 
 ## [Unreleased]
 
+## [6.8.1] — 2026-12-19
+
+- Documentation currency: QUALITY.md and PRODUCTION_CHECKLIST.md
+  brought current through v6.8 (health monitoring, UI audit, mobile
+  hero) with 2026-12-19 evidence; audit screenshot README now states
+  honestly that the audit JPGs are local-only and lists them.
+
 ## [6.8.0] — 2026-12-19
 
 - Free uptime monitoring: scheduled GitHub health-check workflow

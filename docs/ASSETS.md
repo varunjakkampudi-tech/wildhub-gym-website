@@ -1,7 +1,7 @@
 # Asset & Licence Inventory
 
 Every third-party asset the site loads, where it comes from, and under what
-terms. Updated for v6.4.0 (2026-12-18). Rule: no asset may be added without a
+terms. Updated for v6.8.1 (2026-12-19). Rule: no asset may be added without a
 row here and a verified source — never guess a stock ID or hotlink URL.
 
 ## Stock photography — removed in v5.1

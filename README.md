@@ -9,7 +9,7 @@
 [![Deploy](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/deploy.yml)
 [![Lighthouse](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/lighthouse.yml)
 [![Visual regression](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml/badge.svg)](https://github.com/varunjakkampudi-tech/wildhub-gym-website/actions/workflows/visual.yml)
-![Version](https://img.shields.io/badge/version-6.8.0-c8f31d)
+![Version](https://img.shields.io/badge/version-6.8.1-c8f31d)
 ![Tests](https://img.shields.io/badge/unit%20tests-90-success)
 ![Lighthouse target](https://img.shields.io/badge/Lighthouse-target%20100-success)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
