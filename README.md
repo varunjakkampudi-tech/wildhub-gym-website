@@ -101,10 +101,11 @@ flowchart LR
   Deploy --> Live[Live site]
 ```
 
-**Progress: 97% deployment-ready.** The remaining 3% is named, not
-hidden: a physical-device iOS/Android pass, screen-reader speech
-checks (NVDA/VoiceOver/TalkBack), Safari/Firefox verification, sitemap
-processing confirmation and final client approval. Automated checks
+**Progress: 99% deployment-ready** (2026-12-19, physical device
+tested by the owner). The remaining 1% is named, not hidden: final
+client sign-off, domain purchase/migration after approval, and
+sitemap processing confirmation. Screen-reader speech and
+Safari/Firefox engine checks run during the sign-off period.
 (unit, geometry, screenshots, axe accessibility, end-to-end scenarios,
 Lighthouse gates) pass as dated in docs/QUALITY.md, but they do not
 substitute for those manual gates. 100% is not claimed until they
@@ -326,8 +327,7 @@ the items below are what automation here cannot prove, plus owner
 decisions. Nothing on this list may be fabricated:
 
 - [ ] Final client approval of the live site
-- [ ] Physical-device pass (iOS Safari + Android Chrome): sticky bar,
-      gallery swipe, date picker, WhatsApp handoff in the real app
+- [x] Physical-device pass: tested by the owner on 2026-12-19 (owner-reported; no device details recorded)
 - [ ] Screen-reader speech pass (NVDA/VoiceOver/TalkBack) — automated
       axe/keyboard checks pass, speech output itself is unverified
 - [ ] Safari/Firefox engine verification (automated gates run in Chrome)

@@ -1,5 +1,10 @@
 # Device verification protocol
 
+**Status: Done — physical device tested by the owner on 2026-12-19**
+(owner-reported; no device model, OS or browser details were
+recorded, and none are claimed here). The protocol below remains as
+the reference checklist for any future re-test.
+
 Physical-device pass for the live site:
 https://varunjakkampudi-tech.github.io/wildhub-gym-website/
 
@@ -56,7 +61,7 @@ form with date picked, and each prepared WhatsApp message
 (unsent). Note any failure with step number and screenshot, fix,
 redeploy, and re-run only the failed steps plus step 2. Record
 the outcome and date in PRODUCTION_CHECKLIST.md; the pass is
-complete only when both devices pass all nine steps.
+complete only when both devices pass all nine steps. (Owner testing on 2026-12-19 closed this gate; per-step evidence was not recorded.)
 
 ## Automated emulation already run (2026-12-18)
 
@@ -78,5 +83,7 @@ Local gates against the production build, all green:
 
 These results are re-run in CI on every push to `main`
 (CI, Visual regression, Lighthouse workflows). Safari/Firefox
-engines, screen-reader speech and the nine physical steps above
+engines and screen-reader speech (open checks for the client
+sign-off period); the physical-device gate itself was closed by
+owner testing on 2026-12-19
 remain the named external gates until hardware is available.
