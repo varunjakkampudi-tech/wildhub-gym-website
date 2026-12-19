@@ -36,8 +36,9 @@
     "test:visual": "npm run test:geometry && npm run test:screenshots && npm run test:a11y",
     "screenshots:capture": "node scripts/capture-screenshots.mjs",
     "format:check": "prettier --check .",
-    "test:e2e": "node scripts/check-e2e.mjs"
+    "test:e2e": "node scripts/check-e2e.mjs",
+    "health": "node scripts/health-check.mjs"
   },
   "type": "module",
-  "version": "6.7.0"
+  "version": "6.8.0"
 }

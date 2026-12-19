@@ -5,6 +5,17 @@ All notable changes to the WILDHUB Gym website. Format follows
 
 ## [Unreleased]
 
+## [6.8.0] — 2026-12-19
+
+- Free uptime monitoring: scheduled GitHub health-check workflow
+  plus `scripts/health-check.mjs` (homepage, sitemap, robots) and
+  docs/MONITORING.md with optional UptimeRobot free setup.
+- Safari/Firefox compatibility: `-webkit-backdrop-filter` prefixes
+  and `100vh` fallbacks before `100svh`; audit and manual protocol
+  recorded in docs/MONITORING.md.
+- Client sign-off pack now asks the owner to confirm the published
+  review names and paraphrased summaries.
+
 ## [6.7.0] — 2026-12-19
 
 - Mobile/tablet hero restyled to the selected dark, energetic
