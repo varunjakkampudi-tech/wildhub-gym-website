@@ -4,7 +4,7 @@ Honest scoring, split into what engineering controls vs what only the gym
 owner can supply. Nothing here is marked verified without evidence; targets
 stay labelled as targets until measured on the deployed site.
 
-## Current status — v6.4.0 (2026-12-18)
+## Current status — v6.8.1 (2026-12-19)
 
 Owner decisions recorded 2026-12-17 (docs/OWNER_REQUIREMENTS.md) close the
 authenticity gaps that were publishable: membership **₹2,000/month,
@@ -21,6 +21,15 @@ fetch” pending Google read). Google rating 5.0/43 re-verified on Maps
 v6.2.0 polish: no release-blocking defect; pricing
 correction verified (₹2,000/month the only advertised numerical price).
 v6.2.0: hero + membership CTAs read "Ask About Plans on WhatsApp".
+v6.5.0: client sign-off pack, domain migration plan and device
+verification protocol added. v6.6.0: full-section UI audit fixes
+(membership alignment, mobile hero spacing). v6.7.0: selected dark
+energetic mobile/tablet hero, lazy-image fade-in, themed 404,
+breakpoint audit 320-1440px. v6.8.0: free scheduled health-check
+workflow (every 6 hours) plus health script and monitoring guide;
+Safari/Firefox compatibility prefixes/fallbacks; review-names owner
+confirmation added to sign-off pack. v6.8.1: documentation brought
+current with v6.8 evidence (2026-12-19).
 Remaining: physical-device pass (iOS Safari + Android Chrome),
 screen-reader speech pass (NVDA/VoiceOver/TalkBack), Safari/Firefox
 verification, sitemap processing confirmation, final client
@@ -29,10 +38,10 @@ approval/social, custom domain deferred.
 ### Readiness: 97%, with the remaining 3% named
 
 100% would mean every gate below is closed. It is not claimed.
-Automated evidence (2026-12-18, local headless Chrome against the
+Automated evidence (re-verified 2026-12-19; detailed table dated 2026-12-18, local headless Chrome against the
 production build; the same gates run in CI):
 
-| Check                  | Command               | Result 2026-12-18                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Check                  | Command               | Result (2026-12-18, re-verified 2026-12-19)                                                                                                                                                                                                                                                                                                                                                                                       |
 | ---------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unit tests             | `npm test`            | 90 passed                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Accessibility          | `npm run test:a11y`   | axe-core 4.14.1, WCAG 2.0/2.1/2.2 A+AA tags: 0 violations at 1440×900 and 390×844 (details expanded). Incomplete (axe cannot decide): color-contrast ×133 desktop / ×123 mobile, mostly text over photography; manual contrast check covered 185/182 solid-background text elements, skipped 77 over image/gradient — those are not claimed as passes                                                                             |

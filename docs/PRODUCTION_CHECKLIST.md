@@ -1,7 +1,7 @@
 # WILDHUB Gym — Production Checklist
 
 Structured production-readiness checklist (CareerScope-style), created for v3
-(2026-12-17) and maintained through **v6.4.0** — §15 tracks v5 items 01..49
+(2026-12-17) and maintained through **v6.8.1** — §15 tracks v5 items 01..49
 and §17 tracks v6. Status values: **Done**
 (implemented + verified with evidence), **Deferred** (owner decision to do
 later / optional), **Pending** (named external step), **N/A** (not
@@ -111,14 +111,14 @@ https://github.com/varunjakkampudi-tech/wildhub-gym-website
 
 ## 9. Logging, monitoring, CI/CD, backup
 
-| Item                                    | Status  | Acceptance criteria                          | Evidence / blocker                                                                                                                                                  |
-| --------------------------------------- | ------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CI (typecheck/lint/test/build/validate) | Done    | Green on main                                | Actions runs 2026-12-17                                                                                                                                             |
-| CD (GitHub Pages deploy)                | Done    | Auto-deploy on main                          | Actions runs 2026-12-17                                                                                                                                             |
-| Lighthouse CI gate (desktop+mobile)     | Done    | ≥0.95 every category, SEO 1.0, both configs  | Raised 2026-12-18; local LHCI assertions passed both configs 2026-12-18 (Performance variance noted in QUALITY.md)                                                  |
-| Uptime/error monitoring                 | Pending | Alert if site down                           | No uptime monitor configured; Actions/Pages status only shows deploy health, not live availability. Needs an owner-approved monitor or an explicit decision to skip |
-| Analytics                               | N/A     | Privacy-first; no trackers by decision       | Revisit only with owner consent + privacy note                                                                                                                      |
-| Backup/recovery                         | Done    | Git history + local copy; redeploy from repo | GitHub remote is source of truth                                                                                                                                    |
+| Item                                    | Status | Acceptance criteria                          | Evidence / blocker                                                                                                                                                                                                                                      |
+| --------------------------------------- | ------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CI (typecheck/lint/test/build/validate) | Done   | Green on main                                | Actions runs 2026-12-17                                                                                                                                                                                                                                 |
+| CD (GitHub Pages deploy)                | Done   | Auto-deploy on main                          | Actions runs 2026-12-17                                                                                                                                                                                                                                 |
+| Lighthouse CI gate (desktop+mobile)     | Done   | ≥0.95 every category, SEO 1.0, both configs  | Raised 2026-12-18; local LHCI assertions passed both configs 2026-12-18 (Performance variance noted in QUALITY.md)                                                                                                                                      |
+| Uptime/error monitoring                 | Done   | Alert if site down                           | Scheduled GitHub health-check workflow every 6 hours + manual dispatch (`.github/workflows/health.yml`, `scripts/health-check.mjs` checks homepage/sitemap/robots); docs/MONITORING.md. Optional UptimeRobot free layer under owner account not created |
+| Analytics                               | N/A    | Privacy-first; no trackers by decision       | Revisit only with owner consent + privacy note                                                                                                                                                                                                          |
+| Backup/recovery                         | Done   | Git history + local copy; redeploy from repo | GitHub remote is source of truth                                                                                                                                                                                                                        |
 
 ## 10. Documentation & repo quality
 
@@ -408,7 +408,7 @@ automation.
 | Safari/Firefox verification      | Pending          | Automated gates run in Chrome only                                                                                                                                                                                                                           |
 | Sitemap processing               | Pending (Google) | Confirm successful read in Search Console                                                                                                                                                                                                                    |
 | Final client approval            | Pending (client) | Sign-off on live site                                                                                                                                                                                                                                        |
-| Uptime monitoring                | Pending          | No monitor configured (see §9)                                                                                                                                                                                                                               |
+| Uptime monitoring                | Done             | Scheduled health-check workflow configured in v6.8.0 (see §9 and §22)                                                                                                                                                                                        |
 
 ## 21. Sign-off pack, domain plan, device protocol (2026-12-18)
 
@@ -425,4 +425,20 @@ close; nothing below is marked done without evidence.
 | Final client approval        | Pending (client) | Sign-off pack ready to send                                                                                                                                             |
 | Custom domain                | Deferred         | Purchase only after client approval; client renews from year 2                                                                                                          |
 | Sitemap processing           | Pending (Google) | Confirm successful read in Search Console                                                                                                                               |
-| Uptime monitoring            | Pending          | Needs owner-approved monitor or explicit decision to skip                                                                                                               |
+| Uptime monitoring            | Done             | Scheduled health-check workflow configured in v6.8.0; optional owner-account monitor remains optional                                                                   |
+
+## 22. v6.5.0–v6.8.1 — sign-off, UI audit, mobile hero, monitoring (2026-12-18/19)
+
+Readiness stays **97%**; internal work complete, external gates in
+§20/§21 remain (physical device, screen-reader speech, Safari/Firefox
+engine pass, sitemap processing, client approval, deferred domain).
+
+| Item                                                                         | Status  | Evidence                                                                                                                                                           |
+| ---------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Client sign-off pack, domain migration plan, device protocol (v6.5.0)        | Done    | docs/CLIENT_SIGNOFF.md, docs/DOMAIN_MIGRATION.md, docs/DEVICE_VERIFICATION.md                                                                                      |
+| Full-section UI audit desktop/mobile/small (v6.6.0)                          | Done    | Membership alignment + mobile hero spacing fixed; audit screenshots local-only, see docs/screenshots/audit/README.md                                               |
+| Selected dark energetic mobile/tablet hero, lazy images, themed 404 (v6.7.0) | Done    | Breakpoint audit 320–1440px zero overflow; tablet evidence local-only (28 files listed in audit README)                                                            |
+| Free uptime health monitoring (v6.8.0)                                       | Done    | `.github/workflows/health.yml` scheduled every 6 hours + `scripts/health-check.mjs`; live check homepage/sitemap/robots HTTP 200 on 2026-12-19; docs/MONITORING.md |
+| Safari/Firefox compatibility hardening (v6.8.0)                              | Done    | `-webkit-backdrop-filter` prefixes, `100vh` fallbacks; engine smoke still Pending (no local binaries)                                                              |
+| Review names owner confirmation (v6.8.0)                                     | Pending | Added to docs/CLIENT_SIGNOFF.md; owner to confirm names/summaries                                                                                                  |
+| Documentation currency (v6.8.1)                                              | Done    | QUALITY.md, this checklist and audit README updated to v6.8 evidence 2026-12-19                                                                                    |

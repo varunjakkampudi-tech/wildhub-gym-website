@@ -40,5 +40,5 @@
     "health": "node scripts/health-check.mjs"
   },
   "type": "module",
-  "version": "6.8.0"
+  "version": "6.8.1"
 }
