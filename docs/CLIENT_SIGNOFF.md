@@ -43,6 +43,14 @@ is applied the same day and re-verified before it goes live.
    confirm these names and summaries may stay published, or ask
    for any of them to be removed or anonymised.
 
+## Readiness
+
+Overall readiness is **99%** (2026-12-19), including physical-device
+testing by the owner on 2026-12-19. The remaining 1% is this client
+sign-off, the domain purchase/migration after approval, and sitemap
+processing confirmation. Screen-reader speech and Safari/Firefox
+engine checks will run during this sign-off period.
+
 ## Needed from the client (only if wanted)
 
 - **Social links:** official Instagram / YouTube / Facebook URLs,

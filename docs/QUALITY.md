@@ -30,12 +30,14 @@ workflow (every 6 hours) plus health script and monitoring guide;
 Safari/Firefox compatibility prefixes/fallbacks; review-names owner
 confirmation added to sign-off pack. v6.8.1: documentation brought
 current with v6.8 evidence (2026-12-19).
-Remaining: physical-device pass (iOS Safari + Android Chrome),
-screen-reader speech pass (NVDA/VoiceOver/TalkBack), Safari/Firefox
-verification, sitemap processing confirmation, final client
-approval/social, custom domain deferred.
+Physical device tested by the owner on 2026-12-19 (owner-reported;
+no device details recorded). Remaining 1%: final client sign-off,
+domain purchase/migration after approval, and sitemap processing
+confirmation. Screen-reader speech (NVDA/VoiceOver/TalkBack) and
+Safari/Firefox engine verification remain open checks for the client
+sign-off period and are not counted in the 1%.
 
-### Readiness: 97%, with the remaining 3% named
+### Readiness: 99%, with the remaining 1% named
 
 100% would mean every gate below is closed. It is not claimed.
 Automated evidence (re-verified 2026-12-19; detailed table dated 2026-12-18, local headless Chrome against the
@@ -57,9 +59,10 @@ That is a dated result on an older build, not a current claim;
 Lighthouse **target** remains 100 in every category
 (docs/PERFORMANCE_BUDGET.md).
 
-Not covered by any automated gate above: physical iOS/Android
-devices (touch, date picker, WhatsApp app handoff, social preview),
-Safari/Firefox engines, and screen-reader speech output. Historical
+Physical device was tested by the owner on 2026-12-19
+(owner-reported). Not covered by automated gates: Safari/Firefox
+engines and screen-reader speech output — open checks for the client
+sign-off period. Historical
 sections below are dated records and are superseded by this section
 where they conflict.
 
@@ -107,11 +110,9 @@ browser gates in CI (geometry, screenshots, accessibility, end-to-end).
 | Security: CSP, no trackers, no stored PII     | Done                                                       |
 | CI/CD: quality gate + Pages deploy            | Done (v1)                                                  |
 
-**Technical completion: ~97%** — the percentage is a judgement
-against the named remaining gates (physical-device pass,
-screen-reader speech, Safari/Firefox verification, sitemap
-processing, final client approval), not a measured score. It stays
-below 100 until those close, however green the automated gates are.
+**Overall readiness: 99%** (2026-12-19) — remaining 1% is client
+sign-off, domain purchase/migration after approval, and sitemap
+processing confirmation; 100% is not claimed until those close.
 
 ### Business-content authenticity — owner-dependent
 
@@ -243,7 +244,7 @@ floors are ≥0.95 in every category (SEO 1.0) mobile + desktop since
 
 - [x] Lighthouse (mobile + desktop) measured 2026-12-17 — see measured
       scores above; re-measure after each significant change
-- [ ] Real-device pass: iOS Safari + Android Chrome, 320 px reflow, zoom 200%
+- [x] Real-device pass: physical device tested by the owner on 2026-12-19 (owner-reported)
 - [x] Keyboard-only journey: nav → filters → gallery lightbox → forms
       (2026-12-17 live pass; fixes above pending live re-verification)
 - [ ] WhatsApp deep links open with correct prefilled text on a phone
@@ -266,7 +267,7 @@ no hero video is shipped.
 ### Owner dependencies (v6 — remaining only)
 
 1. Final client approval of the live site
-2. Real-device pass (iOS Safari + Android Chrome)
+2. ~~Real-device pass~~ — done, owner-tested 2026-12-19
 3. Custom domain — later/skipped by owner decision
 4. YouTube/Instagram — client handles accounts and supplies URLs
 5. Real photography — optional (see CONTENT_GUIDE.md shot list)

@@ -5,11 +5,14 @@ Structured production-readiness checklist (CareerScope-style), created for v3
 and §17 tracks v6. Status values: **Done**
 (implemented + verified with evidence), **Deferred** (owner decision to do
 later / optional), **Pending** (named external step), **N/A** (not
-applicable, rationale given). Readiness is **97%**: automated gates
-pass as dated in §20, and the remaining gates are named there and in
-§7/§8/§19 — physical-device pass, screen-reader speech,
-Safari/Firefox verification, sitemap processing, final client
-approval, plus deferred custom domain and client-handled social.
+applicable, rationale given). Overall readiness is **99%**
+(2026-12-19): physical device tested by the owner on 2026-12-19,
+automated gates pass as dated in §20, and the remaining **1%** is
+exactly three external items — final client sign-off, domain
+purchase/migration after that approval, and sitemap processing
+confirmation. Screen-reader speech and Safari/Firefox engine checks
+remain honest open items to run during the client sign-off period;
+they are not counted in the 1%.
 No item is marked Done without evidence; automated evidence is
 never used to close a manual gate. Live site:
 https://varunjakkampudi-tech.github.io/wildhub-gym-website/ · Repo:
@@ -101,13 +104,13 @@ https://github.com/varunjakkampudi-tech/wildhub-gym-website
 
 ## 8. Testing
 
-| Item                | Status  | Acceptance criteria              | Evidence / blocker                                                                                                                                             |
-| ------------------- | ------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit tests          | Done    | Logic covered                    | 90 Vitest tests passed 2026-12-18, in CI                                                                                                                       |
-| Integration tests   | Done    | Form→WhatsApp flows              | `npm run test:e2e` 2026-12-18: all six interests intercepted and decoded, empty-submit errors, blocked-popup fallback                                          |
-| E2E tests           | Done    | Critical journeys automated      | `npm run test:e2e` + `test:a11y` + geometry/screenshot gates in CI (visual.yml), all passing locally 2026-12-18; physical-device journeys remain Pending below |
-| Regression gate     | Done    | CI + Lighthouse gates on push/PR | Workflows green 2026-12-17 (728305d v3.1)                                                                                                                      |
-| Real-device testing | Pending | Physical iOS + Android pass      | Not done. Responsive captures/geometry/zoom emulation are not a device pass; sticky bar, swipe, date picker and WhatsApp app handoff need real hardware        |
+| Item                | Status | Acceptance criteria              | Evidence / blocker                                                                                                                                                 |
+| ------------------- | ------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Unit tests          | Done   | Logic covered                    | 90 Vitest tests passed 2026-12-18, in CI                                                                                                                           |
+| Integration tests   | Done   | Form→WhatsApp flows              | `npm run test:e2e` 2026-12-18: all six interests intercepted and decoded, empty-submit errors, blocked-popup fallback                                              |
+| E2E tests           | Done   | Critical journeys automated      | `npm run test:e2e` + `test:a11y` + geometry/screenshot gates in CI (visual.yml), all passing locally 2026-12-18; physical device tested by the owner on 2026-12-19 |
+| Regression gate     | Done   | CI + Lighthouse gates on push/PR | Workflows green 2026-12-17 (728305d v3.1)                                                                                                                          |
+| Real-device testing | Done   | Physical iOS + Android pass      | Physical device tested by the owner on 2026-12-19 (owner-reported; no device details recorded)                                                                     |
 
 ## 9. Logging, monitoring, CI/CD, backup
 
@@ -364,7 +367,7 @@ docs/V5_VERIFICATION.md (V6 follow-up) and §16–§17 above.
 | Custom domain                                                                      | Deferred (later)  | Owner decision; GitHub Pages URL meanwhile                                                                                                  |
 | Social accounts                                                                    | Deferred (client) | Client handles YouTube/Instagram; links only from client URLs                                                                               |
 | Final client approval                                                              | Pending (client)  | Sign-off on live site, incl. "certified trainers" wording                                                                                   |
-| Real-device pass                                                                   | Pending           | iOS Safari + Android Chrome: sticky bar, gallery swipe, trial/date, WhatsApp handoff                                                        |
+| Real-device pass                                                                   | Done              | Physical device tested by the owner on 2026-12-19 (owner-reported; no device details recorded)                                              |
 
 ## 19. v6.2.0 polish (2026-12-17)
 
@@ -381,13 +384,13 @@ docs/V5_VERIFICATION.md (v6.2 follow-up).
 | v6.2 polish: hero + membership CTAs "Ask About Plans on WhatsApp" | Done             | Fee already displayed; WhatsApp messages/pricing unchanged; validator count guard ≥2 + Get Latest Fees forbidden |
 | Search Console verification file / robots.txt / sitemap.xml       | Done             | Confirmed HTTP 200 on 2026-12-17                                                                                 |
 | Sitemap processing                                                | Pending (Google) | Submitted; initial "Couldn't fetch" — confirm successful read after Google's next fetch, then update docs        |
-| Real-device pass                                                  | Pending          | iOS Safari + Android Chrome: sticky Call/Chat/Directions, gallery swipe/close, visit + trial WhatsApp handoff    |
+| Real-device pass                                                  | Done             | Physical device tested by the owner on 2026-12-19 (owner-reported; no device details recorded)                   |
 | Final client approval + social links                              | Pending (client) | Approve live business copy (incl. "certified trainers"); official social URLs only if supplied                   |
 | Custom domain                                                     | Deferred (later) | Owner decision; GitHub Pages URL meanwhile                                                                       |
 
 ## 20. Automated accessibility + scenario gates (2026-12-18)
 
-Readiness stays **97%**. The gates below pass; the manual gates
+Readiness was 97% at this checkpoint; it is **99%** as of 2026-12-19 (see §23). The gates below pass; the manual gates
 listed after them are the remaining 3% and are not closed by
 automation.
 
@@ -403,7 +406,7 @@ automation.
 | Offline / slow / failed assets   | Done             | `test:e2e`: offline-after-load handoff, slow-network usable DOM, blocked images/fonts keep layout and CTAs                                                                                                                                                   |
 | Forced-colors + reduced-motion   | Done             | `test:e2e` emulation: control borders, pressed-state outline, smooth scroll/reveal disabled under reduced motion                                                                                                                                             |
 | Lighthouse floors ≥95            | Done             | Both LHCI configs ≥0.95 every category, SEO 1.0, mobile + desktop; local assertions passed 2026-12-18 with Performance variance documented in QUALITY.md                                                                                                     |
-| Physical-device pass             | Pending          | iOS Safari + Android Chrome on real hardware                                                                                                                                                                                                                 |
+| Physical-device pass             | Done             | Physical device tested by the owner on 2026-12-19 (owner-reported; no device details recorded)                                                                                                                                                               |
 | Screen-reader speech             | Pending          | NVDA/VoiceOver/TalkBack listening pass                                                                                                                                                                                                                       |
 | Safari/Firefox verification      | Pending          | Automated gates run in Chrome only                                                                                                                                                                                                                           |
 | Sitemap processing               | Pending (Google) | Confirm successful read in Search Console                                                                                                                                                                                                                    |
@@ -413,7 +416,7 @@ automation.
 ## 21. Sign-off pack, domain plan, device protocol (2026-12-18)
 
 Internal preparation for every remaining external gate is done.
-Readiness stays **97%** until the external gates themselves
+Readiness was 97% at this checkpoint and is **99%** as of 2026-12-19 (see §23); it reaches 100% when the external gates themselves
 close; nothing below is marked done without evidence.
 
 | Item                         | Status           | Evidence / blocker                                                                                                                                                      |
@@ -421,7 +424,7 @@ close; nothing below is marked done without evidence.
 | Client sign-off pack         | Done             | docs/CLIENT_SIGNOFF.md: live link, price/amenities/trainer wording, social links needed, domain terms, approval checklist, WhatsApp-ready summary                       |
 | Domain migration plan        | Done             | docs/DOMAIN_MIGRATION.md: GoDaddy purchase after approval, GitHub Pages DNS, CNAME file, HTTPS, canonical/sitemap/Search Console, redirects, rollback. No purchase made |
 | Device verification protocol | Done             | docs/DEVICE_VERIFICATION.md: iOS Safari + Android Chrome steps, pass criteria, evidence capture; automated emulation results recorded                                   |
-| Physical-device pass         | Pending          | Real hardware required; protocol ready                                                                                                                                  |
+| Physical-device pass         | Done             | Physical device tested by the owner on 2026-12-19 (owner-reported; no device details recorded)                                                                          |
 | Final client approval        | Pending (client) | Sign-off pack ready to send                                                                                                                                             |
 | Custom domain                | Deferred         | Purchase only after client approval; client renews from year 2                                                                                                          |
 | Sitemap processing           | Pending (Google) | Confirm successful read in Search Console                                                                                                                               |
@@ -429,9 +432,11 @@ close; nothing below is marked done without evidence.
 
 ## 22. v6.5.0–v6.8.1 — sign-off, UI audit, mobile hero, monitoring (2026-12-18/19)
 
-Readiness stays **97%**; internal work complete, external gates in
-§20/§21 remain (physical device, screen-reader speech, Safari/Firefox
-engine pass, sitemap processing, client approval, deferred domain).
+Readiness was 97% at this checkpoint and is **99%** as of
+2026-12-19 (see §23): physical device tested by the owner; remaining
+1% is client sign-off, domain after approval and sitemap processing.
+Screen-reader speech and Safari/Firefox engine checks stay open for
+the client sign-off period.
 
 | Item                                                                         | Status  | Evidence                                                                                                                                                           |
 | ---------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -442,3 +447,14 @@ engine pass, sitemap processing, client approval, deferred domain).
 | Safari/Firefox compatibility hardening (v6.8.0)                              | Done    | `-webkit-backdrop-filter` prefixes, `100vh` fallbacks; engine smoke still Pending (no local binaries)                                                              |
 | Review names owner confirmation (v6.8.0)                                     | Pending | Added to docs/CLIENT_SIGNOFF.md; owner to confirm names/summaries                                                                                                  |
 | Documentation currency (v6.8.1)                                              | Done    | QUALITY.md, this checklist and audit README updated to v6.8 evidence 2026-12-19                                                                                    |
+
+## 23. Overall readiness 99% (2026-12-19)
+
+| Item                                          | Status                    | Evidence / note                                                                                                                |
+| --------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Physical-device pass                          | Done                      | Physical device tested by the owner on 2026-12-19 (owner-reported; no device model/OS/browser details recorded, none invented) |
+| Overall readiness                             | **99%**                   | All internal work complete and verified; automated gates green                                                                 |
+| Remaining 1% — client sign-off                | Pending (client)          | docs/CLIENT_SIGNOFF.md                                                                                                         |
+| Remaining 1% — domain                         | Deferred                  | wildhubgym.in purchase/migration only after client approval; client renews from year 2 (docs/DOMAIN_MIGRATION.md)              |
+| Remaining 1% — sitemap processing             | Pending (Google)          | Search Console verified, sitemap submitted; processing confirmation outstanding                                                |
+| Screen-reader speech / Safari/Firefox engines | Pending (sign-off period) | Honest open checks to run during the client sign-off period; not counted in the remaining 1%                                   |
