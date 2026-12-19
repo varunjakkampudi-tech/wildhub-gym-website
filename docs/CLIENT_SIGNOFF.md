@@ -36,6 +36,12 @@ is applied the same day and re-verified before it goes live.
    College, Chinnamiram, Andhra Pradesh 534204.
 6. **Rating:** 5.0 from 43 Google reviews, as shown on the
    Google Maps listing.
+7. **Review names and summaries:** the reviews section shows
+   three paraphrased summaries (not direct quotations) labelled
+   as paraphrased from the public Google listing, under the
+   reviewer names **Manu**, **Honey** and **Govardhan**. Please
+   confirm these names and summaries may stay published, or ask
+   for any of them to be removed or anonymised.
 
 ## Needed from the client (only if wanted)
 
@@ -68,6 +74,7 @@ Reply with corrections, or confirm all:
 - [ ] "Certified trainers" wording is approved
 - [ ] Trial-visit enquiry wording is approved
 - [ ] Timings, phone and address are correct
+- [ ] Review names (Manu, Honey, Govardhan) and paraphrased summaries approved to publish
 - [ ] Social links supplied (or: none for now)
 - [ ] Domain wildhubgym.in approved to purchase
 - [ ] Website approved to go live as final
