@@ -40,12 +40,12 @@ fails if any `*-master*` file reaches `dist/`.
 
 | Variant                               | Budget  | Notes                                                       |
 | ------------------------------------- | ------- | ----------------------------------------------------------- |
-| `ai-hero-mobile-480*`                 | < 150KB | Mobile hero (LCP element on phones)                         |
-| `ai-hero-desktop-1600*`               | < 250KB | Desktop hero                                                |
+| `hero-mobile-480*`                    | < 150KB | Mobile hero (LCP element on phones)                         |
+| `hero-desktop-1600*`                  | < 250KB | Desktop hero                                                |
 | `*-600*` thumbnails                   | < 60KB  | Gallery/training card thumbs                                |
 | Other `*-1200*` / `*-800*` / `*-640*` | —       | Keep total `public/images/` lean; see PERFORMANCE_BUDGET.md |
 
-- Descriptive filenames (`ai-hero-mobile-480.webp`, `battle-ropes-1200.webp`),
+- Descriptive filenames (`hero-mobile-480.webp`, `strength-1200.webp`),
   never camera/export names.
 - Every `<img>` carries `width`/`height` (reserved space, no CLS),
   meaningful generic zone/equipment alt text,

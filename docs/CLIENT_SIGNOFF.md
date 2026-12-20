@@ -6,7 +6,7 @@ is applied the same day and re-verified before it goes live.
 
 ## Live website
 
-- **Link:** https://varunjakkampudi-tech.github.io/wildhub-gym-website/
+- **Link:** https://wildhubgym.in/
 - Works on phone, tablet and desktop. Call, WhatsApp chat and
   directions are one tap away on every screen.
 - Google Search Console ownership is verified and the sitemap is
@@ -47,8 +47,7 @@ is applied the same day and re-verified before it goes live.
 
 Overall readiness is **99%** (2026-12-19), including physical-device
 testing by the owner on 2026-12-19. The remaining 1% is this client
-sign-off, the domain purchase/migration after approval, and sitemap
-processing confirmation. Screen-reader speech and Safari/Firefox
+sign-off and sitemap processing confirmation. Screen-reader speech and Safari/Firefox
 engine checks will run during this sign-off period.
 
 ## Needed from the client (only if wanted)
@@ -62,16 +61,13 @@ engine checks will run during this sign-off period.
   training prices, if they should be published instead of
   WhatsApp enquiry.
 
-## Domain (after approval)
+## Domain
 
-- Planned domain: **wildhubgym.in**, purchased only after this
-  sign-off. The first year is covered as agreed; **the client
-  renews from year 2** so the domain stays in the client's
-  control.
-- Migration steps, DNS records, HTTPS and rollback are prepared
-  in [DOMAIN_MIGRATION.md](DOMAIN_MIGRATION.md). The current link
-  keeps working throughout; visitors are redirected automatically
-  once the domain is live.
+- Domain: **wildhubgym.in**. The first year is covered as agreed;
+  **the client renews from year 2** so the domain stays in the
+  client's control.
+- DNS records, HTTPS, verification and rollback are documented in
+  [DOMAIN_MIGRATION.md](DOMAIN_MIGRATION.md).
 
 ## Approval checklist
 
@@ -84,17 +80,15 @@ Reply with corrections, or confirm all:
 - [ ] Timings, phone and address are correct
 - [ ] Review names (Manu, Honey, Govardhan) and paraphrased summaries approved to publish
 - [ ] Social links supplied (or: none for now)
-- [ ] Domain wildhubgym.in approved to purchase
 - [ ] Website approved to go live as final
 
 ## WhatsApp-ready summary (copy and send)
 
 > Namaste, your WILDHUB Gym website is ready:
-> https://varunjakkampudi-tech.github.io/wildhub-gym-website/
+> https://wildhubgym.in/
 > Please check: membership ₹2,000/month (negotiable), amenities
 > and "certified trainers" wording, timings Mon–Sat 5 AM–9 PM /
 > Sun 6–10 AM, and the trial-visit enquiry. If everything is
 > correct, please reply "approved" and share your Instagram link
-> if you want it on the site. After your approval we will set up
-> wildhubgym.in (you renew from year 2). Any correction, tell us
-> and we will update it the same day.
+> if you want it on the site. Any correction, tell us and we will
+> update it the same day.

@@ -6,7 +6,7 @@ recorded, and none are claimed here). The protocol below remains as
 the reference checklist for any future re-test.
 
 Physical-device pass for the live site:
-https://varunjakkampudi-tech.github.io/wildhub-gym-website/
+https://wildhubgym.in/
 
 Automated emulation (below) covers layout, accessibility and
 enquiry logic. It does **not** replace this pass: native app

@@ -120,7 +120,7 @@ facts (2026-12-17: ₹2,000/month negotiable, standard amenities, certified
 trainer guidance, trial enquiry with no free promise) are published;
 owner-content slots (`src/config/gym.ts`) let optional real photos or
 client-supplied social URLs drop into this journey without changing its
-shape. Full Telugu interface not required; custom domain later/skipped;
+shape. Full Telugu interface not required; canonical domain wildhubgym.in;
 Search Console verification via owner Gmail is a pending parent step
 (docs/RUNBOOK.md).
 

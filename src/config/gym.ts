@@ -49,7 +49,7 @@ export const GYM = {
   mapsUrl: 'https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic',
   rating: { value: 5.0, reviewCount: 43 },
   timeZone: 'Asia/Kolkata',
-  siteUrl: 'https://varunjakkampudi-tech.github.io/wildhub-gym-website/',
+  siteUrl: 'https://wildhubgym.in/',
 } as const;
 
 /**

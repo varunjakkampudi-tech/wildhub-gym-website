@@ -25,8 +25,8 @@ original gym photographs are on Google Maps. The validator guards
 the production wording.
 
 Shipped variants live in `public/images/` under hard budgets
-(validator-enforced): `ai-hero-mobile-480*` < 150KB,
-`ai-hero-desktop-1600*` < 250KB, `*-600*` thumbnails < 60KB.
+(validator-enforced): `hero-mobile-480*` < 150KB,
+`hero-desktop-1600*` < 250KB, `*-600*` thumbnails < 60KB.
 
 **Masters are source-only.** The full-resolution `*-master.webp`
 originals (~0.6–1.8MB each) are retained outside `public/` so Vite

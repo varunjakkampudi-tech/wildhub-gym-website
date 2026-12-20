@@ -26,7 +26,7 @@ free-trial promise**.
 | Amenities / trainers      | Standard amenities approved (2026-12-17): AC training floor, free weights & dumbbells, cable machines, benches, beginner-friendly guidance, certified trainer guidance, flexible early timings, near SRKR Engineering College, WhatsApp support; no named profiles or further extras |
 | Trial                     | Trial enquiry approved (2026-12-17); **no free-trial promise** — availability/terms confirmed by the gym on WhatsApp                                                                                                                                                                 |
 | Language                  | English page + Telugu WhatsApp enquiry link; full Telugu interface not required (owner, 2026-12-17)                                                                                                                                                                                  |
-| Social / domain           | YouTube/Instagram client-handled; custom domain later/skipped (owner, 2026-12-17)                                                                                                                                                                                                    |
+| Social / domain           | YouTube/Instagram client-handled; canonical domain wildhubgym.in                                                                                                                                                                                                                     |
 
 Reviews on the site are **paraphrased** and attributed by first name (Manu, Honey,
 Govardhan) as Google reviews — never long verbatim quotes.

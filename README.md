@@ -17,7 +17,7 @@
 ![License](https://img.shields.io/badge/License-MIT-c8f31d)
 ![No trackers](https://img.shields.io/badge/trackers-none-success)
 
-**Live site:** https://varunjakkampudi-tech.github.io/wildhub-gym-website/
+**Live site:** https://wildhubgym.in/
 **Gym:** 3rd Floor, Chanti Raju Plaza, Near SRKR Engineering College, Chinnamiram,
 Andhra Pradesh 534204 · [Google Maps](https://maps.app.goo.gl/PtAR417tgR9iRo4Q8?g_st=ic) ·
 Call/WhatsApp **+91 98488 84752** · Membership **₹2,000/month, negotiable**
@@ -103,8 +103,7 @@ flowchart LR
 
 **Progress: 99% deployment-ready** (2026-12-19, physical device
 tested by the owner). The remaining 1% is named, not hidden: final
-client sign-off, domain purchase/migration after approval, and
-sitemap processing confirmation. Screen-reader speech and
+client sign-off and sitemap processing confirmation. Screen-reader speech and
 Safari/Firefox engine checks run during the sign-off period.
 (unit, geometry, screenshots, axe accessibility, end-to-end scenarios,
 Lighthouse gates) pass as dated in docs/QUALITY.md, but they do not
@@ -119,7 +118,8 @@ standard amenities (AC training floor, free weights & dumbbells, cable machines,
 **trial enquiry** path with **no free-trial promise** (availability/terms
 confirmed by the gym on WhatsApp). A full Telugu interface is not required
 (the Telugu WhatsApp enquiry link stays); YouTube/Instagram creation is
-client-handled (no guessed handles linked); a custom domain is later/skipped.
+client-handled (no guessed handles linked); the canonical domain is
+wildhubgym.in.
 Repo/SEO completion: CODEOWNERS, issue templates with blank issues disabled,
 PR template, Dependabot (npm + GitHub Actions), workflows on current
 Node 24 action majors with minimal per-job permissions and concurrency,

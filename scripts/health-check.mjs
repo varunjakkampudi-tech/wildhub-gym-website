@@ -5,9 +5,7 @@
  * Exit 0 = all checks passed, 1 = at least one failed.
  * No dependencies; uses the global fetch in Node 18+.
  */
-const base = (
-  process.argv[2] || 'https://varunjakkampudi-tech.github.io/wildhub-gym-website/'
-).replace(/\/?$/, '/');
+const base = (process.argv[2] || 'https://wildhubgym.in/').replace(/\/?$/, '/');
 
 const checks = [
   { path: '', expect: 'WILDHUB', label: 'homepage' },

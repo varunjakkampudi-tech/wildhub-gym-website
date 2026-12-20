@@ -26,8 +26,8 @@ assets, requests or runtime dependencies.
 | LCP (lab, mobile)                | ≤ 2.5s                               | LHCI + PageSpeed spot checks                                                          |
 | CLS                              | ≤ 0.1                                | LHCI; self-hosted fonts, reserved heights                                             |
 | TBT                              | ≤ 200ms                              | LHCI (zero-framework JS keeps this near 0)                                            |
-| Hero image, mobile 480w          | < 150KB                              | Validator (`ai-hero-mobile-480*`)                                                     |
-| Hero image, desktop 1600w        | < 250KB                              | Validator (`ai-hero-desktop-1600*`)                                                   |
+| Hero image, mobile 480w          | < 150KB                              | Validator (`hero-mobile-480*`)                                                        |
+| Hero image, desktop 1600w        | < 250KB                              | Validator (`hero-desktop-1600*`)                                                      |
 | Thumbnails `*-600*`              | < 60KB each                          | Validator                                                                             |
 | Master images in `dist/`         | 0                                    | Validator (any `*-master*` fails)                                                     |
 | Runtime JS dependencies          | 0                                    | package.json has no `dependencies`; review discipline                                 |
