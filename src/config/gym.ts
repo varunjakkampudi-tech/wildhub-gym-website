@@ -39,7 +39,7 @@ export const GYM = {
   address: {
     line1: '3rd Floor, Chanti Raju Plaza',
     line2: 'Near SRKR Engineering College, Chinnamiram',
-    locality: 'Chinamiram Rural',
+    locality: 'Chinnamiram',
     region: 'Andhra Pradesh',
     postalCode: '534204',
     country: 'IN',
