@@ -8,14 +8,13 @@ later / optional), **Pending** (named external step), **N/A** (not
 applicable, rationale given). Overall readiness is **99%**
 (2026-12-19): physical device tested by the owner on 2026-12-19,
 automated gates pass as dated in §20, and the remaining **1%** is
-exactly three external items — final client sign-off, domain
-purchase/migration after that approval, and sitemap processing
+external items — final client sign-off and sitemap processing
 confirmation. Screen-reader speech and Safari/Firefox engine checks
 remain honest open items to run during the client sign-off period;
 they are not counted in the 1%.
 No item is marked Done without evidence; automated evidence is
 never used to close a manual gate. Live site:
-https://varunjakkampudi-tech.github.io/wildhub-gym-website/ · Repo:
+https://wildhubgym.in/ · Repo:
 https://github.com/varunjakkampudi-tech/wildhub-gym-website
 
 ## 1. Features & user journeys
@@ -76,7 +75,7 @@ https://github.com/varunjakkampudi-tech/wildhub-gym-website
 | Item                                | Status | Acceptance criteria                       | Evidence / blocker                              |
 | ----------------------------------- | ------ | ----------------------------------------- | ----------------------------------------------- |
 | TypeScript strict, ESLint, Prettier | Done   | npm run check green                       | CI on every push                                |
-| No placeholder/demo data            | Done   | Validator blocks lorem/TODO/fake offers   | validate.mjs                                    |
+| No placeholder data                 | Done   | Validator blocks lorem/TODO/fake offers   | validate.mjs                                    |
 | Dead code removal                   | Done   | No marquee/video/floating/hero-ghost code | Pruned v3.2; grep-verified in src/ + index.html |
 | Dependency hygiene                  | Done   | Dependabot configured                     | .github/dependabot.yml                          |
 
@@ -144,7 +143,7 @@ https://github.com/varunjakkampudi-tech/wildhub-gym-website
 | Real gym photos                             | Deferred (optional) | Owner-approved photos                   | Optional for launch; training-zone visuals + original gym photographs on Google Maps |
 | Published fees / trial terms                | Done                | Owner-confirmed only                    | ₹2,000/month negotiable + trial enquiry, no free promise (2026-12-17)                |
 | Certified trainer guidance                  | Done                | Approved guidance; no invented profiles | Owner-approved 2026-12-17; named profiles not required                               |
-| Instagram / YouTube / custom domain         | Deferred            | Client handles social; domain later     | Owner decisions 2026-12-17; no guessed handles linked                                |
+| Instagram / YouTube                         | Deferred            | Client handles social                   | Owner decisions 2026-12-17; no guessed handles linked                                |
 | Accessibility statement / privacy note      | Done                | Accurate public privacy wording         | Footer/FAQ privacy note; no trackers, no stored PII                                  |
 | Final client approval                       | Pending (client)    | Client sign-off on live v6              | v5 verification complete; client approval is the remaining step                      |
 
@@ -259,8 +258,8 @@ docs/OWNER_REQUIREMENTS.md and are never fabricated.
 | v5 item 06 | Hero rating/Open-Now meta tidy, no wrap mess           | Done                | Verified live 2026-12-17                                                                     |
 | v5 item 07 | Hero gradient/contrast over new imagery                | Done                | AA pairs in tokens; verified live 2026-12-17                                                 |
 | v5 item 08 | Header fit at 320px (logo/pill/Enquire)                | Done                | Verified live 2026-12-17                                                                     |
-| v5 item 09 | Hero visual, desktop variant                           | Done                | ai-hero-desktop-1600, budget <250KB (validator)                                              |
-| v5 item 10 | Hero visual, mobile variant/crop                       | Done                | ai-hero-mobile-480, budget <150KB (validator)                                                |
+| v5 item 09 | Hero visual, desktop variant                           | Done                | hero-desktop-1600, budget <250KB (validator)                                                 |
+| v5 item 10 | Hero visual, mobile variant/crop                       | Done                | hero-mobile-480, budget <150KB (validator)                                                   |
 | v5 item 11 | Interior training-zone visual                          | Done                | Variant + budget via validator thumbs rule                                                   |
 | v5 item 12 | Membership training-zone visual                        | Done                | Membership panel imagery                                                                     |
 | v5 item 13 | Production copy describes zones/equipment generically  | Done                | Validator guards production wording                                                          |
@@ -326,7 +325,7 @@ Owner decisions (docs/OWNER_REQUIREMENTS.md): membership **₹2,000/month,
 negotiable** (owner-provided); standard amenities + certified trainer
 guidance approved; trial enquiry approved with no free-trial promise;
 full Telugu interface not required; no YouTube/Instagram creation
-(client handles social); custom domain later/skipped; Search Console verified 2026-12-17 via
+(client handles social); canonical domain wildhubgym.in; Search Console verified 2026-12-17 via
 owner Gmail (HTML-file method), sitemap submitted.
 
 | Item                                                                          | Status              | Evidence / blocker                                                                                                                      |
@@ -419,22 +418,22 @@ Internal preparation for every remaining external gate is done.
 Readiness was 97% at this checkpoint and is **99%** as of 2026-12-19 (see §23); it reaches 100% when the external gates themselves
 close; nothing below is marked done without evidence.
 
-| Item                         | Status           | Evidence / blocker                                                                                                                                                      |
-| ---------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Client sign-off pack         | Done             | docs/CLIENT_SIGNOFF.md: live link, price/amenities/trainer wording, social links needed, domain terms, approval checklist, WhatsApp-ready summary                       |
-| Domain migration plan        | Done             | docs/DOMAIN_MIGRATION.md: GoDaddy purchase after approval, GitHub Pages DNS, CNAME file, HTTPS, canonical/sitemap/Search Console, redirects, rollback. No purchase made |
-| Device verification protocol | Done             | docs/DEVICE_VERIFICATION.md: iOS Safari + Android Chrome steps, pass criteria, evidence capture; automated emulation results recorded                                   |
-| Physical-device pass         | Done             | Physical device tested by the owner on 2026-12-19 (owner-reported; no device details recorded)                                                                          |
-| Final client approval        | Pending (client) | Sign-off pack ready to send                                                                                                                                             |
-| Custom domain                | Deferred         | Purchase only after client approval; client renews from year 2                                                                                                          |
-| Sitemap processing           | Pending (Google) | Confirm successful read in Search Console                                                                                                                               |
-| Uptime monitoring            | Done             | Scheduled health-check workflow configured in v6.8.0; optional owner-account monitor remains optional                                                                   |
+| Item                         | Status           | Evidence / blocker                                                                                                                                     |
+| ---------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Client sign-off pack         | Done             | docs/CLIENT_SIGNOFF.md: live link, price/amenities/trainer wording, social links needed, domain terms, approval checklist, WhatsApp-ready summary      |
+| Domain configuration         | Configured       | docs/DOMAIN_MIGRATION.md: canonical/sitemap/robots/OG/schema on https://wildhubgym.in/; DNS/Pages/HTTPS verification checklist and rollback documented |
+| Device verification protocol | Done             | docs/DEVICE_VERIFICATION.md: iOS Safari + Android Chrome steps, pass criteria, evidence capture; automated emulation results recorded                  |
+| Physical-device pass         | Done             | Physical device tested by the owner on 2026-12-19 (owner-reported; no device details recorded)                                                         |
+| Final client approval        | Pending (client) | Sign-off pack ready to send                                                                                                                            |
+| Custom domain                | Deferred         | Purchase only after client approval; client renews from year 2                                                                                         |
+| Sitemap processing           | Pending (Google) | Confirm successful read in Search Console                                                                                                              |
+| Uptime monitoring            | Done             | Scheduled health-check workflow configured in v6.8.0; optional owner-account monitor remains optional                                                  |
 
 ## 22. v6.5.0–v6.8.1 — sign-off, UI audit, mobile hero, monitoring (2026-12-18/19)
 
 Readiness was 97% at this checkpoint and is **99%** as of
 2026-12-19 (see §23): physical device tested by the owner; remaining
-1% is client sign-off, domain after approval and sitemap processing.
+1% is client sign-off and sitemap processing.
 Screen-reader speech and Safari/Firefox engine checks stay open for
 the client sign-off period.
 
@@ -455,6 +454,6 @@ the client sign-off period.
 | Physical-device pass                          | Done                      | Physical device tested by the owner on 2026-12-19 (owner-reported; no device model/OS/browser details recorded, none invented) |
 | Overall readiness                             | **99%**                   | All internal work complete and verified; automated gates green                                                                 |
 | Remaining 1% — client sign-off                | Pending (client)          | docs/CLIENT_SIGNOFF.md                                                                                                         |
-| Remaining 1% — domain                         | Deferred                  | wildhubgym.in purchase/migration only after client approval; client renews from year 2 (docs/DOMAIN_MIGRATION.md)              |
+| Canonical domain                              | Configured                | https://wildhubgym.in/ in canonical/OG/schema/sitemap/robots; client renews from year 2 (docs/DOMAIN_MIGRATION.md)             |
 | Remaining 1% — sitemap processing             | Pending (Google)          | Search Console verified, sitemap submitted; processing confirmation outstanding                                                |
 | Screen-reader speech / Safari/Firefox engines | Pending (sign-off period) | Honest open checks to run during the client sign-off period; not counted in the remaining 1%                                   |

@@ -27,10 +27,10 @@ PRODUCTION_CHECKLIST.md (status) and RUNBOOK.md (procedures).
    developer — **the client handles social accounts**. Do not link a
    guessed handle; add a link only when the client supplies the official
    URL.
-6. **Custom domain:** **later / skipped for now.** The site stays on the
-   GitHub Pages URL; the relative asset base means the same build works
-   unchanged on a future custom domain. Security headers that need a
-   domain + CDN wait with it.
+6. **Custom domain:** the canonical site URL is
+   **https://wildhubgym.in/**. The relative asset base means the same
+   build works unchanged at the domain root. Security headers that
+   need a CDN remain a separate platform item.
 7. **Google Search Console:** **VERIFIED 2026-12-17** via the owner
    Gmail account (HTML-file method; keep
    `public/google2ac5b2cae5fd9afd.html` deployed). Sitemap submitted
@@ -40,7 +40,7 @@ PRODUCTION_CHECKLIST.md (status) and RUNBOOK.md (procedures).
 
 | Item                   | Owner of the step | Notes                                                                                                                                                                                                                                                                                                         |
 | ---------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Custom domain          | Owner, later      | Skipped for v6; revisit when the owner wants one. Then: DNS for GitHub Pages + HTTPS, update canonical/sitemap/robots/OG URLs, add CDN security headers.                                                                                                                                                      |
+| Custom domain          | Owner             | Canonical URL https://wildhubgym.in/ in canonical/sitemap/robots/OG/schema; DNS, Pages custom-domain and HTTPS verification per docs/DOMAIN_MIGRATION.md.                                                                                                                                                     |
 | Social accounts        | Client            | Client creates/handles YouTube/Instagram. Developer adds links only from client-supplied official URLs.                                                                                                                                                                                                       |
 | Google Search Console  | Done              | VERIFIED 2026-12-17 via owner Gmail (HTML-file method); sitemap submitted 2026-12-17, initial "Couldn't fetch" pending Google's first read. Keep the verification file deployed.                                                                                                                              |
 | Final client approval  | Client            | Client reviews the live site (price, amenities, trial-enquiry wording) and signs off.                                                                                                                                                                                                                         |
@@ -48,5 +48,5 @@ PRODUCTION_CHECKLIST.md (status) and RUNBOOK.md (procedures).
 
 Nothing else is owner-blocked for v6. In particular, fees (₹2,000/month
 negotiable), standard amenities, certified trainer guidance and trial
-enquiry are decided; Telugu full interface, social creation and domain are
+enquiry are decided; Telugu full interface and social creation are
 explicitly not required for this release.

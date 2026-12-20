@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://varunjakkampudi-tech.github.io/wildhub-gym-website/sitemap.xml
+Sitemap: https://wildhubgym.in/sitemap.xml

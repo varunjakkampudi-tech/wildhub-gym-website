@@ -11,7 +11,7 @@ authenticity gaps that were publishable: membership **₹2,000/month,
 negotiable** (owner-provided), standard amenities and certified trainer
 guidance approved, trial enquiry approved with **no free-trial promise**.
 Full Telugu interface not required (Telugu WhatsApp link retained);
-YouTube/Instagram client-handled; custom domain later/skipped; real
+YouTube/Instagram client-handled; canonical domain wildhubgym.in; real
 photos optional (training-zone visuals; original gym photographs on Google Maps). Remaining
 gates are named under "Readiness" below — automated checks passing
 does not close them. Search Console VERIFIED
@@ -31,8 +31,7 @@ Safari/Firefox compatibility prefixes/fallbacks; review-names owner
 confirmation added to sign-off pack. v6.8.1: documentation brought
 current with v6.8 evidence (2026-12-19).
 Physical device tested by the owner on 2026-12-19 (owner-reported;
-no device details recorded). Remaining 1%: final client sign-off,
-domain purchase/migration after approval, and sitemap processing
+no device details recorded). Remaining 1%: final client sign-off and sitemap processing
 confirmation. Screen-reader speech (NVDA/VoiceOver/TalkBack) and
 Safari/Firefox engine verification remain open checks for the client
 sign-off period and are not counted in the 1%.
@@ -111,8 +110,7 @@ browser gates in CI (geometry, screenshots, accessibility, end-to-end).
 | CI/CD: quality gate + Pages deploy            | Done (v1)                                                  |
 
 **Overall readiness: 99%** (2026-12-19) — remaining 1% is client
-sign-off, domain purchase/migration after approval, and sitemap
-processing confirmation; 100% is not claimed until those close.
+sign-off and sitemap processing confirmation; 100% is not claimed until those close.
 
 ### Business-content authenticity — owner-dependent
 
@@ -304,7 +302,7 @@ CPU load (desktop 62/98/100, mobile 89/94/98), so a Performance
 floor failure on a loaded runner is possible and must be
 investigated, not assumed away. GitHub Pages still cannot set
 custom security headers — a platform limit for header-based
-audits, tracked with the deferred custom domain.
+audits, tracked as a platform item.
 
 ### v3 reference redesign (2026-12-17)
 

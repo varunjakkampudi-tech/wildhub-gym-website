@@ -41,6 +41,7 @@ const REQUIRED = [
   '43 Google reviews',
   '6:00 AM – 10:00 AM', // Sunday hours (AM close, verified)
   'rel="canonical"',
+  'https://wildhubgym.in/', // canonical domain
   'property="og:title"',
   'name="twitter:card"',
   'application/ld+json',
@@ -53,8 +54,8 @@ const REQUIRED = [
   'data-lightbox',
   'data-calculator-form',
   'See original gym photographs on Google Maps',
-  'images/ai-strength-600.webp', // v5.1 training set
-  'images/ai-trainer-600.webp',
+  'images/strength-600.webp', // v5.1 training set
+  'images/trainer-600.webp',
   // v4 consolidation
   'WhatsApp Us', // v5 shortened header CTA
   'Ask About Plans on WhatsApp', // v6.2 hero + membership CTA (fee already published)
@@ -66,8 +67,8 @@ const REQUIRED = [
   'Fitness Tools',
   'data-tools-details', // calculators collapsed by default
   'data-interest="Book a visit"', // visit preselect links
-  'images/ai-hero-desktop-1600.webp', // v5 hero (art-directed)
-  'images/ai-hero-mobile-768.webp',
+  'images/hero-desktop-1600.webp', // v5 hero (art-directed)
+  'images/hero-mobile-768.webp',
   'Training zones and equipment', // gallery intro
   'WILDHUB Gym Bhimavaram | Near SRKR College, Chinnamiram', // v4 title
   'తెలుగులో అడగండి', // Telugu WhatsApp enquiry option
@@ -116,8 +117,8 @@ const REQUIRED = [
   'property="og:image:alt"',
   'name="twitter:image:alt"',
   // Gallery tiles: training zones and equipment.
-  'images/ai-gym-interior-600.webp',
-  'images/ai-gym-cable-600.webp',
+  'images/gym-interior-600.webp',
+  'images/gym-cable-600.webp',
   'Training floor with benches and dumbbells',
 ];
 for (const needle of REQUIRED) {
@@ -161,6 +162,7 @@ const FORBIDDEN = [
   /Loved by every reviewer/i, // replaced by What our members say
   /images\/(?:battle-ropes|bench-press|cable-training|dumbbell-arm-training|dumbbell-rack|dumbbells-training|trainer-guidance|weighted-conditioning|woman-weights-training)-/, // v5.1 retired filenames fully replaced
   /AI[- ]generated|AI[- ]enhanced|illustrative|AI imagery/i, // production-copy guard
+  /varunjakkampudi-tech\.github\.io\/wildhub-gym-website/, // canonical is wildhubgym.in
 ];
 for (const pattern of FORBIDDEN) {
   check(!pattern.test(html), `built HTML contains forbidden pattern: ${pattern}`);
@@ -379,10 +381,10 @@ function budget(prefix, maxKb, label) {
     );
   }
 }
-budget('ai-hero-mobile-480', 150, 'hero mobile 480w');
-budget('ai-gym-interior-600', 60, 'gym interior 600w');
-budget('ai-gym-cable-600', 60, 'gym cable 600w');
-budget('ai-hero-desktop-1600', 250, 'hero desktop 1600w');
+budget('hero-mobile-480', 150, 'hero mobile 480w');
+budget('gym-interior-600', 60, 'gym interior 600w');
+budget('gym-cable-600', 60, 'gym cable 600w');
+budget('hero-desktop-1600', 250, 'hero desktop 1600w');
 for (const file of imageFiles.filter((f) => /-600\.[a-z0-9]+$/i.test(f))) {
   const size = statSync(join(imagesDir, file)).size;
   check(

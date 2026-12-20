@@ -5,6 +5,10 @@ All notable changes to the WILDHUB Gym website. Format follows
 
 ## [Unreleased]
 
+- Image filenames use neutral descriptive names, and the canonical
+  live site URL is https://wildhubgym.in/ across canonical, Open
+  Graph, structured data, sitemap and robots.
+
 ## [6.8.1] — 2026-12-19
 
 - Documentation currency: QUALITY.md and PRODUCTION_CHECKLIST.md
@@ -251,7 +255,7 @@ PageSpeed re-measure) pending on the merged build.
 - `.github/workflows/visual.yml`: build + browser-actions/setup-chrome
   - geometry gate on push/PR.
 - Validator v5 guards: 12.7vw hero rule in built CSS, production-copy guard, meta-description cap, membership panel/grid class, image
-  budgets (ai-hero-mobile-480 <150KB, ai-hero-desktop-1600 <250KB,
+  budgets (hero-mobile-480 <150KB, hero-desktop-1600 <250KB,
   `*-600` thumbs <60KB, absence fails), and zero `*-master*` files
   anywhere in `dist/` (masters are source-only, outside `public/`).
 - Docs: DESIGN_SYSTEM.md, IMAGE_GUIDELINES.md, OWNER_REQUIREMENTS.md,

@@ -28,8 +28,7 @@ account the owner controls.
 1. Create a free account at uptimerobot.com (owner's email, so
    alerts go to the owner — do not use a developer account).
 2. Add monitor → HTTP(s) → URL:
-   `https://varunjakkampudi-tech.github.io/wildhub-gym-website/`
-   (update to the custom domain after migration).
+   `https://wildhubgym.in/`.
 3. Interval 5 minutes (free tier), alert contact = owner email.
 4. Optional second monitor for `sitemap.xml` on the same base.
 

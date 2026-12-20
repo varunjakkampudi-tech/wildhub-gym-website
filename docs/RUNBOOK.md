@@ -1,7 +1,7 @@
 # Operational Runbook
 
 How to deploy, roll back, and update the WILDHUB Gym website safely.
-Live: https://varunjakkampudi-tech.github.io/wildhub-gym-website/ ·
+Live: https://wildhubgym.in/ ·
 Repo: https://github.com/varunjakkampudi-tech/wildhub-gym-website
 
 ## Deploy
@@ -64,9 +64,9 @@ mirror the copy in `index.html` in the same change, only from
 owner/client-supplied values. Record new asset sources/licences in
 docs/ASSETS.md. If real photos replace the training-zone visual set, update
 alt text/captions and remove "generic" labelling only for the
-replaced images. A custom domain is later/skipped: when approved, add
-DNS + HTTPS, update canonical/sitemap/robots/OG URLs and add CDN
-security headers in the same change.
+replaced images. The canonical domain is wildhubgym.in
+(docs/DOMAIN_MIGRATION.md); keep canonical/sitemap/robots/OG URLs on
+that domain.
 
 ## Google Search Console (VERIFIED 2026-12-17 — owner Gmail)
 
@@ -76,18 +76,17 @@ removing it un-verifies the property). Sitemap submitted 2026-12-17;
 Search Console initially showed "Couldn't fetch" pending Google's
 first read — recheck the Sitemaps report until it flips to Success.
 Google rating 5.0/43 re-verified on Maps 2026-12-17. Original
-procedure (for reference / future custom domain):
+procedure (for reference):
 
 1. Sign in to Google Search Console with the **owner Gmail** account.
-2. Add a **URL-prefix property** for exactly
-   `https://varunjakkampudi-tech.github.io/wildhub-gym-website/`
-   (a Domain property needs DNS, which the github.io subdomain cannot
-   provide; revisit if/when a custom domain is approved).
+2. Add a **Domain property** for `wildhubgym.in` (DNS TXT
+   verification), or a URL-prefix property for exactly
+   `https://wildhubgym.in/`.
 3. Verify ownership by one of the two prepared slots:
    - **HTML file (preferred):** download the `google<token>.html` file
      Search Console issues and commit it, unedited, to the `public/`
      root so it deploys at
-     `https://varunjakkampudi-tech.github.io/wildhub-gym-website/google<token>.html`;
+     `https://wildhubgym.in/google<token>.html`;
      deploy, confirm the URL loads, then click Verify. Keep the file
      deployed permanently (removing it un-verifies the property).
    - **HTML tag:** paste the exact
@@ -98,7 +97,7 @@ procedure (for reference / future custom domain):
      placeholder or a token from another property/account.
 4. Submit the sitemap: Search Console → Sitemaps → enter `sitemap.xml`
    (full URL
-   `https://varunjakkampudi-tech.github.io/wildhub-gym-website/sitemap.xml`,
+   `https://wildhubgym.in/sitemap.xml`,
    already referenced from `robots.txt`, lastmod 2026-12-17) → Submit.
 5. Confirm the property reads the page (URL Inspection → Test live URL),
    then record the verification date/method here and in
